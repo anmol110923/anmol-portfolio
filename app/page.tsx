@@ -1,0 +1,30 @@
+import SmoothScroll from "@/components/SmoothScroll";
+import Backdrop from "@/components/Backdrop";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import Work from "@/components/Work";
+import Experience from "@/components/Experience";
+import { About, Contact } from "@/components/Rest";
+import TourBar from "@/components/TourBar";
+import AnmolChat from "@/components/AnmolChat";
+import AnmolBot from "@/components/AnmolBot";
+
+export default function Home() {
+  return (
+    <>
+      <SmoothScroll />
+      <Backdrop />
+      <Nav />
+      <main>
+        <Hero />
+        <Work />
+        <Experience />
+        <About />
+        <Contact />
+      </main>
+      <TourBar />
+      <AnmolBot />
+      <AnmolChat />
+    </>
+  );
+}
