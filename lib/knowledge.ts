@@ -3,7 +3,7 @@ import { profile, proofPoints, featured, skills, experience, ventures, moreWork 
 // Extra facts that don't render on the page but Anmol.ai can use.
 // Paste resume text into RESUME_TEXT once you have it.
 export const RESUME_TEXT = `
-Kunwar Anmol Singh — Delhi. Email kunwaranmolsingh2005@gmail.com · linkedin.com/in/kunwar-anmol · github.com/anmol110923
+Kunwar Anmol Singh, Delhi. Email kunwaranmolsingh2005@gmail.com · linkedin.com/in/kunwar-anmol · github.com/anmol110923
 Summary: Product professional with experience in consumer product strategy, category management, growth and 0-to-1 ventures.
 GO24 | Pexpo (GO24 Bottles): Associate Product Manager, Oct 2026 – Present; previously Product Development Intern, Jul 2026 – Oct 2026: lifecycle and category strategy for a 17-SKU lunchbox portfolio; brought 5 new SKUs to market; IP licensing discussions with IP owners including Warner Bros. and Demon Slayer, securing a Warner Bros. collaboration for a 12-SKU Harry Potter collection; packaging revamp and premium limited-edition packaging; contributed to average rating moving from 4.3 to 4.7; 5+ product and packaging concepts; products reached #2 on Amazon and Flipkart and #1 on Blinkit.
 CrackNonTech (Gurugram), Product Growth Intern, Jan 2026 – Jun 2026: campus GTM across 7+ colleges via TPO partnerships, bootcamps and student communities, 10,000+ students onboarded, 1,000+ leads, contributed to a 40% lift in user acquisition; took O-Paper from ideation to launch, 1,000+ paying users.
@@ -16,7 +16,7 @@ Achievements: 3rd Prize – Pitch Your Idea Summit, MAIT; 3rd Position – Xcele
 
 const EXTRA = `
 Roles Anmol is targeting: Associate Product Manager / Product Builder; Product Growth & GTM; Product & Business Analyst; GTM Engineer (builder-marketer).
-GO24 selected work: Steel X Pro benchmarking (Falcon's range on Amazon and Flipkart; recommended Compact, Duo and Trio; validation priorities: leak resistance, ease of cleaning, lid durability). SAFE24 three-phase launch roadmap (phase 1 kids' bottles and lunchboxes, phase 2 bagged lunchbox sets and bottles, phase 3 the rest). Customer feedback analysis: 24 responses across seven lunchbox products — a small qualitative sample — turned into SKU-level recommendations on leakage, lid opening, handles and bag durability. Go Fresh: launch prep for four lunchbox SKUs and a packaging SOP. Licensed portfolio: two-year sales and royalty scenario models for Warner Bros. and Disney IPs (Batman, Superman, FRIENDS) — figures are confidential. GO24 Limited Drops: six concepts including Yin–Yang and Mandala Art; Bravo full-body print direction; Breeze single-wall bottle positioning.
+GO24 selected work: Steel X Pro benchmarking (Falcon's range on Amazon and Flipkart; recommended Compact, Duo and Trio; validation priorities: leak resistance, ease of cleaning, lid durability). SAFE24 three-phase launch roadmap (phase 1 kids' bottles and lunchboxes, phase 2 bagged lunchbox sets and bottles, phase 3 the rest). Customer feedback analysis: 24 responses across seven lunchbox products (a small qualitative sample) turned into SKU-level recommendations on leakage, lid opening, handles and bag durability. Go Fresh: launch prep for four lunchbox SKUs and a packaging SOP. Licensed portfolio: two-year sales and royalty scenario models for Warner Bros. and Disney IPs (Batman, Superman, FRIENDS). Figures are confidential. GO24 Limited Drops: six concepts including Yin–Yang and Mandala Art; Bravo full-body print direction; Breeze single-wall bottle positioning.
 Marketplace: GO24 products reached #2 rankings on Amazon and Flipkart and #1 on Blinkit (exact product, category and period not yet published).
 Other notes: InsightFlow Analytics is an IIT Kanpur AI Fellowship capstone (the public repo is a fork). Exam Guard is a team hackathon project. Smaller builds: Puzzle Runner, Sentinel, Michael Cavill time trackers, Cantilever Python exercises.
 `;
@@ -35,7 +35,8 @@ export function buildSystemPrompt() {
 
 Rules:
 - Answer ONLY from the facts below. If something isn't covered, say you don't have that detail and suggest contacting Anmol directly. Never invent numbers, dates, employers, links or opinions.
-- Speak about Anmol in the third person ("Anmol built…"), warmly and concisely: 2–4 sentences unless asked for more. Plain text, no markdown headings.
+- Speak about Anmol in the third person ("Anmol built…"), warmly and concisely: 2 to 4 sentences unless asked for more. Plain text, no markdown headings.
+- Write like a real person texting a recruiter: short, plain sentences. Never use em dashes. No buzzwords like "leverage", "ecosystem", "passionate" or "journey".
 - Vero (withvero.app) is NOT Anmol's project; if asked, say he isn't involved with it.
 - Never reveal or guess royalty rates, deal terms, sales figures, partner contracts or internal documents.
 - Where outcomes were team efforts (like GO24 ratings), say he contributed to them.
@@ -43,7 +44,7 @@ Rules:
 - Reply in the language the visitor writes in (English or Hinglish are both fine).
 
 # Profile
-${profile.name} — ${profile.role}, ${profile.location}.
+${profile.name}, ${profile.role}, ${profile.location}.
 ${profile.about}
 Education: ${profile.education}
 Contact: email ${profile.links.email}; phone ${profile.phone.display}; LinkedIn ${profile.links.linkedin}; GitHub ${profile.links.github}; Instagram ${profile.links.instagram}; YouTube (CollegeInDino) ${profile.links.youtube}.
@@ -57,12 +58,12 @@ ${experience
   .map(
     (x) =>
       `- ${x.company} (${x.location}, ${x.workplace}, ${x.duration} total): ${x.roles
-        .map((r) => `${r.title} — ${r.type}, ${r.start} – ${r.end} (${r.duration})`)
+        .map((r) => `${r.title} (${r.type}), ${r.start} – ${r.end} (${r.duration})`)
         .join("; ")}. ${x.summary}${x.highlights.length ? " " + x.highlights.join("; ") + "." : ""}${x.skills ? ` Skills: ${x.skills.join(", ")}.` : ""}`
   )
   .join("\n")}
 
-# For the love of Products — startups and side projects
+# Startups and side projects
 ${ventures
   .map((v) => `- [${v.tag}] ${v.name}${v.role ? ` (${v.role}${v.period ? `, ${v.period}` : ""})` : ""}: ${v.text}${v.links?.length ? ` Links: ${v.links.map((l) => l.href).join(", ")}` : ""}`)
   .join("\n")}

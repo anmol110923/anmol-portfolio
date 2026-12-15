@@ -12,7 +12,7 @@ export function About() {
         <div>
           <p className="eyebrow">About</p>
           <h2 className="section-title">
-            Between the <em>shelf</em> and the screen.
+            A bit about <em>me.</em>
           </h2>
         </div>
         <div className="about-text">
@@ -61,9 +61,9 @@ export function Contact() {
       <div className="container contact-inner">
         <div className="contact-orb" aria-hidden="true" />
         <h2 className="contact-title">
-          Building something people should <em>actually</em> use?
+          Hiring, or building <em>something?</em>
         </h2>
-        <p className="hero-sub">Let&apos;s talk — email, call, or ask Anmol.ai first.</p>
+        <p className="hero-sub">Email or call me. Or ask Anmol.ai first if you&apos;d rather.</p>
 
         <div className="reach">
           {email ? (

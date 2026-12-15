@@ -6,6 +6,7 @@ export type UIState = {
   tourIndex: number;
   caption: string;
   activeProject: number;
+  openProject: string | null;
   chatOpen: boolean;
   usingFallbackVoice: boolean;
 };
@@ -15,6 +16,7 @@ let state: UIState = {
   tourIndex: 0,
   caption: "",
   activeProject: 0,
+  openProject: null,
   chatOpen: false,
   usingFallbackVoice: false,
 };

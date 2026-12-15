@@ -1,5 +1,5 @@
 // How brand names should be *spoken*. Applied to everything the voice reads
-// (tour, Anmol.ai answers, and the browser fallback voice) — captions and
+// (tour, Anmol.ai answers, and the browser fallback voice): captions and
 // page text keep the original spelling.
 // Add more entries here if another name comes out wrong.
 const rules: [RegExp, string][] = [

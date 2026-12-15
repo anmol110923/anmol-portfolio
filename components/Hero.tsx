@@ -88,12 +88,12 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="hero-copy">
-        <p className="eyebrow">{profile.name} — {profile.role}</p>
+        <p className="eyebrow">{profile.name} · {profile.role}</p>
         <h1 className="hero-title">
-          I turn ideas into products people <em>actually</em> use.
+          I build products, then get people to <em>use</em> them.
         </h1>
         <p className="hero-sub">
-          Product, growth and technology. From lunchboxes on Blinkit to AI-native software.
+          APM at GO24, where I work on lunchboxes. On the side I built MeraIPU for 9,000+ students and a desktop browser called Valkyrie.
         </p>
         <div className="hero-actions">
           <button

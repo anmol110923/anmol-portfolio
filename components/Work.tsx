@@ -3,215 +3,161 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { featured, type Project } from "@/lib/content";
 import { setState, useUI } from "@/lib/store";
-import { scrollToProject } from "@/lib/scroll";
-import { LinkPill } from "./LinkPill";
+import { openProject } from "@/lib/scroll";
+import { ArrowIcon } from "./LinkPill";
+import CaseModal from "./CaseModal";
+import { Mark } from "./Mark";
 
-const tones: Record<Project["tone"], { bg: string; ink: string; chip: string }> = {
-  sand: { bg: "linear-gradient(150deg,#f3e8d6,#e2cba8)", ink: "#4a3a24", chip: "#fff8ec" },
-  lilac: { bg: "linear-gradient(150deg,#efecff,#d6d0fb)", ink: "#34306a", chip: "#ffffff" },
-  sage: { bg: "linear-gradient(150deg,#e9f0e4,#c5d6bf)", ink: "#2f4430", chip: "#fbfdf9" },
-  clay: { bg: "linear-gradient(150deg,#f5e3dc,#e2b8a6)", ink: "#5a2f22", chip: "#fff6f2" },
-  paper: { bg: "linear-gradient(150deg,#fbfaf7,#e9e5dd)", ink: "#2b2925", chip: "#ffffff" },
-  ink: { bg: "linear-gradient(150deg,#2a2a2e,#111113)", ink: "#f2f0ec", chip: "#2f2f35" },
-};
+const EASE = [0.2, 0.7, 0.2, 1] as const;
 
-function ProjectBody({ p }: { p: Project }) {
-  const t = tones[p.tone];
+export function PlayIcon() {
   return (
-    <div className="pw-body">
-      <div className="pw-hero" style={{ background: t.bg, color: t.ink }}>
-        <p className="pw-kicker">{p.kicker}</p>
-        <h3 className="pw-title">{p.title}</h3>
-        <p className="pw-line">{p.oneLine}</p>
-        <div className="pw-metrics">
-          {p.metrics.map((m) => (
-            <div key={m.label} className="pw-metric" style={{ background: t.chip }}>
-              <strong>{m.value}</strong>
-              <span>{m.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="pw-detail">
-        <p className="pw-role">
-          {p.role}
-          {p.period ? ` · ${p.period}` : ""}
-        </p>
-        <ul>
-          {p.bullets.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
-        {p.confidential && <p className="pw-note">{p.confidential}</p>}
-        {p.links?.length ? (
-          <div className="link-row">
-            {p.links.map((l) => (
-              <LinkPill key={l.href} href={l.href} label={l.label} />
-            ))}
-          </div>
-        ) : null}
-        <button
-          className="pw-ask"
-          onClick={() => setState({ chatOpen: true })}
+    <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2.5 1.2 L10.8 6 L2.5 10.8 Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function siteLabel(label: string) {
+  return /^(Open|Try)\b/.test(label) ? label : "Visit site";
+}
+
+/** Netflix-style billboard: the project in focus, big and short. */
+function Billboard({ p }: { p: Project }) {
+  const site = p.links?.[0];
+  return (
+    <div className="bb">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={p.id}
+          className={`bb-art art-${p.tone}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          aria-hidden="true"
         >
-          Ask Anmol.ai about {p.title.split(" ")[0]} →
-        </button>
-      </div>
+          <span className="bb-index">{p.index}</span>
+        </motion.div>
+      </AnimatePresence>
+      <div className="bb-shade" aria-hidden="true" />
+
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={p.id}
+          className="bb-copy"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.35, ease: EASE }}
+        >
+          <p className="bb-kicker">
+            <Mark p={p} size={22} />
+            <span>{p.kicker}</span>
+          </p>
+          <h3 className="bb-title">{p.title}</h3>
+          <p className="bb-line">{p.oneLine}</p>
+          <dl className="bb-stats">
+            {p.metrics.map((m) => (
+              <div key={m.label}>
+                <dt>{m.value}</dt>
+                <dd>{m.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="bb-actions">
+            <button className="nf-btn nf-btn-play" onClick={() => openProject(p.id)}>
+              <PlayIcon /> Full story
+            </button>
+            {site ? (
+              <a className="nf-btn nf-btn-dim" href={site.href} target="_blank" rel="noopener noreferrer">
+                {siteLabel(site.label)}
+                <ArrowIcon />
+              </a>
+            ) : null}
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
 
-const EASE = [0.2, 0.7, 0.2, 1] as const;
-
-function ProjectWindow({ p, flip }: { p: Project; flip: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  // The window turns to face the list, whichever side it's on.
-  const base = flip ? 6 : -6;
-  const onMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--ry", `${base + x * 8}deg`);
-    el.style.setProperty("--rx", `${3 - y * 6}deg`);
-  };
-  const onLeave = () => {
-    ref.current?.style.setProperty("--ry", `${base}deg`);
-    ref.current?.style.setProperty("--rx", "3deg");
-  };
+function Poster({ p, rank, active }: { p: Project; rank: number; active: boolean }) {
+  const focus = () => setState({ activeProject: rank - 1 });
   return (
-    <motion.div
-      layout="position"
-      transition={{ duration: 0.8, ease: EASE }}
-      className="pw-stage"
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-    >
-      <div className={`pw-glow tone-${p.tone}`} aria-hidden="true" />
-      <div ref={ref} className="pw-window" style={{ ["--ry" as string]: `${base}deg` }}>
-        <div className="pw-bar">
-          <span /><span /><span />
-          <em>{p.title}</em>
-        </div>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={p.id}
-            initial={{ opacity: 0, x: flip ? -60 : 60, y: 10, filter: "blur(6px)" }}
-            animate={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, x: flip ? 40 : -40, filter: "blur(6px)" }}
-            transition={{ duration: 0.5, ease: EASE }}
-          >
-            <ProjectBody p={p} />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </motion.div>
+    <li className={`slot ${active ? "is-active" : ""}`}>
+      <span className="slot-rank" aria-hidden="true">{rank}</span>
+      <button
+        id={`d-${p.id}`}
+        className={`poster art-${p.tone}`}
+        onMouseEnter={focus}
+        onFocus={focus}
+        onClick={() => openProject(p.id)}
+        aria-label={`${p.title}: open the full story`}
+      >
+        <span className="poster-top">
+          <Mark p={p} size={24} />
+        </span>
+        <span className="poster-title">{p.title}</span>
+        <span className="poster-stat">
+          <strong>{p.metrics[0].value}</strong> {p.metrics[0].label}
+        </span>
+      </button>
+    </li>
   );
 }
 
 export default function Work() {
-  const section = useRef<HTMLElement>(null);
   const active = useUI((s) => s.activeProject);
   const tourFocus = useUI((s) => s.tourStatus !== "idle");
-  const bar = useRef<HTMLSpanElement>(null);
+  const rail = useRef<HTMLOListElement>(null);
 
+  // Keep the focused poster in view inside the row (tour, keyboard, phones)
+  // without moving the page itself.
   useEffect(() => {
-    const onScroll = () => {
-      const el = section.current;
-      if (!el || window.innerWidth < 900) return;
-      const r = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / total));
-      if (bar.current) bar.current.style.transform = `scaleX(${p})`; // no React re-render on scroll
-      const i = Math.min(featured.length - 1, Math.floor(p * featured.length + 0.0001));
-      if (i !== active) setState({ activeProject: i });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    const r = rail.current;
+    const el = r?.children[active] as HTMLElement | undefined;
+    if (!r || !el) return;
+    const left = el.offsetLeft;
+    if (left < r.scrollLeft || left + el.offsetWidth > r.scrollLeft + r.clientWidth) {
+      r.scrollTo({ left: Math.max(0, left - 16), behavior: "smooth" });
+    }
   }, [active]);
 
-  const p = featured[active];
-  // Zigzag: 1st project on the right, 2nd on the left, 3rd on the right…
-  const flip = active % 2 === 1;
+  const nudge = (dir: 1 | -1) => {
+    const r = rail.current;
+    if (r) r.scrollBy({ left: dir * r.clientWidth * 0.8, behavior: "smooth" });
+  };
 
   return (
-    <>
-      {/* Desktop: sticky scroller */}
-      <section
-        id="work"
-        ref={section}
-        className={`work ${tourFocus ? "is-touring" : ""}`}
-        style={{ ["--n" as string]: featured.length }}
-      >
-        {featured.map((f, i) => (
-          <div key={f.id} id={`d-${f.id}`} className="work-marker" style={{ top: `calc(${i} * var(--step) + 2vh)` }} />
-        ))}
-        <div className={`work-sticky ${flip ? "is-flip" : ""}`}>
-          <motion.div layout="position" transition={{ duration: 0.8, ease: EASE }} className="work-list">
-            <p className="eyebrow">Selected work</p>
-            <h2 className="section-title">
-              Built, launched, <em>adopted.</em>
-            </h2>
-            <ol>
-              {featured.map((f, i) => (
-                <li key={f.id} className={i === active ? "is-active" : ""}>
-                  <button onClick={() => scrollToProject(f.id)}>
-                    <span className="wl-num">{f.index}</span>
-                    <span className="wl-text">
-                      <span className="wl-title">{f.title}</span>
-                      <span className="wl-line">{f.oneLine}</span>
-                    </span>
-                  </button>
-                  {i === active && f.links?.length ? (
-                    <div className="wl-links">
-                      {f.links.map((l) => (
-                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                          {l.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-            <div className="work-progress" aria-hidden="true">
-              <span ref={bar} style={{ transform: "scaleX(0)" }} />
-            </div>
-          </motion.div>
-          <ProjectWindow p={p} flip={flip} />
-        </div>
-      </section>
-
-      {/* Mobile: stacked cards */}
-      <section id="work-m" className="work-mobile">
+    <section id="work" className={`work ${tourFocus ? "is-touring" : ""}`}>
+      <div className="container work-head">
         <p className="eyebrow">Selected work</p>
         <h2 className="section-title">
-          Built, launched, <em>adopted.</em>
+          Things I&apos;ve <em>shipped.</em>
         </h2>
-        {featured.map((f, i) => (
-          <motion.article
-            key={f.id}
-            id={`m-${f.id}`}
-            className="wm-card"
-            initial={{ opacity: 0, x: i % 2 ? -48 : 48, rotate: i % 2 ? -1.5 : 1.5 }}
-            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            <div className="pw-bar">
-              <span /><span /><span />
-              <em>{f.index}</em>
-            </div>
-            <ProjectBody p={f} />
-          </motion.article>
-        ))}
-      </section>
-    </>
+      </div>
+
+      <div className="container">
+        <Billboard p={featured[active]} />
+      </div>
+
+      <div className="container row">
+        <div className="row-head">
+          <h3>Top {featured.length} case studies</h3>
+          <div className="row-nav">
+            <button onClick={() => nudge(-1)} aria-label="Scroll case studies left">‹</button>
+            <button onClick={() => nudge(1)} aria-label="Scroll case studies right">›</button>
+          </div>
+        </div>
+        <ol className="rail" ref={rail}>
+          {featured.map((f, i) => (
+            <Poster key={f.id} p={f} rank={i + 1} active={i === active} />
+          ))}
+        </ol>
+      </div>
+
+      <CaseModal />
+    </section>
   );
 }

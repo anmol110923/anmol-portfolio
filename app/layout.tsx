@@ -1,35 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Archivo, Geist } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/lib/content";
 
 // Self-hosted at build time: no render-blocking request to Google Fonts.
-const serif = Fraunces({
+// Archivo's width axis gives us both the wide billboard titles and the
+// condensed poster titles from one variable file.
+const display = Archivo({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  axes: ["wdth"],
   display: "swap",
-  variable: "--font-serif",
+  variable: "--font-display",
 });
-const sans = Instrument_Sans({
+const sans = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
+  title: `${profile.name} | ${profile.role}`,
   description: profile.headline + " " + profile.supporting,
   openGraph: {
-    title: `${profile.name} — ${profile.role}`,
+    title: `${profile.name} | ${profile.role}`,
     description: profile.headline,
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b10",
+  themeColor: "#000000",
 };
 
 // Runs before first paint so the page never flashes the wrong theme.
@@ -38,7 +38,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

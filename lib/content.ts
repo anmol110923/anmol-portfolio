@@ -2,19 +2,19 @@
 // the voice tour script and Anmol.ai's knowledge in one place.
 //
 // Items marked `verify: true` came from the content pack's
-// "confirm before publishing" list — check them before going live.
+// "confirm before publishing" list: check them before going live.
 
 export const profile = {
   name: "Kunwar Anmol Singh",
   shortName: "Anmol",
   role: "Product builder",
   location: "Delhi, India",
-  headline: "I turn ideas into products people actually use.",
+  headline: "I build products, then get people to use them.",
   supporting:
-    "Product, growth and technology. I've built AI-powered software, grown student platforms, launched consumer products and worked across the product lifecycle — from understanding a problem to shipping a solution.",
+    "I work across product, growth and engineering. I've launched consumer products at GO24, grown student platforms to 10,000+ learners and built software of my own.",
   about:
-    "I'm a product builder who enjoys turning ambiguous problems into products people can use. At GO24 Bottles, I worked across a 17-SKU lunchbox portfolio, helped take five new SKUs to market and contributed to product strategy, packaging and licensing work. I also founded CollegeInDino, an EdTech initiative that grew into a wider ecosystem of academic products, including MeraIPU. Along the way, I've worked on campus growth, product launches and independent software projects.",
-  education: "B.Tech, Electronics and Communication Engineering — MAIT, Delhi (2027)",
+    "I like messy problems that end in something people can pick up and use. At GO24 Bottles I work on a 17-SKU lunchbox range. I've helped take five new SKUs to market and worked on product strategy, packaging and licensing. Before that I started CollegeInDino, which began as a way to share study material and turned into a set of academic tools, MeraIPU included. I've also run campus growth at CrackNonTech, and I build software in my spare time.",
+  education: "B.Tech in Electronics and Communication Engineering, MAIT Delhi (2027)",
   // TODO: fill these in. Empty values are hidden on the site.
   links: {
     email: "kunwaranmolsingh2005@gmail.com",
@@ -109,7 +109,7 @@ export const experience: Experience[] = [
     workplace: "On-site",
     duration: "4 mos",
     roles: [{ title: "Data Analyst Intern", type: "Internship", start: "Dec 2024", end: "Mar 2025", duration: "4 mos" }],
-    summary: "Worked with the development team to design and implement software solutions for robotics applications.",
+    summary: "Worked with the dev team on software for robotics applications.",
     highlights: [],
     skills: ["Python", "C++"],
     link: { label: "nextuprobotics.com", href: "https://www.nextuprobotics.com" },
@@ -137,24 +137,29 @@ export type Project = {
   // Shown as buttons on the project window, the work list and the mobile card.
   links?: { label: string; href: string }[];
   tone: "sand" | "paper" | "ink" | "lilac" | "sage" | "clay";
+  // Small brand mark shown on the poster and billboard.
+  logo?: string;
+  logoBg?: string;
   confidential?: string;
 };
 
 export const featured: Project[] = [
   {
     id: "go24",
+    logo: "/logos/go24.png",
+    logoBg: "#17181a",
     index: "01",
     title: "GO24 product strategy",
     kicker: "Consumer products · Associate Product Manager",
     oneLine:
-      "Managed lifecycle and category strategy across a 17-SKU lunchbox portfolio and helped launch five new SKUs.",
+      "I manage lifecycle and category strategy for GO24's 17-SKU lunchbox range, and helped launch five new SKUs.",
     role: "Associate Product Manager (previously Product Development Intern), GO24 | Pexpo",
     period: "Jul 2026 – Present",
     bullets: [
-      "Ran competitive benchmarking and consumer research, turning findings into 5+ product and packaging concepts.",
-      "Took five new SKUs through commercialization — roughly 1.75 lakh units across initial production lots.",
-      "Revamped packaging across the category and introduced premium packaging for limited editions.",
-      "Steel X Pro: benchmarked Falcon's steel range and recommended a Compact / Duo / Trio starting assortment.",
+      "Ran competitor benchmarking and consumer research, and turned the findings into 5+ product and packaging concepts.",
+      "Took five new SKUs through commercialization, about 1.75 lakh units across the first production lots.",
+      "Redid packaging across the category and added premium packaging for limited editions.",
+      "Steel X Pro: benchmarked Falcon's steel range and recommended starting with three sizes: Compact, Duo and Trio.",
       "SAFE24: built a three-phase launch roadmap for the bottle and lunchbox range.",
     ],
     metrics: [
@@ -167,17 +172,19 @@ export const featured: Project[] = [
   },
   {
     id: "collegeindino",
+    logo: "/logos/collegeindino.png",
+    logoBg: "#7d0000",
     index: "02",
     title: "CollegeInDino → MeraIPU",
     kicker: "EdTech · Founder & product builder",
     oneLine:
-      "Founded CollegeInDino, an EdTech initiative serving 10,000+ learners, and built MeraIPU as its focused product for GGSIPU students.",
+      "I started CollegeInDino to make study material easier to find. It grew to 10,000+ learners, and I built MeraIPU out of it for GGSIPU students.",
     role: "Founder & Product Builder",
     bullets: [
-      "Started as an effort to make academic resources easier for students to reach.",
-      "Grew into a resource platform with LMS capabilities — course hosting, content distribution, learning workflows — on Supabase.",
-      "Built MeraIPU for the IPU community: 6,000+ academic resources, deadline and attendance tools.",
-      "Coordinated a 20-member team across platform operations, content validation and UX.",
+      "Began as a way to put academic resources in one place for students.",
+      "Grew into a learning platform on Supabase with course hosting, content distribution and LMS features.",
+      "Built MeraIPU for IPU students: 6,000+ resources, plus deadline and attendance tools.",
+      "Coordinated a 20-person team across platform ops, content checks and UX.",
     ],
     metrics: [
       { value: "10,000+", label: "learners (CollegeInDino)" },
@@ -192,15 +199,17 @@ export const featured: Project[] = [
   },
   {
     id: "harry-potter",
+    logo: "/logos/go24.png",
+    logoBg: "#17181a",
     index: "03",
     title: "GO24 × Harry Potter",
     kicker: "Licensed product development",
     oneLine:
-      "Worked on commercial discussions and product development for a 12-SKU Harry Potter collection with Warner Bros.",
+      "I worked on the commercial talks and product development for a 12-SKU Harry Potter collection with Warner Bros.",
     role: "Associate Product Manager, GO24",
     bullets: [
-      "Commercial conversations and licensing discussions with IP owners.",
-      "SKU and colorway recommendations, packaging direction and artwork-approval preparation.",
+      "Took part in commercial and licensing talks with IP owners.",
+      "Recommended SKUs and colorways, set packaging direction and prepared artwork for approval.",
       "Prepared a Blinkit range proposal.",
     ],
     metrics: [{ value: "12", label: "SKU collection signed" }],
@@ -211,17 +220,19 @@ export const featured: Project[] = [
   },
   {
     id: "o-paper",
+    logo: "/logos/cracknontech.png",
+    logoBg: "#ffffff",
     index: "04",
     title: "CrackNonTech / O‑Paper",
     kicker: "Growth & GTM · Product Growth Intern",
     oneLine:
-      "Ran campus expansion across 5+ colleges and took O-Paper, a question-paper platform, to 1,000+ paying users.",
+      "I ran campus growth across 5+ colleges and took O-Paper, a question-paper platform, to 1,000+ paying users.",
     role: "Product Growth Intern, CrackNonTech",
     period: "Jan 2026 – Jun 2026",
     bullets: [
-      "Campus GTM across 5+ colleges, generating 1,000+ leads.",
-      "Contributed to a 40% increase in user acquisition.",
-      "Took O-Paper from ideation and feature definition through launch.",
+      "Ran campus go-to-market at 5+ colleges and brought in 1,000+ leads.",
+      "Helped grow user acquisition by 40%.",
+      "Took O-Paper from first idea and feature list all the way to launch.",
     ],
     metrics: [
       { value: "10,000+", label: "students onboarded" },
@@ -240,12 +251,12 @@ export const featured: Project[] = [
     title: "Valkyrie",
     kicker: "Desktop software · Builder",
     oneLine:
-      "A Chromium desktop browser with extension support, ad and tracker blocking and an on-device wellbeing tracker.",
+      "A Chromium desktop browser I built, with Chrome extensions, ad and tracker blocking and an on-device wellbeing tracker.",
     role: "Builder",
     bullets: [
-      "Extension support and built-in ad/tracker blocking.",
-      "On-device wellbeing tracker — usage data stays on the machine.",
-      "v0.2.0 ships macOS and Windows builds.",
+      "Runs Chrome extensions and blocks ads and trackers out of the box.",
+      "The wellbeing tracker runs on-device, so usage data never leaves your machine.",
+      "v0.2.0 is out for macOS and Windows.",
     ],
     metrics: [{ value: "v0.2.0", label: "macOS + Windows" }],
     links: [{ label: "Try Valkyrie", href: "https://tryvalkyrie.vercel.app/" }],
@@ -262,7 +273,7 @@ export const moreWork: { title: string; text: string; link?: string }[] = [
   { title: "DePURA Kids relaunch", text: "Commercial strategy case: segmentation, territory prioritization, dashboard and GTM plan (synthetic data).", link: "https://github.com/anmol110923/depura_kids" },
   { title: "Resume Matching Engine", text: "Hackathon notebook ranking resumes against a JD with TF-IDF and cosine similarity." },
   { title: "SERTOS", text: "Smart ambulance and traffic-management prototype using ESP32 signaling, shown at MAIT Innovation Mela." },
-  { title: "Kisaan Setu", text: "Startup concept — third prize at the Pitch Your Idea Summit." },
+  { title: "Kisaan Setu", text: "Startup concept that won third prize at the Pitch Your Idea Summit." },
 ];
 
 // ---------------- For the love of Products ----------------
@@ -288,7 +299,7 @@ export const ventures: Venture[] = [
     logoBg: "#7d0000",
     role: "Founder & President",
     period: "Dec 2024 – Oct 2026 · 1 yr 11 mos",
-    text: "An EdTech and academic-resource platform with LMS capabilities on Supabase. Grew into MeraIPU, a focused product for GGSIPU students, run by a 20-member team.",
+    text: "A study-resource and learning platform I founded, built on Supabase. It led to MeraIPU, a product just for GGSIPU students, run by a 20-person team.",
     stats: [
       { value: "10,000+", label: "learners" },
       { value: "9,000+", label: "MeraIPU users" },
@@ -354,25 +365,25 @@ export const tour: TourStep[] = [
   {
     id: "intro",
     target: "top",
-    say: "Hi, welcome. I'm the guide to Kunwar Anmol Singh's work. Anmol is a product builder who moves between physical and digital products: he researches what to build, makes the product calls, ships, and then helps the product find its users. Let me show you a few things he's made.",
+    say: "Hi! I'll walk you through Kunwar Anmol Singh's work. Anmol builds products, both physical and digital. He figures out what to build, makes the product calls, ships it, and then works on getting people to use it. Here are a few things he's made.",
   },
   {
     id: "go24",
     target: "work",
     focus: "go24",
-    say: "First, GO24. As an associate product manager, Anmol worked across a seventeen-SKU lunchbox portfolio. He ran competitive benchmarking and consumer research, and helped take five new SKUs to market, around one point seven five lakh units in the first production lots. The team's average rating moved from four point three to four point seven.",
+    say: "First, GO24. Anmol is an associate product manager there, working on a range of seventeen lunchbox SKUs. He ran competitor benchmarking and consumer research, and helped take five new SKUs to market, about one point seven five lakh units in the first production lots. The team's average rating went from four point three to four point seven.",
   },
   {
     id: "collegeindino",
     target: "work",
     focus: "collegeindino",
-    say: "This one is a story of evolution. CollegeInDino started as a way to make academic resources easier to find, grew into a learning platform, and then Anmol built MeraIPU, a focused product for IPU students with over six thousand resources. Across the ecosystem it has served more than ten thousand learners, run by a twenty-member team he coordinated.",
+    say: "Next, CollegeInDino. Anmol started it to make study material easier to find. It turned into a learning platform, and then into MeraIPU, a product for IPU students with over six thousand resources. More than ten thousand learners have used it, and he coordinated a twenty-person team to run it.",
   },
   {
     id: "harry-potter",
     target: "work",
     focus: "harry-potter",
-    say: "At GO24 he also worked on licensing: commercial discussions and product development for a twelve-SKU Harry Potter collection with Warner Bros, from colorways to packaging direction.",
+    say: "At GO24 he also worked on licensing: commercial discussions and product development for a twelve-SKU Harry Potter collection with Warner Bros, from colorways to packaging.",
   },
   {
     id: "o-paper",
@@ -384,12 +395,12 @@ export const tour: TourStep[] = [
     id: "valkyrie",
     target: "work",
     focus: "valkyrie",
-    say: "And for fun, he built Valkyrie, a Chromium desktop browser with ad blocking and an on-device wellbeing tracker, available for Mac and Windows.",
+    say: "And for fun, he built Valkyrie, a Chromium desktop browser with ad blocking and an on-device wellbeing tracker. It runs on Mac and Windows.",
   },
   {
     id: "outro",
     target: "contact",
-    say: "That's the tour. If you have a question, ask Anmol dot A I, it knows his resume and projects. Or reach out to him directly. Thanks for listening.",
+    say: "That's the tour. If you have questions, ask Anmol dot A I. It knows his resume and projects. Or just reach out to him. Thanks for listening.",
   },
 ];
 

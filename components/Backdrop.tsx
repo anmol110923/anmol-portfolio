@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// Flowing "silk" light behind the page: a single full-screen WebGL shader
-// (no libraries). Drawn at reduced resolution and ~30fps, paused when the tab
-// is hidden, frozen for reduced-motion users, and faded as you scroll so the
-// content below the hero stays easy to read.
+// Apple-style glow behind the page: four soft colour lights (blue, violet,
+// pink, amber) drifting slowly along the top edge over a plain black page,
+// in the spirit of the Apple Intelligence glow. One small WebGL shader, no
+// libraries. Drawn at a third of the screen's resolution and ~30fps, paused
+// when the tab is hidden or the hero is scrolled away, and frozen for
+// reduced-motion users.
 
 const VERT = `
 attribute vec2 a;
@@ -15,56 +17,43 @@ const FRAG = `
 precision mediump float;
 uniform vec2 uRes;
 uniform float uTime;
-uniform vec3 uA;      // deep tone
-uniform vec3 uB;      // mid tone
-uniform vec3 uC;      // highlight
-uniform float uGain;  // overall strength
+uniform float uGain;   // overall strength (lower on the light theme)
+uniform float uSat;    // colour strength (higher on the light theme)
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
+vec3 light(vec2 p, vec2 c, float r, vec3 col) {
+  vec2 d = p - c;
+  d.y *= 1.6;                       // wide, low lights, like a horizon glow
+  return col * exp(-dot(d, d) / (r * r));
+}
+
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  float t = uTime * 0.07;
+  float ar = uRes.x / uRes.y;
+  vec2 p = vec2(uv.x * ar, uv.y);
+  float t = uTime * 0.11;
 
-  // tilt the fabric
-  float ang = -0.42;
-  p = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * p;
-  p += vec2(0.15, -0.28);
+  vec3 col = vec3(0.0);
+  col += light(p, vec2(ar * (0.18 + 0.07 * sin(t * 1.1)),       1.10 + 0.04 * cos(t * 0.9)), 0.46, vec3(0.16, 0.45, 1.00));
+  col += light(p, vec2(ar * (0.42 + 0.08 * cos(t * 0.8)),       1.13 + 0.03 * sin(t * 1.3)), 0.42, vec3(0.55, 0.32, 1.00));
+  col += light(p, vec2(ar * (0.64 + 0.07 * sin(t * 0.7 + 1.0)), 1.10 + 0.04 * sin(t)),       0.44, vec3(1.00, 0.30, 0.62));
+  col += light(p, vec2(ar * (0.86 + 0.06 * cos(t * 1.2)),       1.08 + 0.04 * cos(t * 0.7)), 0.38, vec3(1.00, 0.58, 0.22));
 
-  // domain-warp so the folds drift and twist
-  vec2 q = p;
-  q.y += 0.22 * sin(q.x * 1.9 + t * 3.1) + 0.07 * sin(q.x * 4.7 - t * 2.3);
-  q.x += 0.12 * sin(q.y * 2.6 + t * 1.7);
+  // soften towards white where lights overlap, then fade out down the page
+  col = mix(vec3(dot(col, vec3(0.333))), col, uSat);
+  col *= smoothstep(0.05, 0.95, uv.y) * uGain;
 
-  // layered folds
-  float f1 = 0.5 + 0.5 * sin(q.y * 6.5 + 2.2 * sin(q.x * 1.6 + t * 2.0));
-  float f2 = 0.5 + 0.5 * sin(q.y * 11.0 - 1.4 * sin(q.x * 2.4 - t * 1.4) + 1.3);
-  float folds = pow(f1, 2.6) * 0.75 + pow(f2, 5.0) * 0.45;
-
-  // keep the fabric to a broad ribbon, brightest along its crest
-  float ribbon = smoothstep(1.05, 0.05, abs(q.y - 0.05));
-  float crest = pow(smoothstep(0.55, 0.0, abs(q.y + 0.08 * sin(q.x * 3.0 + t))), 2.0);
-
-  vec3 col = mix(uA, uB, smoothstep(-0.9, 0.9, q.x + 0.3 * folds));
-  col = mix(col, uC, clamp(folds * 0.55 + crest * 0.5, 0.0, 1.0));
-
-  // strongest near the top of the screen, like light from above
-  float top = smoothstep(-0.1, 1.0, uv.y);
-  float alpha = ribbon * (0.25 + 0.75 * folds) * (0.35 + 0.65 * top) * uGain;
-
-  // a touch of film grain so gradients never band
-  alpha += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.025;
-  alpha = clamp(alpha, 0.0, 0.7);
-  gl_FragColor = vec4(col * alpha, alpha);
+  float a = clamp(max(col.r, max(col.g, col.b)), 0.0, 0.9);
+  // a touch of film grain so the gradient never bands
+  a = clamp(a + (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.02, 0.0, 0.9);
+  gl_FragColor = vec4(min(col, vec3(a)), a);
 }
 `;
 
-type Palette = { a: number[]; b: number[]; c: number[]; gain: number };
-const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-const PALETTES: Record<"dark" | "light", Palette> = {
-  dark: { a: hex("#0a1450"), b: hex("#2f3fd8"), c: hex("#8a98f0"), gain: 0.62 },
-  light: { a: hex("#b9c6ff"), b: hex("#dcc4ff"), c: hex("#f4f1ff"), gain: 0.5 },
+const MODES = {
+  dark: { gain: 0.8, sat: 1.0 },
+  light: { gain: 0.45, sat: 1.25 },
 };
 
 export default function Backdrop() {
@@ -100,16 +89,16 @@ export default function Backdrop() {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const u = (n: string) => gl.getUniformLocation(prog, n);
-    const uRes = u("uRes"), uTime = u("uTime"), uA = u("uA"), uB = u("uB"), uC = u("uC"), uGain = u("uGain");
+    const uRes = gl.getUniformLocation(prog, "uRes");
+    const uTime = gl.getUniformLocation(prog, "uTime");
+    const uGain = gl.getUniformLocation(prog, "uGain");
+    const uSat = gl.getUniformLocation(prog, "uSat");
 
-    // Smoothly blend palettes when the theme changes.
-    const cur = { ...PALETTES.dark, a: [...PALETTES.dark.a], b: [...PALETTES.dark.b], c: [...PALETTES.dark.c] };
-    const target = () => PALETTES[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
-    const snap = target();
-    cur.a = [...snap.a]; cur.b = [...snap.b]; cur.c = [...snap.c]; cur.gain = snap.gain;
+    // Ease between themes instead of snapping.
+    const target = () => MODES[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
+    const cur = { ...target() };
 
-    const SCALE = 0.5; // render at half resolution; the soft look hides it
+    const SCALE = 0.34; // the glow is all soft edges, so a small buffer is enough
     const resize = () => {
       const w = Math.max(1, Math.round(window.innerWidth * SCALE));
       const h = Math.max(1, Math.round(window.innerHeight * SCALE));
@@ -121,9 +110,10 @@ export default function Backdrop() {
     resize();
     window.addEventListener("resize", resize);
 
+    // Fade the glow out as the hero scrolls away so text stays easy to read.
     const fade = () => {
       const k = Math.min(1, window.scrollY / (window.innerHeight * 1.1));
-      el.style.opacity = String(1 - k * 0.65);
+      el.style.opacity = String(1 - k * 0.8);
     };
     fade();
     window.addEventListener("scroll", fade, { passive: true });
@@ -134,39 +124,30 @@ export default function Backdrop() {
     let last = 0;
 
     const draw = (now: number) => {
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const tp = target();
-      const mix = (from: number[], to: number[]) => from.forEach((v, i) => (from[i] = v + (to[i] - v) * 0.08));
-      mix(cur.a, tp.a);
-      mix(cur.b, tp.b);
-      mix(cur.c, tp.c);
       cur.gain += (tp.gain - cur.gain) * 0.08;
-      gl.uniform3fv(uA, cur.a);
-      gl.uniform3fv(uB, cur.b);
-      gl.uniform3fv(uC, cur.c);
+      cur.sat += (tp.sat - cur.sat) * 0.08;
       gl.uniform1f(uGain, cur.gain);
-      gl.uniform1f(uTime, reduced ? 12 : (now - start) / 1000);
+      gl.uniform1f(uSat, cur.sat);
+      gl.uniform1f(uTime, reduced ? 20 : (now - start) / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
+    const settled = () => {
+      const tp = target();
+      return Math.abs(cur.gain - tp.gain) < 0.002 && Math.abs(cur.sat - tp.sat) < 0.002;
+    };
 
+    // When nothing would change on screen, skip the frame: the canvas keeps
+    // showing its last image and the GPU gets a rest.
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (document.hidden || now - last < 33) return; // ~30fps is plenty for slow silk
+      if (document.hidden || now - last < 33) return; // ~30fps is plenty for a slow glow
+      const still = reduced || window.scrollY > window.innerHeight * 1.3;
+      if (still && settled() && last !== 0) return;
       last = now;
       draw(now);
     };
-    if (reduced) {
-      // Still follow theme changes, just without motion.
-      const tick = (now: number) => {
-        draw(now);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    } else {
-      raf = requestAnimationFrame(loop);
-    }
+    raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -181,8 +162,7 @@ export default function Backdrop() {
 
   return (
     <div className="backdrop" aria-hidden="true">
-      <canvas ref={canvas} className="backdrop-silk" />
-      <div className="backdrop-grid" />
+      <canvas ref={canvas} className="backdrop-glow" />
     </div>
   );
 }
