@@ -60,24 +60,15 @@ function useCanvasTexture(
 }
 
 /* ---------------- logo tiles ---------------- */
-// Every tile is the same square of dark glass with the brand mark in white,
-// lit by the same colour as that project's case-study poster. One family,
-// like a row of app icons, instead of six different logos side by side.
-type Tone = "sand" | "sage" | "paper" | "ink";
+// Every tile is the same square of black glass with the brand mark in
+// white: one family, like a row of dark-mode app icons.
 type TileSpec = {
-  tone: Tone;
   src?: string; // logo image, turned into a white mark
   mark?: "valkyrie" | "opaper"; // drawn marks for projects without a logo file
   size?: number; // fraction of the tile the mark may fill
 };
 
-// Same lights as the .art-* posters in globals.css.
-const TONES: Record<Tone, [string, string, string, string]> = {
-  sand: ["#f6c27a", "#b8702a", "#4a260b", "#140b04"],
-  sage: ["#86e6b4", "#23845a", "#0c3322", "#050e09"],
-  paper: ["#cddbff", "#5476c2", "#16244a", "#060912"],
-  ink: ["#c0adff", "#6345e0", "#21145c", "#07051a"],
-};
+const TILE = "#0b0b0d";
 
 // Turn any logo into a clean white mark. Logos on a solid background are
 // keyed against that background colour (so a maroon badge becomes a white
@@ -129,29 +120,19 @@ function displayFont() {
   return v || "system-ui, sans-serif";
 }
 
-function paintTile(ctx: CanvasRenderingContext2D, s: number, tone: Tone) {
-  const [c0, c1, c2, c3] = TONES[tone];
-  ctx.fillStyle = c3;
-  ctx.fillRect(0, 0, s, s);
-  const g = ctx.createRadialGradient(s * 0.82, s * 0.06, 0, s * 0.82, s * 0.06, s * 1.25);
-  g.addColorStop(0, c0);
-  g.addColorStop(0.22, c1);
-  g.addColorStop(0.55, c2);
-  g.addColorStop(0.9, c3);
+function paintTile(ctx: CanvasRenderingContext2D, s: number) {
+  // near-black with a faint lift towards the top, like lit glass
+  const g = ctx.createLinearGradient(0, 0, 0, s);
+  g.addColorStop(0, "#1c1c20");
+  g.addColorStop(0.55, TILE);
+  g.addColorStop(1, "#050506");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, s, s);
-  // keep the lower half dark so every mark sits on the same calm ground
-  const shade = ctx.createLinearGradient(0, 0, 0, s);
-  shade.addColorStop(0, "rgba(0,0,0,0)");
-  shade.addColorStop(1, "rgba(0,0,0,0.55)");
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, s, s);
-  // glass sheen across the top
-  const sheen = ctx.createLinearGradient(0, 0, 0, s * 0.5);
-  sheen.addColorStop(0, "rgba(255,255,255,0.16)");
+  const sheen = ctx.createLinearGradient(0, 0, 0, s * 0.45);
+  sheen.addColorStop(0, "rgba(255,255,255,0.10)");
   sheen.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = sheen;
-  ctx.fillRect(0, 0, s, s * 0.5);
+  ctx.fillRect(0, 0, s, s * 0.45);
 }
 
 function drawValkyrie(ctx: CanvasRenderingContext2D, s: number) {
@@ -202,7 +183,7 @@ function drawOPaper(ctx: CanvasRenderingContext2D, s: number) {
   ctx.fillText("O-PAPER", s / 2, s * 0.76);
 }
 
-function LogoTile({ tone, src, mark, size = 0.5 }: TileSpec) {
+function LogoTile({ src, mark, size = 0.5 }: TileSpec) {
   const w = 1.15;
   const h = 1.15;
   const r = w * 0.23;
@@ -236,7 +217,7 @@ function LogoTile({ tone, src, mark, size = 0.5 }: TileSpec) {
     S,
     S,
     (ctx, done) => {
-      paintTile(ctx, S, tone);
+      paintTile(ctx, S);
       if (mark === "valkyrie") {
         drawValkyrie(ctx, S);
         return done();
@@ -266,10 +247,10 @@ function LogoTile({ tone, src, mark, size = 0.5 }: TileSpec) {
       img.onerror = done;
       img.src = src;
     },
-    [tone, src, mark, size]
+    [src, mark, size]
   );
 
-  const edge = TONES[tone][3];
+  const edge = TILE;
   return (
     <group>
       {/* dark glass body, so the rim reads the same on every tile */}
@@ -283,7 +264,7 @@ function LogoTile({ tone, src, mark, size = 0.5 }: TileSpec) {
           map={tex}
           emissiveMap={tex}
           emissive={tex ? "#ffffff" : "#000000"}
-          emissiveIntensity={0.55}
+          emissiveIntensity={0.6}
           color={tex ? "#ffffff" : edge}
           roughness={0.3}
           clearcoat={1}
@@ -500,7 +481,7 @@ const items: Item[] = [
   {
     project: "o-paper",
     label: "CrackNonTech · campus growth",
-    tile: { tone: "paper", src: "/logos/cracknontech.png", size: 0.46 },
+    tile: { src: "/logos/cracknontech.png", size: 0.46 },
     pos: [-1.85, -1.0, 1.1],
     mpos: [0, 2.15, -0.6],
     rot: [-0.15, 0.32, 0.05],
@@ -509,7 +490,7 @@ const items: Item[] = [
   {
     project: "go24",
     label: "GO24 · 17 SKUs",
-    tile: { tone: "sand", src: "/logos/go24.png", size: 0.66 },
+    tile: { src: "/logos/go24.png", size: 0.66 },
     pos: [-3.35, -0.2, 0.1],
     mpos: [-1.55, -1.45, 0.4],
     rot: [0.12, 0.5, -0.06],
@@ -518,7 +499,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "CollegeInDino · 10k+ learners",
-    tile: { tone: "sage", src: "/logos/collegeindino.png", size: 0.72 },
+    tile: { src: "/logos/collegeindino.png", size: 0.72 },
     pos: [2.0, 1.1, -0.6],
     mpos: [1.7, 1.35, -0.4],
     rot: [0.1, -0.4, 0.05],
@@ -527,7 +508,7 @@ const items: Item[] = [
   {
     project: "valkyrie",
     label: "Valkyrie browser",
-    tile: { tone: "ink", mark: "valkyrie" },
+    tile: { mark: "valkyrie" },
     pos: [3.35, -0.2, 0.1],
     mpos: [1.55, -1.45, 0.4],
     rot: [0.08, -0.5, 0.08],
@@ -536,7 +517,7 @@ const items: Item[] = [
   {
     project: "o-paper",
     label: "O-Paper · 1,000+ paying",
-    tile: { tone: "paper", mark: "opaper" },
+    tile: { mark: "opaper" },
     pos: [1.85, -1.0, 1.1],
     mpos: [0, -2.25, 0.6],
     rot: [-0.18, -0.3, -0.05],
@@ -545,7 +526,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "MeraIPU · 9k+ users",
-    tile: { tone: "sage", src: "/logos/meraipu.png", size: 0.56 },
+    tile: { src: "/logos/meraipu.png", size: 0.56 },
     pos: [-2.0, 1.1, -0.7],
     mpos: [-1.7, 1.35, -0.4],
     rot: [-0.15, 0.32, 0.05],
