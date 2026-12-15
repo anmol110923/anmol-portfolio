@@ -1,5 +1,5 @@
 // Thin server-side wrappers around Sarvam's REST API.
-// The key is read on the server only — it never reaches the browser.
+// The key is read on the server only; it never reaches the browser.
 
 import { forSpeech } from "./pronounce";
 

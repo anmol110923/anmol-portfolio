@@ -1,6 +1,6 @@
 "use client";
 import { experience, ventures } from "@/lib/content";
-import { scrollToProject } from "@/lib/scroll";
+import { openProject } from "@/lib/scroll";
 import { ArrowIcon } from "./LinkPill";
 
 function Logo({ src, bg, alt, size = 48 }: { src: string; bg: string; alt: string; size?: number }) {
@@ -80,7 +80,7 @@ export default function Experience() {
                     <div className="xp-actions">
                       {x.link ? <Ext href={x.link.href} label={x.link.label} /> : null}
                       {x.project ? (
-                        <button className="xp-story" onClick={() => scrollToProject(x.project!)}>
+                        <button className="xp-story" onClick={() => openProject(x.project!)}>
                           See the project story →
                         </button>
                       ) : null}
@@ -101,9 +101,9 @@ export default function Experience() {
 
         <div className="love" id="ventures">
           <h3 className="love-title">
-            For the love of <em>Products.</em>
+            Things I started <em>on my own.</em>
           </h3>
-          <p className="love-sub">Things I started or built on my own, outside a job.</p>
+          <p className="love-sub">Not for a job. I just wanted them to exist.</p>
 
           <div className="love-startups">
             {ventures
@@ -140,7 +140,7 @@ export default function Experience() {
                   <div className="xp-actions">
                     {v.links?.map((l) => <Ext key={l.href} href={l.href} label={l.label} />)}
                     {v.project ? (
-                      <button className="xp-story" onClick={() => scrollToProject(v.project!)}>
+                      <button className="xp-story" onClick={() => openProject(v.project!)}>
                         See the story →
                       </button>
                     ) : null}
@@ -163,7 +163,7 @@ export default function Experience() {
                     <div className="xp-actions">
                       {v.links?.map((l) => <Ext key={l.href} href={l.href} label={l.label} />)}
                       {v.project ? (
-                        <button className="xp-story" onClick={() => scrollToProject(v.project!)}>
+                        <button className="xp-story" onClick={() => openProject(v.project!)}>
                           See the story →
                         </button>
                       ) : null}

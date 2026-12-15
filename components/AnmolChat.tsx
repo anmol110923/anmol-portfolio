@@ -178,7 +178,7 @@ export default function AnmolChat() {
                 ref={inputRef}
                 rows={1}
                 value={input}
-                placeholder="Type your question — I'll answer out loud"
+                placeholder="Type a question. I'll answer out loud"
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
