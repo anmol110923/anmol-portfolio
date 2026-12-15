@@ -235,7 +235,7 @@ export const featured: Project[] = [
       "Took O-Paper from first idea and feature list all the way to launch.",
     ],
     metrics: [
-      { value: "10,000+", label: "students onboarded" },
+      { value: "1,000+", label: "users onboarded" },
       { value: "1,000+", label: "paying O-Paper users" },
       { value: "+40%", label: "user acquisition" },
     ],
