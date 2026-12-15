@@ -60,19 +60,154 @@ function useCanvasTexture(
 }
 
 /* ---------------- logo tiles ---------------- */
+// Every tile is the same square of dark glass with the brand mark in white,
+// lit by the same colour as that project's case-study poster. One family,
+// like a row of app icons, instead of six different logos side by side.
+type Tone = "sand" | "sage" | "paper" | "ink";
 type TileSpec = {
-  src?: string;
-  bg: string;
-  w?: number;
-  h?: number;
-  pad?: number; // fraction of the tile left empty around the logo
-  glyph?: "valkyrie";
+  tone: Tone;
+  src?: string; // logo image, turned into a white mark
+  mark?: "valkyrie" | "opaper"; // drawn marks for projects without a logo file
+  size?: number; // fraction of the tile the mark may fill
 };
 
-function LogoTile({ src, bg, w = 1.15, h = 1.15, pad = 0.16, glyph }: TileSpec) {
-  const r = Math.min(w, h) * 0.22;
-  const depth = 0.12;
-  const bevel = 0.035;
+// Same lights as the .art-* posters in globals.css.
+const TONES: Record<Tone, [string, string, string, string]> = {
+  sand: ["#f6c27a", "#b8702a", "#4a260b", "#140b04"],
+  sage: ["#86e6b4", "#23845a", "#0c3322", "#050e09"],
+  paper: ["#cddbff", "#5476c2", "#16244a", "#060912"],
+  ink: ["#c0adff", "#6345e0", "#21145c", "#07051a"],
+};
+
+// Turn any logo into a clean white mark. Logos on a solid background are
+// keyed against that background colour (so a maroon badge becomes a white
+// crest with its lettering cut out); transparent logos keep their shape.
+function whiteMark(img: HTMLImageElement) {
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth;
+  c.height = img.naturalHeight;
+  const ctx = c.getContext("2d")!;
+  ctx.drawImage(img, 0, 0);
+  const im = ctx.getImageData(0, 0, c.width, c.height);
+  const d = im.data;
+  const solid = d[3] > 200;
+  const [br, bg, bb] = [d[0], d[1], d[2]];
+  for (let i = 0; i < d.length; i += 4) {
+    let a = d[i + 3] / 255;
+    if (solid) {
+      const dist = Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb) / 441;
+      a *= Math.min(1, Math.max(0, (dist - 0.06) / 0.22));
+    }
+    d[i] = d[i + 1] = d[i + 2] = 255;
+    d[i + 3] = Math.round(a * 255);
+  }
+  ctx.putImageData(im, 0, 0);
+
+  // Trim to the mark itself, so every logo fills its tile by the same amount
+  // whatever margins its image file came with.
+  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) {
+    for (let x = 0; x < c.width; x++) {
+      if (d[(y * c.width + x) * 4 + 3] > 24) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (x1 < x0) return c;
+  const t = document.createElement("canvas");
+  t.width = x1 - x0 + 1;
+  t.height = y1 - y0 + 1;
+  t.getContext("2d")!.drawImage(c, x0, y0, t.width, t.height, 0, 0, t.width, t.height);
+  return t;
+}
+
+function displayFont() {
+  const v = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim();
+  return v || "system-ui, sans-serif";
+}
+
+function paintTile(ctx: CanvasRenderingContext2D, s: number, tone: Tone) {
+  const [c0, c1, c2, c3] = TONES[tone];
+  ctx.fillStyle = c3;
+  ctx.fillRect(0, 0, s, s);
+  const g = ctx.createRadialGradient(s * 0.82, s * 0.06, 0, s * 0.82, s * 0.06, s * 1.25);
+  g.addColorStop(0, c0);
+  g.addColorStop(0.22, c1);
+  g.addColorStop(0.55, c2);
+  g.addColorStop(0.9, c3);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, s, s);
+  // keep the lower half dark so every mark sits on the same calm ground
+  const shade = ctx.createLinearGradient(0, 0, 0, s);
+  shade.addColorStop(0, "rgba(0,0,0,0)");
+  shade.addColorStop(1, "rgba(0,0,0,0.55)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, s, s);
+  // glass sheen across the top
+  const sheen = ctx.createLinearGradient(0, 0, 0, s * 0.5);
+  sheen.addColorStop(0, "rgba(255,255,255,0.16)");
+  sheen.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sheen;
+  ctx.fillRect(0, 0, s, s * 0.5);
+}
+
+function drawValkyrie(ctx: CanvasRenderingContext2D, s: number) {
+  const cx = s / 2;
+  const cy = s * 0.5;
+  const k = s * 0.24;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.moveTo(cx - k, cy - k * 0.8);
+  ctx.lineTo(cx - k * 0.42, cy - k * 0.8);
+  ctx.lineTo(cx, cy + k * 0.3);
+  ctx.lineTo(cx + k * 0.42, cy - k * 0.8);
+  ctx.lineTo(cx + k, cy - k * 0.8);
+  ctx.lineTo(cx + k * 0.17, cy + k * 0.95);
+  ctx.lineTo(cx - k * 0.17, cy + k * 0.95);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function drawOPaper(ctx: CanvasRenderingContext2D, s: number) {
+  const font = displayFont();
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#ffffff";
+  // a sheet of paper with a folded corner, then the name
+  const w = s * 0.26;
+  const h = s * 0.32;
+  const x = s / 2 - w / 2;
+  const y = s * 0.2;
+  const f = w * 0.32;
+  ctx.lineWidth = s * 0.028;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + w - f, y);
+  ctx.lineTo(x + w, y + f);
+  ctx.lineTo(x + w, y + h);
+  ctx.lineTo(x, y + h);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x + w - f, y);
+  ctx.lineTo(x + w - f, y + f);
+  ctx.lineTo(x + w, y + f);
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.font = `800 ${Math.round(s * 0.13)}px ${font}`;
+  ctx.fillText("O-PAPER", s / 2, s * 0.76);
+}
+
+function LogoTile({ tone, src, mark, size = 0.5 }: TileSpec) {
+  const w = 1.15;
+  const h = 1.15;
+  const r = w * 0.23;
+  const depth = 0.1;
+  const bevel = 0.04;
 
   const body = useMemo(() => {
     const g = new THREE.ExtrudeGeometry(roundedRect(w, h, r), {
@@ -80,96 +215,83 @@ function LogoTile({ src, bg, w = 1.15, h = 1.15, pad = 0.16, glyph }: TileSpec) 
       bevelEnabled: true,
       bevelThickness: bevel,
       bevelSize: bevel,
-      bevelSegments: 4,
-      curveSegments: 16,
+      bevelSegments: 5,
+      curveSegments: 20,
     });
     g.translate(0, 0, -depth / 2);
     return g;
-  }, [w, h, r]);
+  }, [r]);
 
   // Front face: same rounded outline with UVs stretched across it.
   const face = useMemo(() => {
-    const g = new THREE.ShapeGeometry(roundedRect(w, h, r), 16);
+    const g = new THREE.ShapeGeometry(roundedRect(w, h, r), 20);
     const pos = g.attributes.position;
     const uv = g.attributes.uv;
-    for (let i = 0; i < pos.count; i++) {
-      uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / h + 0.5);
-    }
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / h + 0.5);
     return g;
-  }, [w, h, r]);
+  }, [r]);
 
-  const px = 512;
-  const cw = px;
-  const ch = Math.round((px * h) / w);
+  const S = 512;
   const tex = useCanvasTexture(
-    cw,
-    ch,
+    S,
+    S,
     (ctx, done) => {
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, cw, ch);
-      if (glyph === "valkyrie") {
-        drawValkyrie(ctx, cw, ch);
-        done();
+      paintTile(ctx, S, tone);
+      if (mark === "valkyrie") {
+        drawValkyrie(ctx, S);
+        return done();
+      }
+      if (mark === "opaper") {
+        const font = displayFont();
+        document.fonts.load(`800 64px ${font}`).finally(() => {
+          drawOPaper(ctx, S);
+          done();
+        });
         return;
       }
       if (!src) return done();
       const img = new Image();
       img.onload = () => {
-        const bw = cw * (1 - pad * 2);
-        const bh = ch * (1 - pad * 2);
-        const s = Math.min(bw / img.width, bh / img.height);
-        const dw = img.width * s;
-        const dh = img.height * s;
-        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        const m = whiteMark(img);
+        const box = S * size;
+        const k = Math.min(box / m.width, box / m.height);
+        const dw = m.width * k;
+        const dh = m.height * k;
+        ctx.shadowColor = "rgba(0,0,0,0.35)";
+        ctx.shadowBlur = S * 0.03;
+        ctx.shadowOffsetY = S * 0.01;
+        ctx.drawImage(m, (S - dw) / 2, (S - dh) / 2, dw, dh);
         done();
       };
       img.onerror = done;
       img.src = src;
     },
-    [src, bg, w, h, pad, glyph]
+    [tone, src, mark, size]
   );
 
+  const edge = TONES[tone][3];
   return (
     <group>
+      {/* dark glass body, so the rim reads the same on every tile */}
       <mesh geometry={body}>
-        <meshPhysicalMaterial color={bg} roughness={0.35} clearcoat={1} clearcoatRoughness={0.2} />
+        <meshPhysicalMaterial color={edge} roughness={0.22} metalness={0.1} clearcoat={1} clearcoatRoughness={0.08} />
       </mesh>
       <mesh geometry={face} position={[0, 0, depth / 2 + bevel + 0.002]}>
-        {/* keyed so the shader recompiles once the logo texture arrives */}
-        <meshStandardMaterial key={tex ? tex.uuid : "empty"} map={tex} color={tex ? "#ffffff" : bg} roughness={0.45} />
+        {/* keyed so the shader recompiles once the texture arrives */}
+        <meshPhysicalMaterial
+          key={tex ? tex.uuid : "empty"}
+          map={tex}
+          emissiveMap={tex}
+          emissive={tex ? "#ffffff" : "#000000"}
+          emissiveIntensity={0.55}
+          color={tex ? "#ffffff" : edge}
+          roughness={0.3}
+          clearcoat={1}
+          clearcoatRoughness={0.1}
+        />
       </mesh>
     </group>
   );
-}
-
-// Valkyrie has no public logo yet: a wing-like "V" mark in its own style.
-function drawValkyrie(ctx: CanvasRenderingContext2D, w: number, h: number) {
-  const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, "#26262c");
-  g.addColorStop(1, "#0e0e10");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  const cx = w / 2;
-  const cy = h * 0.44;
-  const s = w * 0.3;
-  const mark = ctx.createLinearGradient(cx - s, cy - s, cx + s, cy + s);
-  mark.addColorStop(0, "#d9d3ff");
-  mark.addColorStop(1, "#8f84ff");
-  ctx.fillStyle = mark;
-  ctx.beginPath();
-  ctx.moveTo(cx - s, cy - s * 0.75);
-  ctx.lineTo(cx - s * 0.45, cy - s * 0.75);
-  ctx.lineTo(cx, cy + s * 0.35);
-  ctx.lineTo(cx + s * 0.45, cy - s * 0.75);
-  ctx.lineTo(cx + s, cy - s * 0.75);
-  ctx.lineTo(cx + s * 0.18, cy + s * 0.95);
-  ctx.lineTo(cx - s * 0.18, cy + s * 0.95);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = "#cfc9ff";
-  ctx.font = `500 ${Math.round(w * 0.085)}px system-ui, sans-serif`;
-  ctx.textAlign = "center";
-  ctx.fillText("VALKYRIE", cx, h * 0.86);
 }
 
 /* ---------------- Anmol.ai: the talking bot at the centre ---------------- */
@@ -377,8 +499,8 @@ type Item = {
 const items: Item[] = [
   {
     project: "o-paper",
-    label: "O-Paper · 1,000+ paying",
-    tile: { src: "/logos/cracknontech.png", bg: "#ffffff", pad: 0.14 },
+    label: "CrackNonTech · campus growth",
+    tile: { tone: "paper", src: "/logos/cracknontech.png", size: 0.46 },
     pos: [-1.85, -1.0, 1.1],
     mpos: [0, 2.15, -0.6],
     rot: [-0.15, 0.32, 0.05],
@@ -387,7 +509,7 @@ const items: Item[] = [
   {
     project: "go24",
     label: "GO24 · 17 SKUs",
-    tile: { src: "/logos/go24.png", bg: "#17181a", w: 1.5, h: 0.95, pad: 0.17 },
+    tile: { tone: "sand", src: "/logos/go24.png", size: 0.66 },
     pos: [-3.35, -0.2, 0.1],
     mpos: [-1.55, -1.45, 0.4],
     rot: [0.12, 0.5, -0.06],
@@ -396,7 +518,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "CollegeInDino · 10k+ learners",
-    tile: { src: "/logos/collegeindino.png", bg: "#7d0000", pad: 0.04 },
+    tile: { tone: "sage", src: "/logos/collegeindino.png", size: 0.72 },
     pos: [2.0, 1.1, -0.6],
     mpos: [1.7, 1.35, -0.4],
     rot: [0.1, -0.4, 0.05],
@@ -405,7 +527,7 @@ const items: Item[] = [
   {
     project: "valkyrie",
     label: "Valkyrie browser",
-    tile: { bg: "#151517", glyph: "valkyrie" },
+    tile: { tone: "ink", mark: "valkyrie" },
     pos: [3.35, -0.2, 0.1],
     mpos: [1.55, -1.45, 0.4],
     rot: [0.08, -0.5, 0.08],
@@ -413,8 +535,8 @@ const items: Item[] = [
   },
   {
     project: "o-paper",
-    label: "CrackNonTech · O-Paper",
-    tile: { src: "/logos/cracknontech-wordmark.png", bg: "#121417", w: 1.55, h: 0.8, pad: 0.1 },
+    label: "O-Paper · 1,000+ paying",
+    tile: { tone: "paper", mark: "opaper" },
     pos: [1.85, -1.0, 1.1],
     mpos: [0, -2.25, 0.6],
     rot: [-0.18, -0.3, -0.05],
@@ -423,7 +545,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "MeraIPU · 9k+ users",
-    tile: { src: "/logos/meraipu.png", bg: "#2f0a0a", pad: 0.02 },
+    tile: { tone: "sage", src: "/logos/meraipu.png", size: 0.56 },
     pos: [-2.0, 1.1, -0.7],
     mpos: [-1.7, 1.35, -0.4],
     rot: [-0.15, 0.32, 0.05],
