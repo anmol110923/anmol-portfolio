@@ -60,39 +60,46 @@ function useCanvasTexture(
 }
 
 /* ---------------- name tiles ---------------- */
-// Every tile is the same square of black glass with the project's name set
-// in the site's display type. No logos: one family, one voice.
+// Every tile is the same glass square with the project's name set in the
+// site's display type, coloured the way its own logo is.
+type Ink = string | "cnt"; // a colour, or CrackNonTech's teal-to-violet gradient
 type TileSpec = {
-  lines: string[]; // the name, split where it should wrap
+  bg: string[]; // diagonal gradient stops, light to dark
+  lines: [string, Ink][][]; // each line is coloured runs of text
 };
 
-const TILE = "#0b0b0d";
+const CNT = ["#19b39b", "#3b82f6", "#7c5cf6"];
 
 function displayFont() {
   const v = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim();
   return v || "system-ui, sans-serif";
 }
 
-function paintTile(ctx: CanvasRenderingContext2D, s: number) {
-  // near-black with a faint lift towards the top, like lit glass
-  const g = ctx.createLinearGradient(0, 0, 0, s);
-  g.addColorStop(0, "#1c1c20");
-  g.addColorStop(0.55, TILE);
-  g.addColorStop(1, "#050506");
+function paintTile(ctx: CanvasRenderingContext2D, s: number, bg: string[]) {
+  const g = ctx.createLinearGradient(0, 0, s, s);
+  bg.forEach((c, i) => g.addColorStop(bg.length === 1 ? 0 : i / (bg.length - 1), c));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, s, s);
+  // a little depth towards the bottom, and glass sheen across the top
+  const shade = ctx.createLinearGradient(0, 0, 0, s);
+  shade.addColorStop(0.5, "rgba(0,0,0,0)");
+  shade.addColorStop(1, "rgba(0,0,0,0.28)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, s, s);
   const sheen = ctx.createLinearGradient(0, 0, 0, s * 0.45);
-  sheen.addColorStop(0, "rgba(255,255,255,0.10)");
+  sheen.addColorStop(0, "rgba(255,255,255,0.16)");
   sheen.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = sheen;
   ctx.fillRect(0, 0, s, s * 0.45);
 }
 
+const lineText = (line: [string, Ink][]) => line.map(([t]) => t).join("");
+
 // Every name is set at the same size: the largest that lets the widest
-// line on any tile fit. Equal type reads as one set; GO24 doesn't shout.
-function drawName(ctx: CanvasRenderingContext2D, s: number, lines: string[]) {
+// line on any tile fit. Equal type reads as one set.
+function drawName(ctx: CanvasRenderingContext2D, s: number, lines: [string, Ink][][]) {
   const font = displayFont();
-  const all = items.flatMap((it) => it.tile.lines);
+  const all = items.flatMap((it) => it.tile.lines.map(lineText));
   const maxW = s * 0.8;
   let size = s * 0.22;
   const fit = () => {
@@ -102,13 +109,31 @@ function drawName(ctx: CanvasRenderingContext2D, s: number, lines: string[]) {
   while (fit() > maxW && size > 12) size *= 0.95;
   const lh = size * 1.05;
   const top = s / 2 - (lh * lines.length) / 2 + lh * 0.5;
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
+  ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  lines.forEach((l, i) => ctx.fillText(l, s / 2, top + i * lh));
+  ctx.shadowColor = "rgba(0,0,0,0.25)";
+  ctx.shadowBlur = s * 0.02;
+  ctx.shadowOffsetY = s * 0.006;
+  lines.forEach((line, i) => {
+    const y = top + i * lh;
+    const total = ctx.measureText(lineText(line)).width;
+    let x = s / 2 - total / 2;
+    for (const [t, ink] of line) {
+      const w = ctx.measureText(t).width;
+      if (ink === "cnt") {
+        const g = ctx.createLinearGradient(x, 0, x + total, 0);
+        CNT.forEach((c, k) => g.addColorStop(k / (CNT.length - 1), c));
+        ctx.fillStyle = g;
+      } else {
+        ctx.fillStyle = ink;
+      }
+      ctx.fillText(t, x, y);
+      x += w;
+    }
+  });
 }
 
-function LogoTile({ lines }: TileSpec) {
+function LogoTile({ bg, lines }: TileSpec) {
   const w = 1.15;
   const h = 1.15;
   const r = w * 0.23;
@@ -138,12 +163,12 @@ function LogoTile({ lines }: TileSpec) {
   }, [r]);
 
   const S = 512;
-  const key = lines.join("|");
+  const key = JSON.stringify([bg, lines]);
   const tex = useCanvasTexture(
     S,
     S,
     (ctx, done) => {
-      paintTile(ctx, S);
+      paintTile(ctx, S, bg);
       // wait for the display font so the name isn't drawn in a fallback face
       document.fonts.load(`800 64px ${displayFont()}`).finally(() => {
         drawName(ctx, S, lines);
@@ -153,11 +178,12 @@ function LogoTile({ lines }: TileSpec) {
     [key]
   );
 
+  const edge = bg[bg.length - 1];
   return (
     <group>
-      {/* black glass body, so the rim reads the same on every tile */}
+      {/* glass body in the tile's darkest colour, so the rim matches its face */}
       <mesh geometry={body}>
-        <meshPhysicalMaterial color={TILE} roughness={0.22} metalness={0.1} clearcoat={1} clearcoatRoughness={0.08} />
+        <meshPhysicalMaterial color={edge} roughness={0.22} metalness={0.1} clearcoat={1} clearcoatRoughness={0.08} />
       </mesh>
       <mesh geometry={face} position={[0, 0, depth / 2 + bevel + 0.002]}>
         {/* keyed so the shader recompiles once the texture arrives */}
@@ -166,8 +192,8 @@ function LogoTile({ lines }: TileSpec) {
           map={tex}
           emissiveMap={tex}
           emissive={tex ? "#ffffff" : "#000000"}
-          emissiveIntensity={0.6}
-          color={tex ? "#ffffff" : TILE}
+          emissiveIntensity={0.5}
+          color={tex ? "#ffffff" : edge}
           roughness={0.3}
           clearcoat={1}
           clearcoatRoughness={0.1}
@@ -383,7 +409,7 @@ const items: Item[] = [
   {
     project: "o-paper",
     label: "CrackNonTech · campus growth",
-    tile: { lines: ["CRACK", "NONTECH"] },
+    tile: { bg: CNT, lines: [[["CRACK", "#ffffff"]], [["NONTECH", "#ffffff"]]] },
     pos: [-1.85, -1.0, 1.1],
     mpos: [0, 2.15, -0.6],
     rot: [-0.15, 0.32, 0.05],
@@ -392,7 +418,7 @@ const items: Item[] = [
   {
     project: "go24",
     label: "GO24 · 17 SKUs",
-    tile: { lines: ["GO24"] },
+    tile: { bg: ["#26272b", "#141416"], lines: [[["GO", "#ffffff"], ["24", "#c6dd3a"]]] },
     pos: [-3.35, -0.2, 0.1],
     mpos: [-1.55, -1.45, 0.4],
     rot: [0.12, 0.5, -0.06],
@@ -401,7 +427,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "CollegeInDino · 10k+ learners",
-    tile: { lines: ["COLLEGE", "INDINO"] },
+    tile: { bg: ["#a3120f", "#7d0000", "#3f0000"], lines: [[["COLLEGE", "#ffffff"]], [["INDINO", "#ffffff"]]] },
     pos: [2.0, 1.1, -0.6],
     mpos: [1.7, 1.35, -0.4],
     rot: [0.1, -0.4, 0.05],
@@ -410,7 +436,7 @@ const items: Item[] = [
   {
     project: "valkyrie",
     label: "Valkyrie browser",
-    tile: { lines: ["VALKYRIE"] },
+    tile: { bg: ["#8f84ff", "#5b3fd6", "#1d1250"], lines: [[["VALKYRIE", "#f3f0ff"]]] },
     pos: [3.35, -0.2, 0.1],
     mpos: [1.55, -1.45, 0.4],
     rot: [0.08, -0.5, 0.08],
@@ -419,7 +445,7 @@ const items: Item[] = [
   {
     project: "o-paper",
     label: "O-Paper · 1,000+ paying",
-    tile: { lines: ["O-PAPER"] },
+    tile: { bg: ["#132048", "#0b1230", "#060a1a"], lines: [[["O-PAPER", "cnt"]]] },
     pos: [1.85, -1.0, 1.1],
     mpos: [0, -2.25, 0.6],
     rot: [-0.18, -0.3, -0.05],
@@ -428,7 +454,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "MeraIPU · 9k+ users",
-    tile: { lines: ["MERAIPU"] },
+    tile: { bg: ["#4a1210", "#2f0a0a", "#1c0505"], lines: [[["MERA", "#f47b2a"], ["IPU", "#ffffff"]]] },
     pos: [-2.0, 1.1, -0.7],
     mpos: [-1.7, 1.35, -0.4],
     rot: [-0.15, 0.32, 0.05],
