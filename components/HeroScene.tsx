@@ -59,61 +59,14 @@ function useCanvasTexture(
   return tex;
 }
 
-/* ---------------- logo tiles ---------------- */
-// Every tile is the same square of black glass with the brand mark in
-// white: one family, like a row of dark-mode app icons.
+/* ---------------- name tiles ---------------- */
+// Every tile is the same square of black glass with the project's name set
+// in the site's display type. No logos: one family, one voice.
 type TileSpec = {
-  src?: string; // logo image, turned into a white mark
-  mark?: "valkyrie" | "opaper"; // drawn marks for projects without a logo file
-  size?: number; // fraction of the tile the mark may fill
+  lines: string[]; // the name, split where it should wrap
 };
 
 const TILE = "#0b0b0d";
-
-// Turn any logo into a clean white mark. Logos on a solid background are
-// keyed against that background colour (so a maroon badge becomes a white
-// crest with its lettering cut out); transparent logos keep their shape.
-function whiteMark(img: HTMLImageElement) {
-  const c = document.createElement("canvas");
-  c.width = img.naturalWidth;
-  c.height = img.naturalHeight;
-  const ctx = c.getContext("2d")!;
-  ctx.drawImage(img, 0, 0);
-  const im = ctx.getImageData(0, 0, c.width, c.height);
-  const d = im.data;
-  const solid = d[3] > 200;
-  const [br, bg, bb] = [d[0], d[1], d[2]];
-  for (let i = 0; i < d.length; i += 4) {
-    let a = d[i + 3] / 255;
-    if (solid) {
-      const dist = Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb) / 441;
-      a *= Math.min(1, Math.max(0, (dist - 0.06) / 0.22));
-    }
-    d[i] = d[i + 1] = d[i + 2] = 255;
-    d[i + 3] = Math.round(a * 255);
-  }
-  ctx.putImageData(im, 0, 0);
-
-  // Trim to the mark itself, so every logo fills its tile by the same amount
-  // whatever margins its image file came with.
-  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
-  for (let y = 0; y < c.height; y++) {
-    for (let x = 0; x < c.width; x++) {
-      if (d[(y * c.width + x) * 4 + 3] > 24) {
-        if (x < x0) x0 = x;
-        if (x > x1) x1 = x;
-        if (y < y0) y0 = y;
-        if (y > y1) y1 = y;
-      }
-    }
-  }
-  if (x1 < x0) return c;
-  const t = document.createElement("canvas");
-  t.width = x1 - x0 + 1;
-  t.height = y1 - y0 + 1;
-  t.getContext("2d")!.drawImage(c, x0, y0, t.width, t.height, 0, 0, t.width, t.height);
-  return t;
-}
 
 function displayFont() {
   const v = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim();
@@ -135,55 +88,27 @@ function paintTile(ctx: CanvasRenderingContext2D, s: number) {
   ctx.fillRect(0, 0, s, s * 0.45);
 }
 
-function drawValkyrie(ctx: CanvasRenderingContext2D, s: number) {
-  const cx = s / 2;
-  const cy = s * 0.5;
-  const k = s * 0.24;
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.moveTo(cx - k, cy - k * 0.8);
-  ctx.lineTo(cx - k * 0.42, cy - k * 0.8);
-  ctx.lineTo(cx, cy + k * 0.3);
-  ctx.lineTo(cx + k * 0.42, cy - k * 0.8);
-  ctx.lineTo(cx + k, cy - k * 0.8);
-  ctx.lineTo(cx + k * 0.17, cy + k * 0.95);
-  ctx.lineTo(cx - k * 0.17, cy + k * 0.95);
-  ctx.closePath();
-  ctx.fill();
-}
-
-function drawOPaper(ctx: CanvasRenderingContext2D, s: number) {
+// Every name is set at the same size: the largest that lets the widest
+// line on any tile fit. Equal type reads as one set; GO24 doesn't shout.
+function drawName(ctx: CanvasRenderingContext2D, s: number, lines: string[]) {
   const font = displayFont();
+  const all = items.flatMap((it) => it.tile.lines);
+  const maxW = s * 0.8;
+  let size = s * 0.22;
+  const fit = () => {
+    ctx.font = `800 ${Math.round(size)}px ${font}`;
+    return Math.max(...all.map((l) => ctx.measureText(l).width));
+  };
+  while (fit() > maxW && size > 12) size *= 0.95;
+  const lh = size * 1.05;
+  const top = s / 2 - (lh * lines.length) / 2 + lh * 0.5;
   ctx.fillStyle = "#ffffff";
-  ctx.strokeStyle = "#ffffff";
-  // a sheet of paper with a folded corner, then the name
-  const w = s * 0.26;
-  const h = s * 0.32;
-  const x = s / 2 - w / 2;
-  const y = s * 0.2;
-  const f = w * 0.32;
-  ctx.lineWidth = s * 0.028;
-  ctx.lineJoin = "round";
-  ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.lineTo(x + w - f, y);
-  ctx.lineTo(x + w, y + f);
-  ctx.lineTo(x + w, y + h);
-  ctx.lineTo(x, y + h);
-  ctx.closePath();
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x + w - f, y);
-  ctx.lineTo(x + w - f, y + f);
-  ctx.lineTo(x + w, y + f);
-  ctx.stroke();
   ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  ctx.font = `800 ${Math.round(s * 0.13)}px ${font}`;
-  ctx.fillText("O-PAPER", s / 2, s * 0.76);
+  ctx.textBaseline = "middle";
+  lines.forEach((l, i) => ctx.fillText(l, s / 2, top + i * lh));
 }
 
-function LogoTile({ src, mark, size = 0.5 }: TileSpec) {
+function LogoTile({ lines }: TileSpec) {
   const w = 1.15;
   const h = 1.15;
   const r = w * 0.23;
@@ -213,49 +138,26 @@ function LogoTile({ src, mark, size = 0.5 }: TileSpec) {
   }, [r]);
 
   const S = 512;
+  const key = lines.join("|");
   const tex = useCanvasTexture(
     S,
     S,
     (ctx, done) => {
       paintTile(ctx, S);
-      if (mark === "valkyrie") {
-        drawValkyrie(ctx, S);
-        return done();
-      }
-      if (mark === "opaper") {
-        const font = displayFont();
-        document.fonts.load(`800 64px ${font}`).finally(() => {
-          drawOPaper(ctx, S);
-          done();
-        });
-        return;
-      }
-      if (!src) return done();
-      const img = new Image();
-      img.onload = () => {
-        const m = whiteMark(img);
-        const box = S * size;
-        const k = Math.min(box / m.width, box / m.height);
-        const dw = m.width * k;
-        const dh = m.height * k;
-        ctx.shadowColor = "rgba(0,0,0,0.35)";
-        ctx.shadowBlur = S * 0.03;
-        ctx.shadowOffsetY = S * 0.01;
-        ctx.drawImage(m, (S - dw) / 2, (S - dh) / 2, dw, dh);
+      // wait for the display font so the name isn't drawn in a fallback face
+      document.fonts.load(`800 64px ${displayFont()}`).finally(() => {
+        drawName(ctx, S, lines);
         done();
-      };
-      img.onerror = done;
-      img.src = src;
+      });
     },
-    [src, mark, size]
+    [key]
   );
 
-  const edge = TILE;
   return (
     <group>
-      {/* dark glass body, so the rim reads the same on every tile */}
+      {/* black glass body, so the rim reads the same on every tile */}
       <mesh geometry={body}>
-        <meshPhysicalMaterial color={edge} roughness={0.22} metalness={0.1} clearcoat={1} clearcoatRoughness={0.08} />
+        <meshPhysicalMaterial color={TILE} roughness={0.22} metalness={0.1} clearcoat={1} clearcoatRoughness={0.08} />
       </mesh>
       <mesh geometry={face} position={[0, 0, depth / 2 + bevel + 0.002]}>
         {/* keyed so the shader recompiles once the texture arrives */}
@@ -265,7 +167,7 @@ function LogoTile({ src, mark, size = 0.5 }: TileSpec) {
           emissiveMap={tex}
           emissive={tex ? "#ffffff" : "#000000"}
           emissiveIntensity={0.6}
-          color={tex ? "#ffffff" : edge}
+          color={tex ? "#ffffff" : TILE}
           roughness={0.3}
           clearcoat={1}
           clearcoatRoughness={0.1}
@@ -481,7 +383,7 @@ const items: Item[] = [
   {
     project: "o-paper",
     label: "CrackNonTech · campus growth",
-    tile: { src: "/logos/cracknontech.png", size: 0.46 },
+    tile: { lines: ["CRACK", "NONTECH"] },
     pos: [-1.85, -1.0, 1.1],
     mpos: [0, 2.15, -0.6],
     rot: [-0.15, 0.32, 0.05],
@@ -490,7 +392,7 @@ const items: Item[] = [
   {
     project: "go24",
     label: "GO24 · 17 SKUs",
-    tile: { src: "/logos/go24.png", size: 0.66 },
+    tile: { lines: ["GO24"] },
     pos: [-3.35, -0.2, 0.1],
     mpos: [-1.55, -1.45, 0.4],
     rot: [0.12, 0.5, -0.06],
@@ -499,7 +401,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "CollegeInDino · 10k+ learners",
-    tile: { src: "/logos/collegeindino.png", size: 0.72 },
+    tile: { lines: ["COLLEGE", "INDINO"] },
     pos: [2.0, 1.1, -0.6],
     mpos: [1.7, 1.35, -0.4],
     rot: [0.1, -0.4, 0.05],
@@ -508,7 +410,7 @@ const items: Item[] = [
   {
     project: "valkyrie",
     label: "Valkyrie browser",
-    tile: { mark: "valkyrie" },
+    tile: { lines: ["VALKYRIE"] },
     pos: [3.35, -0.2, 0.1],
     mpos: [1.55, -1.45, 0.4],
     rot: [0.08, -0.5, 0.08],
@@ -517,7 +419,7 @@ const items: Item[] = [
   {
     project: "o-paper",
     label: "O-Paper · 1,000+ paying",
-    tile: { mark: "opaper" },
+    tile: { lines: ["O-PAPER"] },
     pos: [1.85, -1.0, 1.1],
     mpos: [0, -2.25, 0.6],
     rot: [-0.18, -0.3, -0.05],
@@ -526,7 +428,7 @@ const items: Item[] = [
   {
     project: "collegeindino",
     label: "MeraIPU · 9k+ users",
-    tile: { src: "/logos/meraipu.png", size: 0.56 },
+    tile: { lines: ["MERAIPU"] },
     pos: [-2.0, 1.1, -0.7],
     mpos: [-1.7, 1.35, -0.4],
     rot: [-0.15, 0.32, 0.05],
