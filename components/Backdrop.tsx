@@ -1,12 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// Apple-style glow behind the page: four soft colour lights (blue, violet,
-// pink, amber) drifting slowly along the top edge over a plain black page,
-// in the spirit of the Apple Intelligence glow. One small WebGL shader, no
-// libraries. Drawn at a third of the screen's resolution and ~30fps, paused
-// when the tab is hidden or the hero is scrolled away, and frozen for
-// reduced-motion users.
+// Blue silk behind the hero, after 21st.dev: slow diagonal folds of deep
+// blue over a near-black page, lit along their crests. One small WebGL
+// shader, no libraries. Drawn at a third of the screen's resolution and
+// ~30fps, paused when the tab is hidden or the hero is scrolled away, and
+// frozen for reduced-motion users.
 
 const VERT = `
 attribute vec2 a;
@@ -18,42 +17,44 @@ precision mediump float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform float uGain;   // overall strength (lower on the light theme)
-uniform float uSat;    // colour strength (higher on the light theme)
+uniform float uSat;    // unused, kept for the theme easing
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-
-vec3 light(vec2 p, vec2 c, float r, vec3 col) {
-  vec2 d = p - c;
-  d.y *= 1.6;                       // wide, low lights, like a horizon glow
-  return col * exp(-dot(d, d) / (r * r));
-}
 
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
   float ar = uRes.x / uRes.y;
-  vec2 p = vec2(uv.x * ar, uv.y);
-  float t = uTime * 0.11;
+  vec2 p = vec2((uv.x - 0.5) * ar, uv.y);
+  float t = uTime * 0.07;
 
-  vec3 col = vec3(0.0);
-  col += light(p, vec2(ar * (0.18 + 0.07 * sin(t * 1.1)),       1.10 + 0.04 * cos(t * 0.9)), 0.46, vec3(0.16, 0.45, 1.00));
-  col += light(p, vec2(ar * (0.42 + 0.08 * cos(t * 0.8)),       1.13 + 0.03 * sin(t * 1.3)), 0.42, vec3(0.55, 0.32, 1.00));
-  col += light(p, vec2(ar * (0.64 + 0.07 * sin(t * 0.7 + 1.0)), 1.10 + 0.04 * sin(t)),       0.44, vec3(1.00, 0.30, 0.62));
-  col += light(p, vec2(ar * (0.86 + 0.06 * cos(t * 1.2)),       1.08 + 0.04 * cos(t * 0.7)), 0.38, vec3(1.00, 0.58, 0.22));
+  // warp the plane twice so the folds bend like cloth
+  vec2 q = p * 1.5;
+  q += 0.38 * vec2(sin(q.y * 1.6 + t * 2.6), sin(q.x * 1.2 - t * 2.0));
+  q += 0.18 * vec2(sin(q.y * 3.1 - t * 1.5), sin(q.x * 2.6 + t * 1.8));
+  float w = q.x * 1.25 + q.y * 1.7;           // folds run on a diagonal
+  float fold = 0.5 + 0.5 * sin(w * 2.1 + sin(w * 0.8 - t * 1.3) * 1.4);
 
-  // soften towards white where lights overlap, then fade out down the page
-  col = mix(vec3(dot(col, vec3(0.333))), col, uSat);
-  col *= smoothstep(0.05, 0.95, uv.y) * uGain;
+  float body = smoothstep(0.1, 1.0, fold);
+  float crest = pow(fold, 16.0);
+  vec3 col = vec3(0.01, 0.03, 0.22) * body;                 // deep navy in the troughs
+  col = mix(col, vec3(0.02, 0.16, 1.0), pow(body, 3.2) * 0.9); // electric blue on the folds
+  col += vec3(0.55, 0.66, 1.0) * crest * 0.5;               // light caught on the crests
 
-  float a = clamp(max(col.r, max(col.g, col.b)), 0.0, 0.9);
-  // a touch of film grain so the gradient never bands
-  a = clamp(a + (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.02, 0.0, 0.9);
+  // strongest at the top corners, quieter behind the headline, gone by mid page
+  float top = smoothstep(0.22, 1.0, uv.y);
+  float mid = exp(-pow((uv.x - 0.5) * 2.4, 2.0)) * smoothstep(0.35, 0.8, uv.y);
+  col *= top * (1.0 - 0.6 * mid) * uGain;
+
+  float a = clamp(max(col.r, max(col.g, col.b)), 0.0, 0.95);
+  // a touch of film grain so the folds never band
+  a = clamp(a + (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.02, 0.0, 0.95);
   gl_FragColor = vec4(min(col, vec3(a)), a);
 }
 `;
 
 const MODES = {
-  dark: { gain: 0.8, sat: 1.0 },
-  light: { gain: 0.45, sat: 1.25 },
+  dark: { gain: 1.0, sat: 1.0 },
+  light: { gain: 0.55, sat: 1.0 },
 };
 
 export default function Backdrop() {

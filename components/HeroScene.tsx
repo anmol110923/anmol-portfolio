@@ -10,7 +10,7 @@ import {
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { setState, voiceLevel } from "@/lib/store";
-import { scrollToProject } from "@/lib/scroll";
+import { scrollToId, scrollToProject } from "@/lib/scroll";
 
 const isDark = () =>
   typeof document !== "undefined" && document.documentElement.dataset.theme === "dark";
@@ -153,176 +153,38 @@ function VoiceBeacon({ position }: { position: [number, number, number] }) {
   );
 }
 
-/* ---------------- the solar system ---------------- */
-// Anmol.ai is the sun. The projects orbit it in order: CollegeInDino,
-// MeraIPU, CrackNonTech, GO24 and Valkyrie. Each planet
-// is striped in its brand's colours; inner planets orbit faster.
-type Body = {
+/* ---------------- the badge ring ---------------- */
+// Every company and project as a glossy 3D app-icon badge, circling
+// Anmol.ai on a slow turntable. Hover lifts a badge and names it; click
+// jumps to its case study, or to the experience section.
+type Badge = {
   id: string;
-  project: string; // case study to open on click
   name: string;
-  ink: string | "cnt"; // label colour, or CrackNonTech's gradient
-  split?: [string, string, string]; // two-tone label: first part, its colour, rest
-  note: string; // shown on hover
-  bands: string[]; // surface colours, pole to pole
-  size: number;
-  orbit: number; // distance from what it circles
-  speed: number; // radians per second
-  phase: number;
-  ring?: string; // a Saturn-style ring in this colour
-  logo?: string; // brand logo worn as a badge on each side ("valkyrie" = drawn V mark)
-  moons?: Body[];
+  note: string;
+  bg: string; // badge colour, also its edges
+  logo: string; // file, or "valkyrie" for the drawn V mark
+  fit: "cover" | "contain"; // cover: the logo has its own background
+  pad?: number; // inset for contain, as a share of the badge
+  go: () => void;
 };
 
-// Two layouts: wide and gently tilted on desktop, rounder and more
-// top-down on phones. R is each planet's distance from the sun, in order.
-type Layout = { R: number[]; moonR: number; size: number; K: number; tilt: number; lift: number; bot: number };
-const WIDE: Layout = { R: [2.1, 3.1, 4.1, 5.1, 6.1], moonR: 0.62, size: 1.25, K: 0.45, tilt: 0.42, lift: 0.1, bot: 1 };
-const TALL: Layout = { R: [1.3, 1.8, 2.3, 2.8, 3.3], moonR: 0.36, size: 0.9, K: 0.8, tilt: 0.8, lift: 0.1, bot: 0.8 };
-
-const SYSTEM: Body[] = [
-  {
-    id: "collegeindino",
-    logo: "/logos/collegeindino.png",
-    project: "collegeindino",
-    name: "CollegeInDino",
-    ink: "#ffffff",
-    note: "10k+ learners",
-    bands: ["#3f0000", "#7d0000", "#a3120f", "#e9e1d8", "#a3120f", "#7d0000", "#3f0000"],
-    size: 0.24,
-    orbit: 1.8,
-    speed: 0.32,
-    phase: 0.6,
-  },
-  {
-    id: "meraipu",
-    logo: "/logos/meraipu.png",
-    project: "collegeindino",
-    name: "MeraIPU",
-    ink: "#ffffff",
-    split: ["Mera", "#f47b2a", "IPU"],
-    note: "9k+ users",
-    bands: ["#1c0505", "#4a1210", "#f47b2a", "#ffb27a", "#f47b2a", "#4a1210", "#1c0505"],
-    size: 0.3,
-    orbit: 2.5,
-    speed: 0.195,
-    phase: 2.5,
-  },
-  {
-    id: "cracknontech",
-    logo: "/logos/cracknontech.png",
-    project: "o-paper",
-    name: "CrackNonTech",
-    ink: "cnt",
-    note: "1,000+ users onboarded",
-    bands: ["#0f6e60", "#19b39b", "#3b82f6", "#7c5cf6", "#3b82f6", "#19b39b", "#0f6e60"],
-    size: 0.32,
-    orbit: 3.25,
-    speed: 0.132,
-    phase: 4.3,
-  },
-  {
-    id: "go24",
-    logo: "/logos/go24.png",
-    project: "go24",
-    name: "GO24",
-    ink: "#ffffff",
-    split: ["GO", "#ffffff", "24"],
-    note: "17 SKUs",
-    bands: ["#0e0e10", "#26272b", "#c6dd3a", "#2b2c30", "#9fb52a", "#1a1b1e", "#0e0e10"],
-    size: 0.4,
-    orbit: 3.95,
-    speed: 0.098,
-    phase: 5.6,
-    ring: "#c6dd3a",
-  },
-  {
-    id: "valkyrie",
-    logo: "valkyrie",
-    project: "valkyrie",
-    name: "Valkyrie",
-    ink: "#c9c0ff",
-    note: "Chromium browser",
-    bands: ["#2a1a7a", "#5b3fd6", "#8f84ff", "#d9d3ff", "#8f84ff", "#5b3fd6", "#2a1a7a"],
-    size: 0.27,
-    orbit: 4.6,
-    speed: 0.075,
-    phase: 1.4,
-  },
+const BADGES: Badge[] = [
+  { id: "go24", name: "GO24", note: "Associate Product Manager", bg: "#0c0c0e", logo: "/logos/go24.png", fit: "contain", pad: 0.15, go: () => scrollToProject("go24") },
+  { id: "drdo", name: "DRDO", note: "Research Intern", bg: "#ffffff", logo: "/logos/drdo.png", fit: "contain", pad: 0.1, go: () => scrollToId("experience") },
+  { id: "meraipu", name: "MeraIPU", note: "9,000+ students", bg: "#1c0505", logo: "/logos/meraipu.png", fit: "cover", go: () => scrollToProject("collegeindino") },
+  { id: "cracknontech", name: "CrackNonTech", note: "1,000+ users onboarded", bg: "#0f1016", logo: "/logos/cracknontech.png", fit: "contain", pad: 0.2, go: () => scrollToProject("o-paper") },
+  { id: "collegeindino", name: "CollegeInDino", note: "10k+ learners", bg: "#7d0000", logo: "/logos/collegeindino.png", fit: "cover", go: () => scrollToProject("collegeindino") },
+  { id: "nextup", name: "NextUp Robotics", note: "Data Analyst Intern", bg: "#ffffff", logo: "/logos/nextup.svg", fit: "contain", pad: 0.12, go: () => scrollToId("experience") },
+  { id: "valkyrie", name: "Valkyrie", note: "Chromium browser", bg: "#4b33c9", logo: "valkyrie", fit: "contain", pad: 0.24, go: () => scrollToProject("valkyrie") },
 ];
 
-// A banded, gas-giant surface in the brand's colours. Seeded so every visit
-// draws the same planet.
-function planetTexture(bands: string[], seed: number) {
-  const W = 1024;
-  const H = 512;
-  const k = W / 512;
-  const c = document.createElement("canvas");
-  c.width = W;
-  c.height = H;
-  const ctx = c.getContext("2d")!;
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  bands.forEach((col, i) => g.addColorStop(i / (bands.length - 1), col));
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
-  let s = Math.floor(seed * 1e4) || 7;
-  const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 70; i++) {
-    const y = rand() * H;
-    const h = (1 + rand() * 5) * k;
-    const amp = (2 + rand() * 6) * k;
-    const f = 1 + Math.floor(rand() * 3);
-    ctx.fillStyle = rand() > 0.5 ? `rgba(255,255,255,${0.03 + rand() * 0.08})` : `rgba(0,0,0,${0.04 + rand() * 0.1})`;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    for (let x = 0; x <= W; x += 16 * k) ctx.lineTo(x, y + Math.sin((x / W) * Math.PI * 2 * f + i) * amp);
-    for (let x = W; x >= 0; x -= 16 * k) ctx.lineTo(x, y + h + Math.sin((x / W) * Math.PI * 2 * f + i) * amp);
-    ctx.closePath();
-    ctx.fill();
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
-}
+// Wide, shallow ring on desktop; tighter and smaller on phones.
+type Ring = { rx: number; rz: number; drop: number; size: number; bot: number; lift: number };
+const WIDE: Ring = { rx: 5.6, rz: 2.4, drop: 0.95, size: 1.05, bot: 1.05, lift: 0.1 };
+const TALL: Ring = { rx: 2.6, rz: 1.5, drop: 0.78, size: 0.7, bot: 0.8, lift: 0.05 };
 
-// Logos on a solid background lose that background (keeping their own
-// colours); transparent logos are used as they are. Margins are trimmed so
-// every badge fills its spot evenly.
-function cutout(img: HTMLImageElement) {
-  const c = document.createElement("canvas");
-  c.width = img.naturalWidth;
-  c.height = img.naturalHeight;
-  const x = c.getContext("2d")!;
-  x.drawImage(img, 0, 0);
-  const im = x.getImageData(0, 0, c.width, c.height);
-  const d = im.data;
-  if (d[3] > 200) {
-    const [br, bg, bb] = [d[0], d[1], d[2]];
-    for (let i = 0; i < d.length; i += 4) {
-      const dist = Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb) / 441;
-      d[i + 3] = Math.round(d[i + 3] * Math.min(1, Math.max(0, (dist - 0.06) / 0.22)));
-    }
-    x.putImageData(im, 0, 0);
-  }
-  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
-  for (let y = 0; y < c.height; y++) {
-    for (let k = 0; k < c.width; k++) {
-      if (d[(y * c.width + k) * 4 + 3] > 24) {
-        if (k < x0) x0 = k;
-        if (k > x1) x1 = k;
-        if (y < y0) y0 = y;
-        if (y > y1) y1 = y;
-      }
-    }
-  }
-  if (x1 < x0) return c;
-  const t = document.createElement("canvas");
-  t.width = x1 - x0 + 1;
-  t.height = y1 - y0 + 1;
-  t.getContext("2d")!.drawImage(c, x0, y0, t.width, t.height, 0, 0, t.width, t.height);
-  return t;
-}
+const reducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Valkyrie has no logo file yet: its white "V" mark.
 function valkyrieMark() {
@@ -345,186 +207,218 @@ function valkyrieMark() {
   return c;
 }
 
-// Badge style: one large logo on each side of the planet, on a soft dark
-// patch so it reads against the stripes. The texture is 2:1, so a square
-// box in pixels is square on the equator.
-function addBadges(tex: THREE.CanvasTexture, mark: HTMLCanvasElement) {
-  const c = tex.image as HTMLCanvasElement;
-  const ctx = c.getContext("2d")!;
-  const W = c.width, H = c.height;
-  const box = W * 0.225;
-  for (const u of [0.25, 0.75]) {
-    const cx = W * u, cy = H / 2, r = box * 0.83;
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    g.addColorStop(0, "rgba(0,0,0,0.55)");
-    g.addColorStop(0.65, "rgba(0,0,0,0.35)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    const s = Math.min(box / mark.width, box / mark.height);
-    const w = mark.width * s, h = mark.height * s;
-    ctx.drawImage(mark, cx - w / 2, cy - h / 2, w, h);
+const TEX = 512;
+const CORNER = 0.23; // corner radius, as a share of the badge face
+
+function roundRect(x: CanvasRenderingContext2D, s: number, r: number) {
+  x.beginPath();
+  x.moveTo(r, 0);
+  x.arcTo(s, 0, s, s, r);
+  x.arcTo(s, s, 0, s, r);
+  x.arcTo(0, s, 0, 0, r);
+  x.arcTo(0, 0, s, 0, r);
+  x.closePath();
+}
+
+// The badge face: colour, logo, then an app-icon gloss (a soft highlight on
+// the top half and a hairline rim) so every logo sits on the same material.
+function paintFace(c: HTMLCanvasElement, b: Badge, img: CanvasImageSource | null, iw = 1, ih = 1) {
+  const x = c.getContext("2d")!;
+  const s = TEX;
+  x.clearRect(0, 0, s, s);
+  x.save();
+  roundRect(x, s, s * CORNER);
+  x.clip();
+  if (b.id === "valkyrie") {
+    const g = x.createLinearGradient(0, 0, s, s);
+    g.addColorStop(0, "#8b74ff");
+    g.addColorStop(1, "#3a22b0");
+    x.fillStyle = g;
+  } else {
+    x.fillStyle = b.bg;
   }
-  tex.needsUpdate = true;
+  x.fillRect(0, 0, s, s);
+  if (img) {
+    if (b.fit === "cover") {
+      const k = Math.max(s / iw, s / ih);
+      x.drawImage(img, (s - iw * k) / 2, (s - ih * k) / 2, iw * k, ih * k);
+    } else {
+      const box = s * (1 - 2 * (b.pad ?? 0.15));
+      const k = Math.min(box / iw, box / ih);
+      x.drawImage(img, (s - iw * k) / 2, (s - ih * k) / 2, iw * k, ih * k);
+    }
+  }
+  const hi = x.createLinearGradient(0, 0, 0, s);
+  hi.addColorStop(0, "rgba(255,255,255,0.30)");
+  hi.addColorStop(0.42, "rgba(255,255,255,0.04)");
+  hi.addColorStop(0.5, "rgba(255,255,255,0)");
+  hi.addColorStop(1, "rgba(0,0,0,0.16)");
+  x.fillStyle = hi;
+  x.fillRect(0, 0, s, s);
+  x.restore();
+  roundRect(x, s, s * CORNER);
+  x.lineWidth = 6;
+  x.strokeStyle = "rgba(255,255,255,0.22)";
+  x.stroke();
 }
 
-const reducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function OrbitPath({ r, k }: { r: number; k: number }) {
-  const mat = useRef<THREE.MeshBasicMaterial>(null);
-  const dark = useRef<boolean | null>(null);
-  useFrame(() => {
-    const d = isDark();
-    if (!mat.current || d === dark.current) return;
-    dark.current = d;
-    mat.current.color.set(d ? "#ffffff" : "#1d1d1f");
-    mat.current.opacity = d ? 0.16 : 0.18;
-  });
-  return (
-    <group scale={[1, 1, k]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[r, 0.006, 6, 220]} />
-        <meshBasicMaterial ref={mat} transparent opacity={0.16} depthWrite={false} />
-      </mesh>
-    </group>
-  );
+// One shared bevelled slab: a rounded square extruded with soft edges.
+function slabGeometry(size: number) {
+  const bev = size * 0.05;
+  const h = size / 2 - bev;
+  const r = size * CORNER - bev * 0.5;
+  const sh = new THREE.Shape();
+  sh.moveTo(-h + r, -h);
+  sh.lineTo(h - r, -h);
+  sh.quadraticCurveTo(h, -h, h, -h + r);
+  sh.lineTo(h, h - r);
+  sh.quadraticCurveTo(h, h, h - r, h);
+  sh.lineTo(-h + r, h);
+  sh.quadraticCurveTo(-h, h, -h, h - r);
+  sh.lineTo(-h, -h + r);
+  sh.quadraticCurveTo(-h, -h, -h + r, -h);
+  const depth = size * 0.1;
+  const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 5, curveSegments: 10 });
+  g.translate(0, 0, -depth / 2);
+  return { geo: g, front: depth / 2 + bev, face: 2 * h };
 }
 
-function PlanetLabel({ b, hover, moon }: { b: Body; hover: boolean; moon?: boolean }) {
+function BadgeLabel({ b, on }: { b: Badge; on: boolean }) {
   return (
-    <div className={`planet-label ${hover ? "is-on" : ""} ${moon ? "is-moon" : ""}`}>
-      <span className="pl-name">
-        {b.split ? (
-          <>
-            <span style={{ color: b.split[1] }}>{b.split[0]}</span>
-            <span style={{ color: b.id === "go24" ? "#c6dd3a" : "#ffffff" }}>{b.split[2]}</span>
-          </>
-        ) : b.ink === "cnt" ? (
-          <span className="pl-grad">{b.name}</span>
-        ) : (
-          <span style={{ color: b.ink }}>{b.name}</span>
-        )}
-      </span>
-      <span className="pl-note">{b.note}</span>
+    <div className={`badge-label ${on ? "is-on" : ""}`}>
+      <span className="bl-name">{b.name}</span>
+      <span className="bl-note">{b.note}</span>
     </div>
   );
 }
 
-function Planet({ b, orbit, L, moon = false }: { b: Body; orbit: number; L: Layout; moon?: boolean }) {
-  const size = b.size * L.size;
-  const pos = useRef<THREE.Group>(null);
-  const grow = useRef<THREE.Group>(null);
-  const spin = useRef<THREE.Mesh>(null);
-  const [hover, setHover] = useState(false);
-  const tex = useMemo(() => planetTexture(b.bands, b.orbit + b.size), [b]);
-  useEffect(() => () => tex.dispose(), [tex]);
-  // The stripes show at once; the logo badges are painted on when the image arrives.
+function BadgeTile({ b, i, n, R, spin, hovered, setHovered }: {
+  b: Badge; i: number; n: number; R: Ring;
+  spin: React.MutableRefObject<number>;
+  hovered: string | null; setHovered: (id: string | null) => void;
+}) {
+  const root = useRef<THREE.Group>(null);
+  const tilt = useRef<THREE.Group>(null);
+  const on = hovered === b.id;
+  const { geo, front, face } = useMemo(() => slabGeometry(R.size), [R.size]);
+  const canvas = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = TEX;
+    paintFace(c, b, null);
+    return c;
+  }, [b]);
+  const tex = useMemo(() => {
+    const t = new THREE.CanvasTexture(canvas);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }, [canvas]);
+  useEffect(() => () => { tex.dispose(); geo.dispose(); }, [tex, geo]);
+
+  // Paint the logo on once it has loaded.
   useEffect(() => {
-    if (!b.logo) return;
     if (b.logo === "valkyrie") {
-      addBadges(tex, valkyrieMark());
+      const m = valkyrieMark();
+      paintFace(canvas, b, m, m.width, m.height);
+      tex.needsUpdate = true;
       return;
     }
     let live = true;
     const img = new Image();
-    img.onload = () => live && addBadges(tex, cutout(img));
-    img.src = b.logo;
-    return () => {
-      live = false;
+    img.onload = () => {
+      if (!live) return;
+      paintFace(canvas, b, img, img.naturalWidth || 256, img.naturalHeight || 256);
+      tex.needsUpdate = true;
     };
-  }, [tex, b.logo]);
-  const target = useMemo(() => new THREE.Vector3(1, 1, 1), []);
-  const pace = useMemo(() => (reducedMotion() ? 0.2 : 1), []);
+    img.src = b.logo;
+    return () => { live = false; };
+  }, [b, canvas, tex]);
 
-  useFrame((state, dt) => {
-    const a = b.phase + state.clock.elapsedTime * b.speed * pace;
-    pos.current?.position.set(Math.cos(a) * orbit, 0, Math.sin(a) * orbit * L.K);
-    if (spin.current) spin.current.rotation.y += dt * 0.35 * pace;
-    if (grow.current) {
-      target.setScalar(hover ? 1.15 : 1);
-      grow.current.scale.lerp(target, 0.15);
+  const base = (i / n) * Math.PI * 2;
+  const grow = useMemo(() => new THREE.Vector3(1, 1, 1), []);
+  const edge = useMemo(() => new THREE.Color(b.bg).multiplyScalar(b.bg === "#ffffff" ? 0.86 : 0.8), [b.bg]);
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime;
+    const a = base + spin.current;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    root.current?.position.set(s * R.rx, -c * R.drop + Math.sin(t * 0.9 + i * 1.7) * 0.05, c * R.rz);
+    if (tilt.current) {
+      // Turn with the ring so the sides show their depth, but never so far
+      // that a logo goes unreadable.
+      tilt.current.rotation.y = s * 0.42;
+      tilt.current.rotation.x = -0.06 + Math.sin(t * 0.7 + i) * 0.04;
+      grow.setScalar(on ? 1.16 : 1);
+      tilt.current.scale.lerp(grow, 0.15);
     }
   });
 
   return (
-    <group ref={pos}>
-      <group ref={grow}>
-        <mesh
-          ref={spin}
-          rotation={[0, 0, 0.18]}
-          onPointerOver={(e) => {
-            e.stopPropagation();
-            setHover(true);
-            document.body.style.cursor = "pointer";
-          }}
-          onPointerOut={() => {
-            setHover(false);
-            document.body.style.cursor = "";
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
-            scrollToProject(b.project);
-          }}
-        >
-          <sphereGeometry args={[size, 48, 32]} />
-          <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={0.18} roughness={0.55} metalness={0.05} />
+    <group ref={root}>
+      <group
+        ref={tilt}
+        onPointerOver={(e) => { e.stopPropagation(); setHovered(b.id); document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { setHovered(null); document.body.style.cursor = ""; }}
+        onClick={(e) => { e.stopPropagation(); b.go(); }}
+      >
+        <mesh geometry={geo}>
+          <meshPhysicalMaterial color={edge} roughness={0.32} metalness={0.15} clearcoat={1} clearcoatRoughness={0.12} />
         </mesh>
-        {b.ring ? (
-          <mesh rotation={[-Math.PI / 2 + 0.38, 0, 0.25]}>
-            <ringGeometry args={[size * 1.35, size * 1.95, 96]} />
-            <meshStandardMaterial color={b.ring} emissive={b.ring} emissiveIntensity={0.3} transparent opacity={0.55} side={THREE.DoubleSide} depthWrite={false} />
-          </mesh>
-        ) : null}
+        <mesh position={[0, 0, front + 0.002]}>
+          <planeGeometry args={[face, face]} />
+          <meshPhysicalMaterial map={tex} transparent alphaTest={0.02} roughness={0.35} clearcoat={1} clearcoatRoughness={0.06} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.28} />
+        </mesh>
       </group>
-
-      {b.moons?.map((m) => (
-        <group key={m.id}>
-          <OrbitPath r={L.moonR} k={L.K} />
-          <Planet b={m} orbit={L.moonR} L={L} moon />
-        </group>
-      ))}
-
-      <Html center wrapperClass="r3f-label" style={{ pointerEvents: "none" }} position={[0, -(size + (moon ? 0.12 : 0.2)), 0]} zIndexRange={[10, 0]}>
-        <PlanetLabel b={b} hover={hover} moon={moon} />
+      <Html center wrapperClass="r3f-label" style={{ pointerEvents: "none" }} position={[0, -(R.size * 0.5 + 0.22), 0]} zIndexRange={[10, 0]}>
+        <BadgeLabel b={b} on={on} />
       </Html>
     </group>
   );
 }
 
+function BadgeRing({ R }: { R: Ring }) {
+  const spin = useRef(0);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const pace = useMemo(() => (reducedMotion() ? 0 : 1), []);
+  useFrame((_, dt) => {
+    // The ring stops while a badge is hovered, so it is easy to click.
+    if (!hovered) spin.current += Math.min(dt, 0.05) * 0.16 * pace;
+  });
+  return (
+    <>
+      {BADGES.map((b, i) => (
+        <BadgeTile key={b.id} b={b} i={i} n={BADGES.length} R={R} spin={spin} hovered={hovered} setHovered={setHovered} />
+      ))}
+    </>
+  );
+}
+
 function Scene({ compact }: { compact: boolean }) {
-  const L = compact ? TALL : WIDE;
-  // Shrink the whole system on narrow screens so GO24 and its ring stay in frame.
+  const R = compact ? TALL : WIDE;
+  // Shrink the ring on narrow screens so the side badges stay in frame.
   const vw = useThree((st) => st.viewport.width);
-  const reach = L.R[L.R.length - 1] + 0.5 * L.size * 1.95;
-  const fit = Math.min(1, (vw / 2) * 0.94 / reach);
+  const reach = R.rx + R.size * 0.7;
+  const fit = Math.min(1, ((vw / 2) * 0.94) / reach);
 
   return (
     <>
       <ambientLight intensity={0.5} />
       <directionalLight position={[4, 6, 5]} intensity={0.8} />
       <Environment resolution={128}>
-        <Lightformer form="rect" intensity={2.2} position={[0, 5, -6]} scale={[12, 4, 1]} color="#fff7ec" />
-        <Lightformer form="rect" intensity={1.4} position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} color="#ffe4ef" />
-        <Lightformer form="rect" intensity={1.4} position={[6, 1, 2]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} color="#e2f3ff" />
-        <Lightformer form="circle" intensity={1.2} position={[0, -4, 3]} scale={3} color="#fdf6e3" />
+        <Lightformer form="rect" intensity={2.2} position={[0, 5, -6]} scale={[12, 4, 1]} color="#f4f6ff" />
+        <Lightformer form="rect" intensity={1.4} position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} color="#dfe6ff" />
+        <Lightformer form="rect" intensity={1.6} position={[6, 1, 2]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} color="#5b7bff" />
+        <Lightformer form="circle" intensity={1.2} position={[0, -4, 3]} scale={3} color="#ffffff" />
       </Environment>
 
       <PresentationControls global snap polar={[-0.15, 0.25]} azimuth={[-0.5, 0.5]} speed={1.2}>
-        <group position={[0, L.lift - 0.05, 0]}>
-          {/* the sun: Anmol.ai, which also lights its planets */}
-          <group scale={L.bot}>
+        <group position={[0, R.lift, 0]}>
+          <group scale={R.bot}>
             <AnmolAI />
           </group>
-          <pointLight position={[0, 0.05, 0]} intensity={30} color="#efe9ff" />
-
-          <group rotation={[L.tilt, 0, 0]} scale={fit}>
-            {SYSTEM.map((b, i) => (
-              <group key={b.id}>
-                <OrbitPath r={L.R[i]} k={L.K} />
-                <Planet b={b} orbit={L.R[i]} L={L} />
-              </group>
-            ))}
+          <group scale={fit}>
+            <BadgeRing R={R} />
           </group>
         </group>
       </PresentationControls>
