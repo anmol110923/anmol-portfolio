@@ -790,29 +790,45 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
 .r3f-label { pointer-events: none; }
 
 /* ---------- hero: planet labels ---------- */
-.planet-label {
-  display: inline-flex; flex-direction: column; align-items: center;
-  padding: 2px 7px; border-radius: 999px; white-space: nowrap;
-  background: rgba(10, 10, 12, 0.5); border: 1px solid rgba(255, 255, 255, 0.08);
-  opacity: 0.88;
-  transition: padding 0.25s var(--ease);
+
+/* ---------- hero theme: 21st.dev blue on near-black, MeraIPU's Syne ---------- */
+.hero { --hero-blue: #0033ff; --hero-blue-2: #4d6bff; }
+/* a faint dot field behind the headline, fading out towards the edges */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 38%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(70% 60% at 50% 38%, #000 20%, transparent 75%);
 }
-.pl-name {
-  font-family: var(--display); font-stretch: 112%; font-weight: 800;
-  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25;
+[data-theme="light"] .hero::before { background-image: radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1.2px); }
+.hero .hero-title {
+  font-family: var(--font-hero), var(--display);
+  font-stretch: normal;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  max-width: 920px;
+  font-size: clamp(40px, 5.6vw, 84px);
 }
-.pl-grad { background: linear-gradient(90deg, #19b39b, #3b82f6, #7c5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.pl-note {
-  font-size: 10px; color: rgba(255, 255, 255, 0.75); line-height: 1.3;
-  max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.25s var(--ease), opacity 0.2s;
+.hero .hero-title em { font-weight: 700; color: var(--hero-blue-2); }
+[data-theme="light"] .hero .hero-title em { color: var(--hero-blue); }
+.hero .btn-dark { background: var(--hero-blue); color: #fff; box-shadow: 0 10px 30px -10px rgba(0, 51, 255, 0.65), inset 0 1px 0 rgba(255,255,255,0.22); }
+.hero .btn-dark:hover { background: #1a47ff; }
+.hero .orb-glow { background: radial-gradient(circle, rgba(0, 51, 255, 0.55) 0%, rgba(0, 51, 255, 0.18) 45%, transparent 70%); animation: none; }
+
+/* badge labels under the 3D logo badges */
+.badge-label {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 11px; border-radius: 10px; white-space: nowrap;
+  background: rgba(12, 12, 16, 0.82); border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(-4px); transition: opacity .18s var(--ease), transform .18s var(--ease);
 }
-.planet-label.is-on { padding: 5px 10px; opacity: 1; background: rgba(10, 10, 12, 0.8); }
-.planet-label.is-on .pl-note { max-height: 18px; opacity: 1; margin-top: 2px; }
-.planet-label.is-moon { padding: 1px 6px; }
-.planet-label.is-moon .pl-name { font-size: 8px; }
+.badge-label.is-on { opacity: 1; transform: none; }
+.bl-name { font: 600 12px/1.2 var(--sans); color: #fff; }
+.bl-note { font: 11px/1.2 var(--sans); color: rgba(255,255,255,0.62); }
 @media (max-width: 899px) {
-  .planet-label { padding: 1px 5px; }
-  .pl-name { font-size: 8.5px; letter-spacing: 0.06em; }
-  .planet-label.is-moon .pl-name { font-size: 8px; }
-  .pl-note { font-size: 9px; }
+  .hero .hero-title { font-size: clamp(32px, 9vw, 44px); }
 }

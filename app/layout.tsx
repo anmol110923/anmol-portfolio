@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist } from "next/font/google";
+import { Archivo, Geist, Syne } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/lib/content";
 
@@ -11,6 +11,13 @@ const display = Archivo({
   axes: ["wdth"],
   display: "swap",
   variable: "--font-display",
+});
+// Syne, the heading face of MeraIPU, sets the hero headline.
+const hero = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+  variable: "--font-hero",
 });
 const sans = Geist({
   subsets: ["latin"],
@@ -38,7 +45,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${display.variable} ${sans.variable} ${hero.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
