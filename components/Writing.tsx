@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { mediumProfile, posts } from "@/lib/writing";
+import { getPosts, mediumProfile } from "@/lib/writing";
 import { LinkPill } from "./LinkPill";
 import PostList from "./PostList";
 
 export default function Writing() {
+  const posts = getPosts();
   return (
     <section className="writing" id="writing">
       <div className="container">

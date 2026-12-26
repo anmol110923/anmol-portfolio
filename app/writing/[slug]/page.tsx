@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { profile } from "@/lib/content";
-import { excerpt, formatDate, getPost, posts, SITE, type Post } from "@/lib/writing";
+import { excerpt, formatDate, getPost, getPosts, SITE, type Post } from "@/lib/writing";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }));
-}
+// Rendered per visit. A cached "not found" from before a scheduled post's date
+// could otherwise linger, or come back without its metadata.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
@@ -30,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: post.date,
       authors: [profile.name],
+      images: post.video ? [`${SITE}${post.video}.jpg`] : undefined,
     },
   };
 }
@@ -55,7 +54,8 @@ function source(post: Post) {
 export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
-  const i = posts.indexOf(post);
+  const posts = getPosts();
+  const i = posts.findIndex((p) => p.slug === post.slug);
   const newer = posts[i - 1];
   const older = posts[i + 1];
   const jsonLd = {
@@ -80,6 +80,12 @@ export default async function PostPage({ params }: Props) {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
           </p>
         </header>
+        {post.note ? <p className="post-note">{post.note}</p> : null}
+        {post.video ? (
+          <video className="post-video" controls playsInline preload="none" poster={`${post.video}.jpg`}>
+            <source src={`${post.video}.mp4`} type="video/mp4" />
+          </video>
+        ) : null}
         <div className="post-body">
           {post.blocks.map((b, n) => {
             if (b.t === "h") return <h2 key={n}>{b.text}</h2>;
@@ -94,8 +100,13 @@ export default async function PostPage({ params }: Props) {
             return <p key={n}><Text>{b.text}</Text></p>;
           })}
           <p className="post-source">
-            First shared on LinkedIn on {formatDate(post.date)}:{" "}
-            <a href={post.linkedin} target="_blank" rel="noopener noreferrer">{source(post)}</a>.
+            First shared on LinkedIn on {formatDate(post.date)}
+            {post.linkedin ? (
+              <>
+                : <a href={post.linkedin} target="_blank" rel="noopener noreferrer">{source(post)}</a>
+              </>
+            ) : null}
+            .
           </p>
         </div>
       </article>

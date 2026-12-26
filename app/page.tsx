@@ -10,6 +10,9 @@ import TourBar from "@/components/TourBar";
 import AnmolChat from "@/components/AnmolChat";
 import AnmolBot from "@/components/AnmolBot";
 
+// Lets scheduled posts appear without a new deploy.
+export const revalidate = 300;
+
 export default function Home() {
   return (
     <>

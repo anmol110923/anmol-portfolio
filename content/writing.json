@@ -1,5 +1,916 @@
 [
  {
+  "slug": "tofu-mofu-bofu",
+  "title": "TOFU, MOFU, BOFU",
+  "topic": "Marketing",
+  "date": "2027-01-24T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/tofu-mofu-bofu",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "If every post says \"Book a demo\", you're proposing on the first date."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "TOFU, MOFU and BOFU are the top, middle and bottom of the funnel. It's a funnel because many people notice you, fewer consider you and fewer still buy. Each group is asking a different question:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "TOFU (top): \"I have a problem.\"",
+     "MOFU (middle): \"What are my options?\"",
+     "BOFU (bottom): \"Is this the one?\""
+    ]
+   },
+   {
+    "t": "h",
+    "text": "What to make for each"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "TOFU: teach something useful, and barely mention yourself",
+     "MOFU: comparisons, guides and case studies that help them choose",
+     "BOFU: demos, pricing, trials and proof that remove the last doubt"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "An example"
+   },
+   {
+    "t": "p",
+    "text": "Say you sell invoicing software to freelancers:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "TOFU: Why freelancers get paid late",
+     "MOFU: Spreadsheet or software, an honest comparison",
+     "BOFU: Send your first invoice in two minutes"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "Why bother with the top"
+   },
+   {
+    "t": "p",
+    "text": "In B2B, Professor John Dawes estimates that only about 5% of buyers are in the market in a given quarter."
+   },
+   {
+    "t": "p",
+    "text": "The other 95% will buy later, from someone they remember."
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "p",
+    "text": "Label your last ten posts T, M or B. If they're all one letter, you've found the gap. Then judge each stage by its own job. Did new people notice? Did they come back? Did they buy?"
+   },
+   {
+    "t": "p",
+    "text": "That's 10 of 10. Purple cow, flywheel, blue ocean, category, halo, Lindy, AIDA, product-market fit, share of voice, funnel."
+   },
+   {
+    "t": "p",
+    "text": "Which one will you use first?"
+   },
+   {
+    "t": "p",
+    "text": "Source: John Dawes, Ehrenberg-Bass Institute, with the LinkedIn B2B Institute (2021)"
+   }
+  ]
+ },
+ {
+  "slug": "share-of-voice",
+  "title": "Share of Voice",
+  "topic": "Marketing",
+  "date": "2027-01-21T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/share-of-voice",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "You can't outspend the big brands. But you can be the loudest in a smaller room."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "Share of voice is how much of the talking in your category is you. Traditionally it's your ad spend divided by everyone's. Today people also count search, social and press mentions."
+   },
+   {
+    "t": "p",
+    "text": "Now put it next to your market share. 20% of the sales but 30% of the voice? You're 10 points louder than you are big. That gap is called excess share of voice."
+   },
+   {
+    "t": "h",
+    "text": "Why it matters"
+   },
+   {
+    "t": "p",
+    "text": "Brands that are louder than their size tend to grow. Brands that are quieter than their size tend to shrink. More people have heard of you, so more people think of you when they need to buy."
+   },
+   {
+    "t": "h",
+    "text": "How much it buys"
+   },
+   {
+    "t": "p",
+    "text": "Nielsen looked at 123 brands. On average, 10 extra points of voice came with about half a point of market share in a year. Slow, and an average, not a promise."
+   },
+   {
+    "t": "p",
+    "text": "And it wasn't a fair fight. For the same 10 points:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Market leaders gained 1.4 points",
+     "Challengers gained 0.4"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "p",
+    "text": "If you're small, shouting in a big room is a poor deal. Pick a smaller room. In all of accounting software, you're a whisper. In accounting for wedding photographers, the same budget could make you the loudest one there."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Choose a category small enough to be heard in",
+     "Estimate your share of voice and your market share there",
+     "Aim to keep voice above market share, for months rather than weeks",
+     "Have something worth saying"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Loud and dull is still dull."
+   },
+   {
+    "t": "p",
+    "text": "9 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "In which room could you be the loudest?"
+   },
+   {
+    "t": "p",
+    "text": "Source: Nielsen, \"Budgeting for the Upturn: Does Share of Voice Matter?\" (2009), on consumer goods brands"
+   }
+  ]
+ },
+ {
+  "slug": "product-market-fit",
+  "title": "Product-Market Fit",
+  "topic": "Marketing",
+  "date": "2027-01-18T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/product-market-fit",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "If your product vanished tonight, who would actually be upset tomorrow?"
+   },
+   {
+    "t": "p",
+    "text": "If you can't name them, more marketing won't help yet."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "Product-market fit is when you're in a good market with a product that satisfies it. That's Marc Andreessen's definition from 2007. In plain words: enough people have the problem, and your product solves it well enough that they'd miss it."
+   },
+   {
+    "t": "h",
+    "text": "How to measure it"
+   },
+   {
+    "t": "p",
+    "text": "Sean Ellis turned it into one survey question: how would you feel if you could no longer use this product? Count only the people who say \"very disappointed\". Companies with strong traction almost always had 40% or more."
+   },
+   {
+    "t": "p",
+    "text": "\"Somewhat disappointed\" doesn't count. Those people like you. They'd also be fine without you."
+   },
+   {
+    "t": "h",
+    "text": "An example"
+   },
+   {
+    "t": "p",
+    "text": "The email app Superhuman asked in 2017:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "22% at first.",
+     "33% after focusing on the kind of people who already loved it.",
+     "58% three quarters later, after improving what fans loved and fixing what held others back."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The first jump is my favourite part. The product hadn't changed. They just got clearer about who it was for."
+   },
+   {
+    "t": "h",
+    "text": "Why marketers should care"
+   },
+   {
+    "t": "p",
+    "text": "Without fit, marketing is water in a leaky bucket. You can pour in more people, and they leave just as fast."
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Ask people who've used the product recently, more than once",
+     "Look at who said \"very disappointed\" and what they have in common",
+     "Write your marketing for them, using their words",
+     "Ask the \"somewhat\" group what's missing",
+     "Spend big on growth only after the number is healthy"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "8 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "Who would be very disappointed without you?"
+   },
+   {
+    "t": "p",
+    "text": "Sources: Rahul Vohra in First Round Review; Marc Andreessen, \"The Only Thing That Matters\" (2007)"
+   }
+  ]
+ },
+ {
+  "slug": "the-aida-model",
+  "title": "The AIDA Model",
+  "topic": "Marketing",
+  "date": "2027-01-15T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/the-aida-model",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "\"Buy now\" is step four. Many ads open with it."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "AIDA is a checklist for any message that asks someone to do something. It's over a century old, and it names four jobs, in order:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Attention: make them stop",
+     "Interest: show them it's about their problem",
+     "Desire: make them want your answer to it",
+     "Action: tell them exactly what to do next"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "An example"
+   },
+   {
+    "t": "p",
+    "text": "Here it is on a made-up half-caffeine coffee:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Attention: Your 3 pm coffee is still awake at bedtime.",
+     "Interest: Caffeine can stay in your body for hours.",
+     "Desire: Same taste, half the caffeine. Sleep like you used to.",
+     "Action: Try five cups free."
+    ]
+   },
+   {
+    "t": "h",
+    "text": "Why the order matters"
+   },
+   {
+    "t": "p",
+    "text": "Each line earns the next. Open with \"try five cups free\" and the honest answer is \"why would I?\" The offer is the same. The reader just isn't ready for it yet."
+   },
+   {
+    "t": "p",
+    "text": "Interest and desire are easy to mix up. Interest is \"this is about me\". Desire is \"I want that\"."
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "p",
+    "text": "It's also a way to find what's broken:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "They scroll past: fix attention",
+     "They click, then leave: fix interest",
+     "They read it all but don't want it: fix desire",
+     "They want it but don't finish: fix the action"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Real buyers don't move in a neat line. Many see you several times before they act. So use AIDA to check your message, not to predict people."
+   },
+   {
+    "t": "p",
+    "text": "7 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "Which of the four did your last post skip?"
+   }
+  ]
+ },
+ {
+  "slug": "the-lindy-effect",
+  "title": "The Lindy Effect",
+  "topic": "Marketing",
+  "date": "2027-01-12T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/the-lindy-effect",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "The newest idea in your marketing plan will probably be the first to die."
+   },
+   {
+    "t": "p",
+    "text": "A book that's been in print for 40 years will probably outlast the one that came out last month."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "That's the Lindy effect: the longer something has already lasted, the longer it's likely to keep lasting. It's named after a New York deli where comedians talked shop, and Nassim Taleb made it famous."
+   },
+   {
+    "t": "p",
+    "text": "It only applies to things that don't wear out by nature, like books, ideas and habits. People have fewer years left with every birthday. Ideas can work the other way."
+   },
+   {
+    "t": "h",
+    "text": "Why it works"
+   },
+   {
+    "t": "p",
+    "text": "Time is a filter. An idea that's been around for decades has survived changes in taste, technology and competition. Something from last month hasn't been tested by any of that. It might be great. You just can't tell yet."
+   },
+   {
+    "t": "h",
+    "text": "What it means for marketing"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "New this year: the latest format, the latest hack",
+     "As old as markets: telling stories, word of mouth, keeping promises"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Channels change quickly. The reasons people buy change slowly."
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Go through your plan and write next to each item how long that approach has worked",
+     "Put most of your effort into the old ones",
+     "Keep a little for experiments",
+     "When you try a new format, put an old idea inside it, like a good story"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "It's a rule of thumb, not a law. Every old idea was new once, and some new things do win. That's what the experiments are for."
+   },
+   {
+    "t": "p",
+    "text": "6 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "What in your plan would also have worked 50 years ago?"
+   },
+   {
+    "t": "p",
+    "text": "Source: Nassim Nicholas Taleb, Antifragile (2012)"
+   }
+  ]
+ },
+ {
+  "slug": "the-halo-effect",
+  "title": "The Halo Effect",
+  "topic": "Marketing",
+  "date": "2027-01-09T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/the-halo-effect",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Two groups watched the same man. One liked his accent. The other couldn't stand it."
+   },
+   {
+    "t": "p",
+    "text": "In a 1977 study, 118 students watched a video of a lecturer. Half saw him being warm. Half saw him being cold."
+   },
+   {
+    "t": "p",
+    "text": "The ones who saw the warm version liked his accent, his looks and his mannerisms. The ones who saw the cold version found all three irritating. And they didn't realise his manner had shaped their view."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "The halo effect is when one impression colours everything else we judge about a person or a brand. Edward Thorndike named it in 1920, after noticing that officers who rated a soldier highly on one trait tended to rate him highly on everything."
+   },
+   {
+    "t": "p",
+    "text": "It runs both ways. One bad impression can drag the rest down too."
+   },
+   {
+    "t": "h",
+    "text": "Why it happens"
+   },
+   {
+    "t": "p",
+    "text": "We rarely have the time or the facts to judge each part separately. So we use what we can see to guess at what we can't, and the guess feels like a fact."
+   },
+   {
+    "t": "h",
+    "text": "What it looks like in marketing"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "One product people love makes the price feel fairer and the next product feel safer",
+     "One rude reply makes them wonder what else you're careless about"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "List the first three things a new customer sees from you",
+     "Fix the weakest one before improving anything deeper",
+     "Put your best work where people meet you first",
+     "When you read feedback, ask whether they're judging the feature or the whole brand"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "A halo gets you the benefit of the doubt. The product still has to earn it."
+   },
+   {
+    "t": "p",
+    "text": "5 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "What do people see first from you, and is it your best work?"
+   },
+   {
+    "t": "p",
+    "text": "Sources: Nisbett & Wilson (1977); Thorndike (1920)"
+   }
+  ]
+ },
+ {
+  "slug": "the-law-of-the-category",
+  "title": "The Law of the Category",
+  "topic": "Marketing",
+  "date": "2027-01-06T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/the-law-of-the-category",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "You can probably name the 1st and 3rd people to fly the Atlantic solo. But not the 2nd."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "First: Charles Lindbergh.",
+     "Second: Bert Hinkler. Almost nobody remembers him.",
+     "Third: Amelia Earhart."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "But nobody files her under \"third\". She was the first woman."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "Al Ries and Jack Trout call this the Law of the Category:"
+   },
+   {
+    "t": "p",
+    "text": "If you can't be first in a category, start a new one you can be first in."
+   },
+   {
+    "t": "h",
+    "text": "Why it works"
+   },
+   {
+    "t": "p",
+    "text": "People don't keep a ranked list of every brand. They keep one or two names for each kind of thing. If those places are taken, being a bit better rarely moves anyone out. A new category comes with an empty first place."
+   },
+   {
+    "t": "p",
+    "text": "It also changes your message. \"We're better\" invites an argument, because everyone says it. \"We're the first one for clinics\" is simply easier to remember."
+   },
+   {
+    "t": "h",
+    "text": "An example"
+   },
+   {
+    "t": "p",
+    "text": "Say you're launching a CRM:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "CRM: one of hundreds",
+     "CRM for clinics: one of a few",
+     "CRM for clinics that runs entirely on WhatsApp: maybe the first"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "How to find yours"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Narrow by who it's for, how it works or when it's used",
+     "Say it in one plain sentence. If it needs a paragraph, it isn't a category yet",
+     "Check that people already have the problem",
+     "Then talk about the category, not only your brand"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "That third check matters most. The first CRM with a purple logo is a category of one, and nobody is shopping in it."
+   },
+   {
+    "t": "p",
+    "text": "4 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "What are you the first at?"
+   },
+   {
+    "t": "p",
+    "text": "Source: Al Ries & Jack Trout, The 22 Immutable Laws of Marketing (1993)"
+   }
+  ]
+ },
+ {
+  "slug": "red-ocean-blue-ocean",
+  "title": "Red Ocean, Blue Ocean",
+  "topic": "Marketing",
+  "date": "2027-01-03T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/red-ocean-blue-ocean",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Cirque du Soleil cut the animals, the stars and the aisle sales. Then it charged theatre prices."
+   },
+   {
+    "t": "p",
+    "text": "Circus audiences were shrinking and costs were climbing. The obvious move was to out-circus the competition."
+   },
+   {
+    "t": "p",
+    "text": "Instead of building a better circus, it asked what it could remove:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Animal acts",
+     "Star performers",
+     "Aisle sales"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Then what it could add:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "A theme",
+     "Original music",
+     "Theatre-style sets"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "W. Chan Kim and Renée Mauborgne split markets into two oceans."
+   },
+   {
+    "t": "p",
+    "text": "Red ocean: the market that already exists. Everyone knows the rules and fights over the same customers. Products start to look alike, prices fall, and the water turns red."
+   },
+   {
+    "t": "p",
+    "text": "Blue ocean: a market nobody is serving yet. You aren't beating rivals there, because there aren't any to beat."
+   },
+   {
+    "t": "h",
+    "text": "Why it worked"
+   },
+   {
+    "t": "p",
+    "text": "Most companies choose: be better and cost more, or be cheaper and offer less. Cirque did both sides at once. The things it cut were some of the most expensive parts of a circus, so the cuts helped pay for the new parts. It ended up with a different show for a different audience: adults willing to pay theatre prices."
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "p",
+    "text": "Ask four questions about your industry:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "What does everyone offer that we could drop?",
+     "What could we do much less of?",
+     "What should we do much more of?",
+     "What has nobody offered yet?"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "One catch: blue doesn't stay blue. If it works, others sail in."
+   },
+   {
+    "t": "p",
+    "text": "It's a head start, not a hiding place."
+   },
+   {
+    "t": "p",
+    "text": "3 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "What does your whole industry do that customers wouldn't miss?"
+   },
+   {
+    "t": "p",
+    "text": "Source: Kim & Mauborgne, \"Blue Ocean Strategy\", Harvard Business Review (2004)"
+   }
+  ]
+ },
+ {
+  "slug": "the-flywheel-effect",
+  "title": "The Flywheel Effect",
+  "topic": "Marketing",
+  "date": "2026-12-31T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/the-flywheel-effect",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "You push a 5,000 lb wheel for hours and it barely moves. Then you can't stop it."
+   },
+   {
+    "t": "p",
+    "text": "That's a picture from Jim Collins. You push with everything you have and the wheel moves an inch. Hours later, it finishes one slow turn. You keep pushing the same way, and at some point its own weight starts carrying it."
+   },
+   {
+    "t": "p",
+    "text": "So which push did it? None of them. All of them, added up."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "A flywheel is a loop where each step makes the next one easier, and the last step feeds the first. Growth builds on itself instead of starting from zero every time."
+   },
+   {
+    "t": "h",
+    "text": "An example"
+   },
+   {
+    "t": "p",
+    "text": "Amazon sketched its own version in 2001:"
+   },
+   {
+    "t": "p",
+    "text": "Lower prices → more visits → more sellers → a bigger store → fixed costs spread thinner → lower prices"
+   },
+   {
+    "t": "p",
+    "text": "Look at the last arrow. It goes back to the start. That's what makes it a flywheel."
+   },
+   {
+    "t": "h",
+    "text": "How it differs from a campaign"
+   },
+   {
+    "t": "p",
+    "text": "A campaign stops when the money stops. With a flywheel, the work you did last month is still helping this month."
+   },
+   {
+    "t": "p",
+    "text": "The hard part is the beginning. The early turns look like nothing is happening, so people switch to a new plan and the wheel goes back to zero."
+   },
+   {
+    "t": "h",
+    "text": "How to draw yours"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Write down what already works for you",
+     "Put it in four to six steps, each one causing the next",
+     "Check the last arrow. If it doesn't make step one easier, you have a to-do list",
+     "Find the slowest step and push there first"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "2 of 10, Marketing in 10."
+   },
+   {
+    "t": "p",
+    "text": "What's the last arrow in your loop?"
+   },
+   {
+    "t": "p",
+    "text": "Sources: Jim Collins, Good to Great (2001) and Turning the Flywheel (2019)"
+   }
+  ]
+ },
+ {
+  "slug": "the-purple-cow",
+  "title": "The Purple Cow",
+  "topic": "Marketing",
+  "date": "2026-12-28T09:30:00+05:30",
+  "linkedin": "",
+  "attachment": null,
+  "medium": "",
+  "video": "/videos/marketing-in-10/the-purple-cow",
+  "note": "Made with AI assistance: the text and the video.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Your product is good. That's why nobody talks about it."
+   },
+   {
+    "t": "p",
+    "text": "Seth Godin's picture: you're driving past a field of cows. The first one is lovely. Twenty minutes later you've stopped looking. They're all good cows. That's the problem."
+   },
+   {
+    "t": "p",
+    "text": "Now one of them is purple. You'd pull over, take a photo and tell someone."
+   },
+   {
+    "t": "h",
+    "text": "What it means"
+   },
+   {
+    "t": "p",
+    "text": "A Purple Cow is a product that people talk about without being asked. Godin's word is \"remarkable\", and he means it literally: worth making a remark about. That's different from very good. Very good is what people expect, so they don't mention it."
+   },
+   {
+    "t": "h",
+    "text": "Why it works"
+   },
+   {
+    "t": "p",
+    "text": "People have too many choices and too little time, so they ignore most ads. They still listen to friends. If your product gives them something to say, your customers spread it for you."
+   },
+   {
+    "t": "h",
+    "text": "Where people go wrong"
+   },
+   {
+    "t": "p",
+    "text": "They finish the product first and ask marketing to make it exciting later. But the purple has to be in the product."
+   },
+   {
+    "t": "p",
+    "text": "A loud ad for a dull product is a brown cow in a costume."
+   },
+   {
+    "t": "p",
+    "text": "Being safe feels like the low-risk choice. In a crowded field, it's how you become invisible."
+   },
+   {
+    "t": "h",
+    "text": "How to use it"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Finish this sentence as a customer: \"You have to see this, it...\"",
+     "Pick one thing to take to an extreme, instead of making ten things slightly better",
+     "Build it for the few people who will care a lot. They're the ones who talk",
+     "If the best answer is \"it's good\", you have a brown cow"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "This is 1 of 10 in a series I'm calling Marketing in 10: ten ideas, about a minute each."
+   },
+   {
+    "t": "p",
+    "text": "What's the last product you told someone about, unprompted?"
+   },
+   {
+    "t": "p",
+    "text": "Source: Seth Godin, Purple Cow (2003)"
+   }
+  ]
+ },
+ {
   "slug": "proofpack",
   "title": "Proofpack: packaging approvals without the twelve emails",
   "topic": "Projects",
