@@ -832,3 +832,40 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
 @media (max-width: 899px) {
   .hero .hero-title { font-size: clamp(32px, 9vw, 44px); }
 }
+
+/* ---------- writing ---------- */
+.writing { padding: 100px 0 40px; }
+.writing-page { padding: 140px 0 80px; min-height: 100svh; }
+.writing-intro { margin: 18px 0 20px; font-size: 18px; color: var(--ink-2); }
+.writing-links { margin-top: 28px; }
+.post-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.post-list li { border-bottom: 1px solid var(--line); }
+.post-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 120px; gap: 24px; padding: 22px 0; align-items: baseline; }
+.post-row time, .post-topic { font-size: 14px; color: var(--ink-3); }
+.post-topic { text-align: right; }
+.post-row h2, .post-row h3 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; transition: color 0.2s; }
+.post-row:hover h2, .post-row:hover h3 { color: var(--accent); }
+.post-row p { margin: 6px 0 0; max-width: 68ch; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.post { max-width: 680px; }
+.post h1 { margin: 0; font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.post-meta { margin: 16px 0 36px; font-size: 15px; color: var(--ink-3); }
+.post-body { font-size: 18px; line-height: 1.65; color: var(--body-ink); overflow-wrap: break-word; }
+.post-body p, .post-body ul { margin: 0 0 20px; }
+.post-body ul { padding-left: 22px; }
+.post-body li + li { margin-top: 8px; }
+.post-body h2 { margin: 36px 0 10px; font-size: 21px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.post-body a, .post-medium a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.post-source { font-size: 15px; color: var(--ink-3); }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500; line-height: 1.4; }
+.post-nav a:hover { color: var(--accent); }
+.post-nav span { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.post-nav .is-older { grid-column: 2; text-align: right; }
+@media (max-width: 899px) {
+  .writing { padding: 72px 0 24px; }
+  .writing-page { padding: 112px 0 64px; }
+  .post-list { margin-top: 28px; }
+  .post-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 18px 0; }
+  .post-row > div { grid-column: 1 / -1; grid-row: 2; }
+  .post-row h2, .post-row h3 { font-size: 17px; }
+  .post-body { font-size: 17px; }
+}

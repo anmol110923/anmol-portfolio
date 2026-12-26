@@ -1,0 +1,2170 @@
+[
+ {
+  "slug": "proofpack",
+  "title": "Proofpack: packaging approvals without the twelve emails",
+  "topic": "Projects",
+  "date": "2026-12-23T09:30:15+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7541351945610059777/",
+  "attachment": "video",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Approving a coffee pouch shouldn't take twelve emails and a file called final_v7.pdf."
+   },
+   {
+    "t": "p",
+    "text": "So I built Proofpack"
+   },
+   {
+    "t": "p",
+    "text": "You describe the packaging to Claude, and it comes back as a 3D mockup you can spin around and edit by hand."
+   },
+   {
+    "t": "p",
+    "text": "Then you send your client one link. They open it on their phone, with no login, and leave comments or approve it."
+   },
+   {
+    "t": "p",
+    "text": "In the demo:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Claude creates the pouch",
+     "The designer rewrites the tagline by hand",
+     "The client asks for two changes",
+     "Claude reads the comment and makes both, keeping the designer's tagline",
+     "The client approves, and the design locks"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "My favourite part is that there's no AI inside the app. Claude does the creative work through MCP, and Proofpack handles the 3D, the editing and the sign-off."
+   },
+   {
+    "t": "p",
+    "text": "It does cans, bottles, boxes and pouches. You can also upload your own STL model, or wrap finished TIFF artwork around a shape."
+   },
+   {
+    "t": "p",
+    "text": "Built with Claude Code, Next.js and Three.js."
+   },
+   {
+    "t": "p",
+    "text": "If you work on packaging: what slows down your approvals the most?"
+   },
+   {
+    "t": "p",
+    "text": "(The chat in the video is a recreation. The mockups, edits and approval are the live app.)"
+   },
+   {
+    "t": "p",
+    "text": "OPEN TO B2B COLLABS AND D2C COMPANIES"
+   },
+   {
+    "t": "p",
+    "text": "(ps: Never doubt what I can do, I might surprise you with what I can pull off)"
+   }
+  ]
+ },
+ {
+  "slug": "meraipu-for-every-branch",
+  "title": "MeraIPU: one platform, every B.Tech branch, all 8 semesters",
+  "topic": "MeraIPU",
+  "date": "2026-12-22T03:59:14+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7540906253531856896/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "I'm excited to share that Mera IPU is now expanding into a comprehensive academic resource platform covering all semesters and branches of B.Tech under Guru Gobind Singh Indraprastha University (GGSIPU)."
+   },
+   {
+    "t": "p",
+    "text": "The vision is simple: make quality academic resources accessible to every IPU engineering student, regardless of their branch or semester."
+   },
+   {
+    "t": "p",
+    "text": "From notes and syllabus to practicals and previous-year questions, MeraIPU aims to bring everything students need under one roof."
+   },
+   {
+    "t": "p",
+    "text": "But this project is bigger than just a website. It's about building a collaborative academic community where knowledge is shared and everyone benefits."
+   },
+   {
+    "t": "p",
+    "text": "Calling all teachers, professors and academic experts!"
+   },
+   {
+    "t": "p",
+    "text": "If you'd like to contribute notes, study materials, practical resources or subject expertise, I'd love to collaborate with you and make this initiative even more valuable for students."
+   },
+   {
+    "t": "p",
+    "text": "Explore: https://meraipu.in"
+   },
+   {
+    "t": "p",
+    "text": "Let's make learning more accessible for every IPU student!"
+   }
+  ]
+ },
+ {
+  "slug": "meta-muse-in-india",
+  "title": "Meta launched Muse in India. The distribution is the story.",
+  "topic": "Product notes",
+  "date": "2026-12-17T08:00:03+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7539154920441028608/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Meta just launched Muse in India, and the AI agent is not the most interesting part."
+   },
+   {
+    "t": "p",
+    "text": "The distribution is."
+   },
+   {
+    "t": "p",
+    "text": "Muse can order food, book travel and send emails for you. It connects with Zomato, Swiggy, Blinkit and MakeMyTrip, and asks for approval before it buys or sends anything."
+   },
+   {
+    "t": "p",
+    "text": "Most AI products have to convince you to download another app. Muse also sits inside WhatsApp, where 500M+ Indians already are."
+   },
+   {
+    "t": "p",
+    "text": "Two things I'm watching:"
+   },
+   {
+    "t": "p",
+    "text": "The app is iOS only for now, in a country that runs on Android. WhatsApp and web have to carry the launch."
+   },
+   {
+    "t": "p",
+    "text": "Meta removed rival AI agents from WhatsApp just days earlier. Great for Muse. Less great for startups building on someone else's platform."
+   },
+   {
+    "t": "p",
+    "text": "There's a free tier, and paid plans start at ₹1,799/month. My guess is that India will try it quickly. Paying for it is the real test."
+   },
+   {
+    "t": "p",
+    "text": "What's the first task you'd trust an AI agent with?"
+   }
+  ]
+ },
+ {
+  "slug": "rehearse-ai-interview-practice",
+  "title": "Introducing Rehearse, AI interview practice",
+  "topic": "Projects",
+  "date": "2026-12-09T09:00:13+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7536270959465451522/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "I've been building something that I wish more students had access to while preparing for placements."
+   },
+   {
+    "t": "p",
+    "text": "Introducing Rehearse | AI Interview Practice"
+   },
+   {
+    "t": "p",
+    "text": "The idea is simple."
+   },
+   {
+    "t": "p",
+    "text": "Reading 100 interview questions doesn't necessarily make you better at interviews. Actually answering them does."
+   },
+   {
+    "t": "p",
+    "text": "So I built a platform where you can practise interviews through voice-based AI conversations."
+   },
+   {
+    "t": "p",
+    "text": "Here's what you can do with Rehearse:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Practise HR, Behavioral, Product, Growth, Technical Discussion and Case interviews.",
+     "Create custom interview templates using your own questions.",
+     "Simulate an actual interview instead of simply reading questions.",
+     "Get an interview report and track your performance over time.",
+     "Take quick 5–8 minute drills to improve individual answers."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "I wanted to build something that makes interview preparation more practical, accessible and less intimidating."
+   },
+   {
+    "t": "p",
+    "text": "This is another step in what we're trying to build with MeraIPU: tools that genuinely help students and young professionals get better at their careers."
+   },
+   {
+    "t": "p",
+    "text": "Would love to hear your feedback!"
+   },
+   {
+    "t": "p",
+    "text": "Try Rehearse: https://interview.meraipu.in"
+   },
+   {
+    "t": "p",
+    "text": "Built with a lot of experimentation and iteration. More coming soon."
+   }
+  ]
+ },
+ {
+  "slug": "six-months-at-go24",
+  "title": "Six months at GO24 Bottles",
+  "topic": "Product notes",
+  "date": "2026-12-06T15:41:35+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7535284801734389760/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "It's been a journey full of learning, experimenting and figuring things out along the way."
+   },
+   {
+    "t": "p",
+    "text": "I've had the opportunity to work across product research, development, category management, design and go-to-market."
+   },
+   {
+    "t": "p",
+    "text": "The biggest takeaway?"
+   },
+   {
+    "t": "p",
+    "text": "Building a product is very different from just having an idea. There's so much that happens behind the scenes."
+   },
+   {
+    "t": "p",
+    "text": "Grateful for the people, experiences and lessons so far."
+   },
+   {
+    "t": "p",
+    "text": "Onwards!"
+   }
+  ]
+ },
+ {
+  "slug": "my-corner-of-the-internet",
+  "title": "My little corner of the internet is live",
+  "topic": "Projects",
+  "date": "2026-12-05T19:28:36+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7534979543023935488/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Finally, my little corner of the internet is live!"
+   },
+   {
+    "t": "p",
+    "text": "Built a space to showcase what I've been building, learning, and experimenting with over the last few years."
+   },
+   {
+    "t": "p",
+    "text": "Featuring my work, projects, and a little AI magic."
+   },
+   {
+    "t": "p",
+    "text": "Check it out: https://anmol.meraipu.in"
+   },
+   {
+    "t": "p",
+    "text": "Would love your feedback!"
+   }
+  ]
+ },
+ {
+  "slug": "yojana-setu",
+  "title": "Yojana Setu: finding the government schemes you qualify for",
+  "topic": "Projects",
+  "date": "2026-11-26T10:31:43+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7531582942012248064/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "What if people could access the government schemes they're eligible for, without spending hours figuring out where to look?"
+   },
+   {
+    "t": "p",
+    "text": "That's exactly why we built Yojana Setu App."
+   },
+   {
+    "t": "p",
+    "text": "A simple platform that helps people discover government schemes, check their eligibility, and find the right resources to apply."
+   },
+   {
+    "t": "p",
+    "text": "Because access to information shouldn't be a privilege."
+   },
+   {
+    "t": "p",
+    "text": "We're excited to put this out into the world."
+   },
+   {
+    "t": "p",
+    "text": "Explore Yojana Setu: https://yojana-setu-three.vercel.app/"
+   },
+   {
+    "t": "p",
+    "text": "Would love to hear your feedback!!"
+   }
+  ]
+ },
+ {
+  "slug": "ai-that-writes-like-you",
+  "title": "What if the next AI opportunity is communicating better?",
+  "topic": "Product notes",
+  "date": "2026-11-02T13:07:27+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7522924826462941184/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "What if the next big AI opportunity isn't making LLMs smarter, but making them better at communicating?"
+   },
+   {
+    "t": "p",
+    "text": "Came across Y Combinator's RFS on LLMs That Write Well, and it got me thinking."
+   },
+   {
+    "t": "p",
+    "text": "AI can code, reason and generate content, but a lot of its writing still feels generic and robotic."
+   },
+   {
+    "t": "p",
+    "text": "I see an interesting product opportunity here:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "AI that understands your writing style.",
+     "Adapts to your audience and context.",
+     "Learns from your edits and feedback.",
+     "Communicates naturally, without endless prompting."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The opportunity isn't just building another AI writing tool. It's building an AI that understands how you think and communicate."
+   },
+   {
+    "t": "p",
+    "text": "This is a space I'd love to explore, experiment with and eventually build in."
+   },
+   {
+    "t": "p",
+    "text": "Would you trust an AI to learn your voice and write like you?"
+   },
+   {
+    "t": "p",
+    "text": "YC's RFS: https://www.ycombinator.com/rfs#llms-that-write-well"
+   }
+  ]
+ },
+ {
+  "slug": "building-a-browser",
+  "title": "We're building a browser",
+  "topic": "Projects",
+  "date": "2026-10-25T17:01:56+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7520084733108727808/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "You deserve software that feels like it was made for you."
+   },
+   {
+    "t": "p",
+    "text": "So we're building a browser."
+   },
+   {
+    "t": "p",
+    "text": "Native to macOS. Powered by Chromium. Built with Rust."
+   },
+   {
+    "t": "p",
+    "text": "Minimal by design. Thoughtful in every detail. Built for a future where AI agents do more than just answer, they act."
+   },
+   {
+    "t": "p",
+    "text": "We're getting ready to launch."
+   },
+   {
+    "t": "p",
+    "text": "Made for your Mac. Built for what's next."
+   },
+   {
+    "t": "p",
+    "text": "More soon."
+   },
+   {
+    "t": "p",
+    "text": "if you have any ideas, or want to join in"
+   },
+   {
+    "t": "p",
+    "text": "Just drop a DM😎"
+   }
+  ]
+ },
+ {
+  "slug": "activation-is-the-win",
+  "title": "A customer paying doesn't mean you've won",
+  "topic": "Product notes",
+  "date": "2026-10-16T08:30:25+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7516694512325476352/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "A student buys an online course but never watches the first lecture. Did the edtech product really win?"
+   },
+   {
+    "t": "p",
+    "text": "A customer paying doesnt mean you've won. Activation does."
+   },
+   {
+    "t": "p",
+    "text": "Acquisition gets the customer through the door. If they never experience the value, the growth is just a number."
+   },
+   {
+    "t": "p",
+    "text": "Worth reading: https://www.productcoalition.com/p/the-customer-who-paid-and-never-arrived"
+   }
+  ]
+ },
+ {
+  "slug": "building-a-moat-is-hard",
+  "title": "Building a product is easy. Building a moat is hard.",
+  "topic": "Product notes",
+  "date": "2026-10-16T00:40:32+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7516576264711753729/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "In the AI era, building a product is easy. Building a moat is hard."
+   },
+   {
+    "t": "p",
+    "text": "A startup’s real advantage isn’t how fast it ships, but whether it gets harder to compete with as it grows."
+   },
+   {
+    "t": "p",
+    "text": "Worth reading: https://www.lennysnewsletter.com/p/how-to-tell-if-a-startup-has-a-moat"
+   }
+  ]
+ },
+ {
+  "slug": "fikn-elixir-teardown",
+  "title": "Everything you've said about me is a hypothesis",
+  "topic": "Teardowns",
+  "date": "2026-10-12T00:37:37+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7515125977883271169/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "I’m the only one who knows the full story."
+   },
+   {
+    "t": "p",
+    "text": "This weekend I tore down the FIKN Elixir Collector’s Edition, and the way I split the data changed how I think about opinions."
+   },
+   {
+    "t": "p",
+    "text": "I sorted everything into three buckets:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Observed: what’s actually public. Price, volume, ratings.",
+     "Hypothesis: what I think it means, still unproven.",
+     "Proposed: what I’d test next."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Most people skip straight from the first bucket to a verdict."
+   },
+   {
+    "t": "p",
+    "text": "Here’s what the observed data showed:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "The Myntra rating is 4.3/5 across 401 ratings.",
+     "71.6% gave 5 stars, and 17.2% gave 1-3.",
+     "Same product, same box, completely different verdicts."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "A rating tells you what someone felt. It never tells you why."
+   },
+   {
+    "t": "p",
+    "text": "To find the why, you read the reviews, talk to the customer, and watch what they actually do."
+   },
+   {
+    "t": "p",
+    "text": "The pricing has the same trap."
+   },
+   {
+    "t": "p",
+    "text": "At the price I analysed (₹1,099), the 3 × 8 ml set costs ₹45.79/ml against ₹30.58/ml for the 50 ml bottle, about 50% more. Nobody buys it for the volume."
+   },
+   {
+    "t": "p",
+    "text": "So the real question isn’t “is the product good?”"
+   },
+   {
+    "t": "p",
+    "text": "It’s “do sampler buyers go on to buy the full bottle?”"
+   },
+   {
+    "t": "p",
+    "text": "My plan:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Measure full-size purchases at 60 and 90 days.",
+     "Ask buyers to pick a favourite scent after delivery.",
+     "Test a recommendation with and without a credit, judged on contribution after discount."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Caveat: this is a public-data teardown. The unit economics are illustrative, and the experiments are proposed, not FIKN’s results."
+   },
+   {
+    "t": "p",
+    "text": "I’d rather say “I don’t know yet” than invent a conclusion. That’s how I work on products, and it’s how I’d like people to treat me."
+   }
+  ]
+ },
+ {
+  "slug": "creator-commerce-friction",
+  "title": "Where is the friction in creator-led fashion commerce?",
+  "topic": "Product notes",
+  "date": "2026-09-26T02:22:51+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7509354256756461568/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "I’ve been thinking about the creator economy and especially creator-led fashion commerce."
+   },
+   {
+    "t": "p",
+    "text": "Creators have become incredibly good at making people discover products."
+   },
+   {
+    "t": "p",
+    "text": "But I’m curious about what happens after discovery."
+   },
+   {
+    "t": "p",
+    "text": "For creators using affiliate platforms like Wishlink, LTK, etc.:"
+   },
+   {
+    "t": "p",
+    "text": "Where do you think the biggest friction is today?"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Getting followers to click the product link",
+     "Converting clicks into purchases",
+     "Fit / sizing uncertainty",
+     "Product trust",
+     "Tracking & attribution",
+     "Followers asking “Where is this from?”",
+     "Something else"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "I’d especially love to hear from creators who actively use affiliate links."
+   },
+   {
+    "t": "p",
+    "text": "What is the one thing you wish was better about creator commerce today?"
+   },
+   {
+    "t": "p",
+    "text": "Building something in this space and trying to understand the problem before building the solution."
+   }
+  ]
+ },
+ {
+  "slug": "megaset-ai-proctoring",
+  "title": "MEGASET: can an AI interviewer tell if the room is trustworthy?",
+  "topic": "Projects",
+  "date": "2026-09-21T20:47:33+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7507820321920462848/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "What if an AI interviewer could evaluate not just what a candidate says, but also whether the interview environment is trustworthy?"
+   },
+   {
+    "t": "p",
+    "text": "That was the problem I explored with MEGASET an AI-powered proctoring and assessment platform built for online exams and mock interviews."
+   },
+   {
+    "t": "p",
+    "text": "The idea was inspired by platforms like Superset, where assessments, candidate workflows and evaluation come together in one system. I wanted to explore what the next layer could look like when AI-based proctoring is built directly into the assessment experience."
+   },
+   {
+    "t": "h",
+    "text": "The problem"
+   },
+   {
+    "t": "p",
+    "text": "Online assessments and mock interviews create a unique challenge:"
+   },
+   {
+    "t": "p",
+    "text": "How do you make a remote evaluation feel closer to an in-person assessment?"
+   },
+   {
+    "t": "p",
+    "text": "A candidate might be:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Looking away from the screen repeatedly",
+     "Using a phone or another prohibited object",
+     "Getting help from someone outside the frame",
+     "Switching tabs during an assessment",
+     "Talking to someone off-screen",
+     "Leaving the camera frame",
+     "Using external resources during an interview"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Exam Guard attempts to turn these signals into structured, reviewable incidents rather than isolated alerts."
+   },
+   {
+    "t": "h",
+    "text": "What I built"
+   },
+   {
+    "t": "h",
+    "text": "AI Proctoring Layer"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Face & presence detection",
+     "Multiple-person detection",
+     "Eye/gaze tracking",
+     "Mouth movement detection",
+     "YOLO-based prohibited-object detection",
+     "Voice/audio activity monitoring",
+     "Tab switching & fullscreen monitoring",
+     "Screen/environment monitoring"
+    ]
+   },
+   {
+    "t": "h",
+    "text": "Interview & Assessment Layer"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "AI-proctored mock interview workflow",
+     "Candidate session tracking",
+     "Real-time violation detection",
+     "Incident timeline",
+     "Screenshot-based evidence",
+     "Candidate risk indicators",
+     "Reviewer dashboard",
+     "Automated session reports"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The core workflow becomes:"
+   },
+   {
+    "t": "p",
+    "text": "Candidate → Assessment/Interview → Real-time Signals → Incident Detection → Evidence → Risk Analysis → Reviewer"
+   },
+   {
+    "t": "p",
+    "text": "What I found particularly interesting was the product problem behind the ML problem."
+   },
+   {
+    "t": "p",
+    "text": "A model saying \"candidate looked away\" isn't particularly useful by itself."
+   },
+   {
+    "t": "p",
+    "text": "A useful product needs to answer:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "When did it happen?",
+     "How frequently?",
+     "What else was happening?",
+     "Is there evidence?",
+     "Does it actually matter?",
+     "Should a reviewer investigate it?"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "That shift: from simply detecting events to creating a reviewable assessment integrity layer was the main thinking behind MEGASET."
+   },
+   {
+    "t": "p",
+    "text": "Technically, the project combines Next.js, FastAPI, Python, OpenCV, computer vision models, real-time communication and browser-level monitoring into a single workflow."
+   },
+   {
+    "t": "p",
+    "text": "The project also landed in the Top 50 teams at the Faraway Hackathon at Chandigarh University."
+   },
+   {
+    "t": "p",
+    "text": "GitHub: https://github.com/anmol110923/exam-guard-faraway-hackathon"
+   }
+  ]
+ },
+ {
+  "slug": "depura-kids-relaunch",
+  "title": "Where should a pharma brand spend its next ₹1 crore?",
+  "topic": "Case studies",
+  "date": "2026-09-17T19:18:57+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7506348472359645184/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "If a pharma brand is underperforming after a relaunch, where should you spend the next ₹1 crore? I tried answering that with data."
+   },
+   {
+    "t": "p",
+    "text": "What happens when a pharma relaunch problem is treated as a commercial analytics problem rather than just a marketing problem?"
+   },
+   {
+    "t": "p",
+    "text": "I recently built an end-to-end Pharma Commercial Analytics & GTM Strategy case study around the relaunch of DePURA Kids in India."
+   },
+   {
+    "t": "p",
+    "text": "The objective was to answer:"
+   },
+   {
+    "t": "p",
+    "text": "Where is the growth opportunity, what is holding the brand back, and which levers should the business prioritize?"
+   },
+   {
+    "t": "p",
+    "text": "I built the analysis across 12,735 sales records, 2,500 HCPs, 3,000 parents, 36 territories, competitor data and campaign data, using SQL, Python and Streamlit."
+   },
+   {
+    "t": "p",
+    "text": "A few insights stood out:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Recovery had plateaued: the synthetic model showed post-relaunch growth declining from +32% to ~0% MoM, with seasonally adjusted revenue at ~78% of the pre-recall run-rate.",
+     "Availability mattered: the unit index showed roughly a 20–21% swing between the lowest and highest stock-availability bands.",
+     "Retention economics were dramatically different: simulated refill-reminder CAC was ₹23, compared with ₹908 for parent acquisition and ₹19,434 for HCP conversion.",
+     "Revenue alone hid opportunities: Kolkata and Chennai ranked among the highest-potential markets while sitting in the bottom half on penetration — markets that could easily be missed by looking only at revenue.",
+     "Territory prioritization was stress-tested: a 6-factor opportunity score was tested across 12 weight perturbations, with a minimum Spearman correlation of 0.945, indicating that the prioritization was not highly sensitive to the chosen weights.",
+     "Scenario modelling changed the strategic focus: in the base case, adherence/retention emerged as the largest revenue driver, rather than HCP conversion."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The project then brings the entire workflow into an interactive 8-page Streamlit dashboard covering:"
+   },
+   {
+    "t": "p",
+    "text": "Executive Overview → Competition → HCP Analytics → Consumer Analytics → Territory Prioritization → Campaign Performance → Scenario Planner → Strategic Recommendations."
+   },
+   {
+    "t": "p",
+    "text": "The part I found most valuable was going from:"
+   },
+   {
+    "t": "p",
+    "text": "Data → Analysis → Insight → Business implication → Strategic recommendation"
+   },
+   {
+    "t": "p",
+    "text": "rather than stopping at a dashboard."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Interactive Streamlit Dashboard: https://depurakids.streamlit.app/Strategic_Recommendations",
+     "GitHub: https://github.com/anmol110923/depura_kids"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Note: This is an independent case study using synthetic performance data and publicly available information; it is not a Sanofi project or engagement."
+   }
+  ]
+ },
+ {
+  "slug": "meraipu-is-back-pdfguru",
+  "title": "The end of Mera IPU? Apparently not.",
+  "topic": "MeraIPU",
+  "date": "2026-09-01T02:39:07+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7500298653451055105/",
+  "attachment": "photos",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "If you thought Mera IPU was closed, this was the wrong ending."
+   },
+   {
+    "t": "p",
+    "text": "We went quiet for a while."
+   },
+   {
+    "t": "p",
+    "text": "But we weren't done."
+   },
+   {
+    "t": "p",
+    "text": "Today, we're back with"
+   },
+   {
+    "t": "p",
+    "text": "DROP 1 : PDFguru"
+   },
+   {
+    "t": "p",
+    "text": "100+ screenshots from lectures piling up? PDF Guru can handle that."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Upload your PDF",
+     "crop, shuffle, edit, label, all upto you",
+     "Organize it and learn faster"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "And the best part?"
+   },
+   {
+    "t": "p",
+    "text": "It's completely free."
+   },
+   {
+    "t": "p",
+    "text": "Try it here: https://pdfguru.meraipu.in"
+   },
+   {
+    "t": "p",
+    "text": "And this is just Drop 1."
+   },
+   {
+    "t": "p",
+    "text": "Many more drops are coming."
+   },
+   {
+    "t": "p",
+    "text": "Mera IPU isn't over."
+   },
+   {
+    "t": "p",
+    "text": "We were just getting started."
+   },
+   {
+    "t": "p",
+    "text": "And far AHEAD from the rest :)"
+   }
+  ]
+ },
+ {
+  "slug": "smirnoff-minty-jamun-teardown",
+  "title": "What happens when a nostalgic Indian flavour meets a modern drink?",
+  "topic": "Teardowns",
+  "date": "2026-08-09T03:36:43+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7491978228190900224/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "What happens when you combine an Indian nostalgic flavour with a modern drinking experience?"
+   },
+   {
+    "t": "p",
+    "text": "I recently did a product teardown of Smirnoff Minty Jamun to understand what makes the product interesting beyond just its flavour."
+   },
+   {
+    "t": "p",
+    "text": "The more I looked at it, the more I felt that the product isn't simply selling vodka."
+   },
+   {
+    "t": "p",
+    "text": "It's selling novelty + familiarity + a social experience."
+   },
+   {
+    "t": "p",
+    "text": "A few things I explored:"
+   },
+   {
+    "t": "h",
+    "text": "Who is the product really for?"
+   },
+   {
+    "t": "p",
+    "text": "Urban Gen Z and young millennials looking for new experiences and products that become part of their social identity."
+   },
+   {
+    "t": "h",
+    "text": "What is the core consumer job?"
+   },
+   {
+    "t": "p",
+    "text": "\"Give me something interesting to drink and talk about with friends.\""
+   },
+   {
+    "t": "h",
+    "text": "Why Minty Jamun?"
+   },
+   {
+    "t": "p",
+    "text": "Jamun brings familiarity and nostalgia, while mint adds freshness and a contemporary twist."
+   },
+   {
+    "t": "h",
+    "text": "Where does it compete?"
+   },
+   {
+    "t": "p",
+    "text": "Not just against other flavoured vodkas, but against cocktails and other spirits competing for the same social drinking occasion."
+   },
+   {
+    "t": "h",
+    "text": "What could drive growth?"
+   },
+   {
+    "t": "p",
+    "text": "I explored ideas around an India Flavour Lab, owning a cocktail occasion, improving discoverability, and building interactive flavour experiences."
+   },
+   {
+    "t": "p",
+    "text": "One of my biggest takeaways from the teardown:"
+   },
+   {
+    "t": "p",
+    "text": "A product doesn't always need to create a completely new need. Sometimes, the opportunity is to take an existing behaviour and make it more interesting."
+   },
+   {
+    "t": "p",
+    "text": "I've put together the full 12-slide teardown covering the consumer, positioning, product experience, GTM, competition, SWOT, metrics and recommendations."
+   },
+   {
+    "t": "p",
+    "text": "Would love to hear how you'd approach the product differently."
+   }
+  ]
+ },
+ {
+  "slug": "souled-store-teardown",
+  "title": "I was three taps away from buying a Spider-Man hoodie",
+  "topic": "Teardowns",
+  "date": "2026-08-04T14:25:48+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7490329633544921088/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "I was three taps away from buying a Spider-Man hoodie. Then GST showed up out of nowhere, and I closed the app."
+   },
+   {
+    "t": "p",
+    "text": "I found the exact moment The Souled Store lets a customer's cart bleed out. It's not a bug. It's a design decision."
+   },
+   {
+    "t": "p",
+    "text": "I spent time on a full product teardown of The Souled Store, a homegrown Indian brand that has scaled to 5 million+ downloads by selling anime and pop culture merchandise, and RICE-scored five potential features against their actual business goals."
+   },
+   {
+    "t": "p",
+    "text": "The result surprised me."
+   },
+   {
+    "t": "p",
+    "text": "The feature everyone would guess wins, an AI tool that lets users generate their own custom designs and print them on merchandise, scored a 4. It's a great retention play, but it demands high effort and reaches a narrower slice of users."
+   },
+   {
+    "t": "p",
+    "text": "The feature that actually won, scoring a 9, was something almost boring: cleaning up the cart page. Adding select-and-move-to-wishlist, share-to-friends, and urgency cues like \"only 4 items left.\""
+   },
+   {
+    "t": "p",
+    "text": "That gap says something most product teams get backwards. High-effort, high-imagination features feel like innovation. Low-effort, high-reach fixes are where revenue actually lives."
+   },
+   {
+    "t": "p",
+    "text": "A few other things stood out in the teardown."
+   },
+   {
+    "t": "p",
+    "text": "Their two personas, a 20 year old student and a 31 year old SDE, want almost opposite things. One wants affordable trend-driven fashion with a sense of community. The other wants official merchandise at lower prices and more creative control. Same platform, same funnel, very different jobs to be done."
+   },
+   {
+    "t": "p",
+    "text": "Their proposed community feature, letting users post fits, run polls, and upvote merchandise, isn't just an engagement play. It's a live customer research channel disguised as social content."
+   },
+   {
+    "t": "p",
+    "text": "And the smallest feature on the list, adding verified buyer reviews to the product page, has the shortest path to trust. No new infrastructure, no AI, just proof."
+   },
+   {
+    "t": "p",
+    "text": "The pattern across the whole teardown: the flashiest idea is rarely the first one that should ship."
+   },
+   {
+    "t": "p",
+    "text": "Curious what others have found when they've RICE-scored their own roadmap. Does the \"exciting\" feature usually win, or does it lose to something quieter?"
+   }
+  ]
+ },
+ {
+  "slug": "perplexity-teardown",
+  "title": "I analysed Perplexity AI like a product manager",
+  "topic": "Teardowns",
+  "date": "2026-07-25T23:33:39+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7486843626635960321/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "I analysed Perplexity AI like a Product Manager."
+   },
+   {
+    "t": "p",
+    "text": "Here's what 20+ hours of research revealed."
+   },
+   {
+    "t": "p",
+    "text": "Perplexity's biggest challenge isn't capability, it is discoverability."
+   },
+   {
+    "t": "p",
+    "text": "Many of its most valuable features are powerful, but users don't always know they exist or understand when to use them. Great products aren't just feature-rich; they make value obvious."
+   },
+   {
+    "t": "p",
+    "text": "That insight led me to build a Product Teardown of Perplexity AI to understand what drives its product experience and where it can improve."
+   },
+   {
+    "t": "p",
+    "text": "The teardown covers:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Market & competitive landscape",
+     "User personas & journey mapping",
+     "Feature analysis",
+     "Product gaps & recommendations",
+     "Prioritisation framework",
+     "Success metrics"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "This was a valuable exercise in thinking beyond feature lists and focusing on user behaviour, trust, adoption and business impact."
+   },
+   {
+    "t": "p",
+    "text": "I'd love to hear your feedback or discuss any areas where you see Perplexity evolving next."
+   }
+  ]
+ },
+ {
+  "slug": "uber-smart-earnings-planner",
+  "title": "What if Uber drivers could predict their earnings before a shift?",
+  "topic": "Teardowns",
+  "date": "2026-06-03T07:00:05+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7467749420546187264/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "“Uber is losing hundreds of millions of dollars because drivers don't know where to drive.”"
+   },
+   {
+    "t": "p",
+    "text": "At least, that's the hypothesis I decided to investigate."
+   },
+   {
+    "t": "p",
+    "text": "So I spent the weekend thinking like a Product Manager at Uber."
+   },
+   {
+    "t": "p",
+    "text": "I started with a simple question:"
+   },
+   {
+    "t": "p",
+    "text": "What if drivers could predict their earnings before they even started their shift?"
+   },
+   {
+    "t": "p",
+    "text": "After analyzing Uber's marketplace dynamics, driver behavior, retention challenges, and supply-demand imbalances, I designed:"
+   },
+   {
+    "t": "p",
+    "text": "Uber Smart Earnings Planner"
+   },
+   {
+    "t": "p",
+    "text": "A feature that helps drivers:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Forecast weekly earnings",
+     "Discover high-demand zones",
+     "Plan optimal driving hours",
+     "Set and track income goals",
+     "Reduce wasted time and fuel costs"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "To evaluate the opportunity, I:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Analyzed the rider-driver-Uber marketplace",
+     "Created detailed user personas",
+     "Prioritized opportunities using RICE",
+     "Designed user flows and wireframes",
+     "Defined success metrics and analytics events",
+     "Built a complete product strategy and rollout roadmap"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The most interesting insight?"
+   },
+   {
+    "t": "p",
+    "text": "The biggest problem wasn't driver earnings."
+   },
+   {
+    "t": "p",
+    "text": "It was driver uncertainty."
+   },
+   {
+    "t": "p",
+    "text": "When people can't predict outcomes, they stop trusting the system."
+   },
+   {
+    "t": "p",
+    "text": "And when drivers leave, Uber loses both supply and revenue."
+   },
+   {
+    "t": "p",
+    "text": "In the PRD, I estimate this feature could potentially:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Reduce driver churn",
+     "Improve supply allocation",
+     "Increase trip completion rates",
+     "Unlock significant revenue impact"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "This was a self-initiated Product Management case study to sharpen my product thinking and learn how large-scale marketplaces operate."
+   },
+   {
+    "t": "p",
+    "text": "Would love feedback from PMs, founders, and operators:"
+   },
+   {
+    "t": "p",
+    "text": "Complete PRD: https://anmol110923.github.io/Uber_PRD/"
+   },
+   {
+    "t": "p",
+    "text": "If you were the PM at Uber, what would you challenge in this solution?"
+   }
+  ]
+ },
+ {
+  "slug": "mercedes-ev-subscription",
+  "title": "Mercedes doesn't have an EV problem in India. It has an ownership problem.",
+  "topic": "Case studies",
+  "date": "2026-05-13T21:45:01+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7460361972677517312/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "So I asked myself:"
+   },
+   {
+    "t": "p",
+    "text": "What if Mercedes-Benz stopped selling luxury EVs... and started selling them as a subscription?"
+   },
+   {
+    "t": "p",
+    "text": "Not EMI."
+   },
+   {
+    "t": "p",
+    "text": "Not leasing."
+   },
+   {
+    "t": "p",
+    "text": "A full-stack luxury mobility subscription."
+   },
+   {
+    "t": "p",
+    "text": "And after building the entire business case, the opportunity came out surprisingly massive."
+   },
+   {
+    "t": "p",
+    "text": "I worked on a strategy case around launching a Mercedes EV Subscription Platform in India covering:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Market sizing",
+     "GTM strategy",
+     "Pricing",
+     "Unit economics",
+     "Financial projections",
+     "Competitive response",
+     "Scenario planning"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The result?"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Potential market opportunity: ₹1500Cr+ annually",
+     "Year 5 projected revenue: ₹500–700Cr"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Most attractive customers:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Startup founders",
+     "CXOs",
+     "Expats",
+     "Premium corporate fleets"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The insight that changed the entire case:"
+   },
+   {
+    "t": "p",
+    "text": "Luxury EV buyers in India don’t just fear the price."
+   },
+   {
+    "t": "p",
+    "text": "They fear:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "battery depreciation",
+     "resale uncertainty",
+     "outdated tech",
+     "ownership commitment"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Subscription removes all 4"
+   },
+   {
+    "t": "p",
+    "text": "Instead of paying ₹1.5Cr upfront, customers pay monthly for:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Car",
+     "Insurance",
+     "Maintenance",
+     "Charging support",
+     "Concierge services"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Essentially:"
+   },
+   {
+    "t": "p",
+    "text": "“Netflix for luxury mobility”"
+   },
+   {
+    "t": "p",
+    "text": "The most interesting part was balancing:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "premium brand perception",
+     "profitability",
+     "utilization rates",
+     "EV depreciation risk"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "and competition from players like BYD"
+   },
+   {
+    "t": "p",
+    "text": "I also simulated:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "rising interest rates",
+     "EV subsidy cuts",
+     "aggressive Chinese EV pricing wars..."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "and redesigned the entire GTM strategy accordingly."
+   },
+   {
+    "t": "p",
+    "text": "Biggest takeaway from this case:"
+   },
+   {
+    "t": "p",
+    "text": "The future of automotive may not be:"
+   },
+   {
+    "t": "p",
+    "text": "“Who sells more cars?”"
+   },
+   {
+    "t": "p",
+    "text": "It may become:"
+   },
+   {
+    "t": "p",
+    "text": "“Who owns the customer relationship longest?”"
+   },
+   {
+    "t": "p",
+    "text": "That changes everything."
+   },
+   {
+    "t": "p",
+    "text": "This was one of the most fun strategy cases I’ve worked on recently."
+   },
+   {
+    "t": "p",
+    "text": "Would genuinely love your thoughts:"
+   },
+   {
+    "t": "p",
+    "text": "Would you subscribe to a luxury EV instead of owning it?"
+   },
+   {
+    "t": "p",
+    "text": "DM if you want to discuss the full framework :)"
+   }
+  ]
+ },
+ {
+  "slug": "collegeindino-didnt-fail",
+  "title": "CollegeInDino didn't fail. It was shut down after succeeding.",
+  "topic": "Startups",
+  "date": "2026-05-13T01:47:28+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7460060602212749312/",
+  "attachment": "photos",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Funny how people support you when you’re starting."
+   },
+   {
+    "t": "p",
+    "text": "But the moment you start winning, conflicts begin."
+   },
+   {
+    "t": "p",
+    "text": "CollegeIndino didn’t fail because of lack of growth."
+   },
+   {
+    "t": "p",
+    "text": "It got shut down after success."
+   },
+   {
+    "t": "p",
+    "text": "And honestly, that taught me one brutal lesson:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Building the product is hard.",
+     "Building with people is harder."
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The late-night grind, pressure, expectations, handling teams, operations, communities, academics.. all of it changes you."
+   },
+   {
+    "t": "p",
+    "text": "There were nights with zero sleep and mornings pretending everything was under control."
+   },
+   {
+    "t": "p",
+    "text": "But somewhere between the chaos, I learned more than any classroom could ever teach:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Not everyone who starts with you is meant to finish with you",
+     "Execution beats talent when done consistently",
+     "Pressure exposes real personalities",
+     "And setbacks don’t end builders, they create better ones"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "That phase built the foundation for Mera IPU."
+   },
+   {
+    "t": "p",
+    "text": "Now the vision is bigger."
+   },
+   {
+    "t": "p",
+    "text": "The mindset is sharper."
+   },
+   {
+    "t": "p",
+    "text": "And the hunger is unmatched."
+   },
+   {
+    "t": "p",
+    "text": "People only see the highlights of startup culture."
+   },
+   {
+    "t": "p",
+    "text": "They rarely see the politics, stress, burnout, sacrifices, and silent battles behind the scenes."
+   },
+   {
+    "t": "p",
+    "text": "Still standing. Still building. 🚀"
+   },
+   {
+    "t": "p",
+    "text": "We’re hiring now for the core team at MeraIPU. If you want to build something meaningful and grow through real startup experience, let’s connect."
+   }
+  ]
+ },
+ {
+  "slug": "scaling-a-jee-institute-to-8-cities",
+  "title": "Scaling a Delhi-based JEE coaching institute to 8 cities",
+  "topic": "Case studies",
+  "date": "2026-04-19T23:31:45+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7451691525744328704/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "I worked on a case study about scaling a Delhi-based JEE coaching institute to 8 cities across India. Here's how I approached it 🧵"
+   },
+   {
+    "t": "h",
+    "text": "The problem"
+   },
+   {
+    "t": "p",
+    "text": "A dominant Delhi-NCR player wanted to go national. Rising digital CAC, fragmented regional competition, and the risk of diluting academic quality at scale."
+   },
+   {
+    "t": "h",
+    "text": "The insight that changed everything"
+   },
+   {
+    "t": "p",
+    "text": "Neither pure online nor pure offline works at scale. The winner has to be hybrid, Delhi-quality faculty streamed live into local physical centres."
+   },
+   {
+    "t": "p",
+    "text": "My framework had 3 pillars:"
+   },
+   {
+    "t": "p",
+    "text": "1/ City selection (The \"Elite 8\")"
+   },
+   {
+    "t": "p",
+    "text": "Used a MECE filter — student density, affordability index, competitive gap, and coaching culture. Balanced high-margin Tier 1 cities (Hyderabad, Pune, Ahmedabad) with high-volume Tier 2 cities (Kota, Patna, Indore)."
+   },
+   {
+    "t": "p",
+    "text": "2/ The \"Phy-gital\" business model"
+   },
+   {
+    "t": "p",
+    "text": "Centralized pedagogy from Delhi reduces local faculty costs by 40%. Physical centres handle doubt-solving, discipline, and trust-building. Tiered pricing: ₹1.5L–1.8L in Tier 1, ₹80K–1.1L in Tier 2."
+   },
+   {
+    "t": "p",
+    "text": "3/ Go-to-market in Tier 2"
+   },
+   {
+    "t": "p",
+    "text": "The key finding: offline seminars and school tie-ups convert 3x better than digital ads in Tier 2. You win with \"Local Heroes\" ; regional toppers, not just Delhi brand equity."
+   },
+   {
+    "t": "h",
+    "text": "The numbers"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Target: 8,000 enrollments across 8 cities in Year 1",
+     "Revenue potential: ₹96 Cr",
+     "Break-even: Month 18 at centre level",
+     "Projected EBITDA margin at scale: ~25%"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The moat isn't content. It's the IITian mentor network assigned to every student, that's what kills churn and drives referrals."
+   },
+   {
+    "t": "p",
+    "text": "What I found most interesting: the market gap isn't price or quality in isolation. It's \"Delhi-level quality at local-level accessibility.\" Nobody owns that positioning yet."
+   },
+   {
+    "t": "p",
+    "text": "Happy to discuss the full framework ;)"
+   },
+   {
+    "t": "p",
+    "text": "drop a comment or DM me."
+   }
+  ]
+ },
+ {
+  "slug": "choosing-an-apac-manufacturing-base",
+  "title": "Most companies entering APAC manufacturing ask the wrong first question",
+  "topic": "Case studies",
+  "date": "2026-04-04T04:48:19+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7445972988136439808/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "They ask: \"Where is cheapest?\""
+   },
+   {
+    "t": "p",
+    "text": "The right question is: \"Where can we still be competitive in 10 years?\""
+   },
+   {
+    "t": "p",
+    "text": "I recently worked through a market entry strategy for a 15M unit/year greenfield manufacturing facility across three APAC candidates — India, Vietnam, and Indonesia. $2B CAPEX. 24-month timeline. High stakes."
+   },
+   {
+    "t": "p",
+    "text": "Here's what the analysis revealed:"
+   },
+   {
+    "t": "h",
+    "text": "Vietnam wins on immediate cost"
+   },
+   {
+    "t": "p",
+    "text": "Lowest labor cost per unit. Efficient export logistics. Favorable CAPEX terms. If you're optimizing for this quarter, Vietnam looks great on paper."
+   },
+   {
+    "t": "h",
+    "text": "India wins on everything that matters long-term"
+   },
+   {
+    "t": "p",
+    "text": "Deeper talent pipeline. Stronger IP protection. A federal PLI incentive scheme that meaningfully reduces risk. And critically — ecosystem maturity that Vietnam simply hasn't built yet."
+   },
+   {
+    "t": "h",
+    "text": "Indonesia? Viable in theory, not in practice — yet"
+   },
+   {
+    "t": "p",
+    "text": "The electronics supplier density isn't there to support 15M units within a 24-month window. Watch this space in 3–5 years."
+   },
+   {
+    "t": "h",
+    "text": "The final recommendation: Tamil Nadu (Chennai Cluster)"
+   },
+   {
+    "t": "p",
+    "text": "Not just India — specifically Tamil Nadu. Why?"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "35% higher electronics supplier density than Gujarat",
+     "Tier-1 OEM presence (Foxconn, Pegatron) already anchored in Sriperumbudur",
+     "Three major seaports + world-class air cargo infrastructure",
+     "The deepest electronics engineering talent pool in the country"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The lesson I keep coming back to:"
+   },
+   {
+    "t": "p",
+    "text": "Cost leadership is a race to the bottom. Ecosystem depth is a moat."
+   },
+   {
+    "t": "p",
+    "text": "The companies that will dominate APAC manufacturing in the next decade aren't choosing locations based on today's labor arbitrage. They're choosing based on where they can build, scale, and protect a supply chain that competitors can't easily replicate."
+   },
+   {
+    "t": "p",
+    "text": "That's the real strategic question."
+   },
+   {
+    "t": "p",
+    "text": "Repost if you found this useful — and drop your thoughts below. Where do you see APAC manufacturing heading?"
+   }
+  ]
+ },
+ {
+  "slug": "when-cost-is-a-scale-problem",
+  "title": "Most cost problems are efficiency problems. This one wasn't.",
+  "topic": "Case studies",
+  "date": "2026-03-31T23:34:35+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7444806869900156929/",
+  "attachment": "slides",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "A leading Indian beer manufacturer was bleeding margin — costs well above global benchmarks, across every product line. The instinct? Fix operations. Cut waste. Improve throughput."
+   },
+   {
+    "t": "p",
+    "text": "But the operations were already running at 100% capacity utilization."
+   },
+   {
+    "t": "p",
+    "text": "No inefficiency. No slack. The plant was doing everything right."
+   },
+   {
+    "t": "p",
+    "text": "So we went deeper."
+   },
+   {
+    "t": "p",
+    "text": "The real problem wasn't how they ran their plants — it was how big those plants were."
+   },
+   {
+    "t": "p",
+    "text": "Client capacity: ~30,000 bottles per plant"
+   },
+   {
+    "t": "p",
+    "text": "Competitors: 50,000–80,000 bottles per plant"
+   },
+   {
+    "t": "p",
+    "text": "At that scale gap, you simply can't compete on unit economics — no matter how lean your operations are."
+   },
+   {
+    "t": "p",
+    "text": "The next question: why couldn't they scale up?"
+   },
+   {
+    "t": "p",
+    "text": "Not capital. Not labor."
+   },
+   {
+    "t": "p",
+    "text": "Import restrictions. High-capacity machinery — largely manufactured abroad — was effectively inaccessible due to policy barriers."
+   },
+   {
+    "t": "p",
+    "text": "So the recommendations shifted accordingly:-"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Short-term: Source equivalent machinery from alternative markets, accepting higher capex for long-term cost relief",
+     "Medium-term: Engage policymakers to ease import restrictions",
+     "Long-term: Build domestic manufacturing capability or pursue JVs and licensing"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The lesson I took away:"
+   },
+   {
+    "t": "p",
+    "text": "Cost optimization frameworks default to efficiency. But sometimes the constraint isn't operational —> it's structural."
+   },
+   {
+    "t": "p",
+    "text": "And structural problems need structural solutions."
+   },
+   {
+    "t": "p",
+    "text": "If you're benchmarking costs and can't find the inefficiency, look at scale."
+   }
+  ]
+ },
+ {
+  "slug": "48-hours-at-iiit-naya-raipur",
+  "title": "3rd rank. IIIT Naya Raipur. 48 hours. Zero sleep.",
+  "topic": "Case studies",
+  "date": "2026-02-21T23:09:09+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7431029730679750656/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Most people have business ideas. Few can defend them under pressure, in front of experts, with the clock running out."
+   },
+   {
+    "t": "p",
+    "text": "We did."
+   },
+   {
+    "t": "p",
+    "text": "Our team just secured 3rd Place at the Case Study Competition hosted by IIIT Naya Raipur and honestly, the ranking is the smallest part of the story."
+   },
+   {
+    "t": "p",
+    "text": "Here's what those 48 hours actually looked like:"
+   },
+   {
+    "t": "p",
+    "text": "A problem statement that made us question everything we thought we knew. Incomplete data. Shifting assumptions. A room full of brilliant, competing minds."
+   },
+   {
+    "t": "p",
+    "text": "And somewhere in the middle of that chaos a framework emerged. A narrative took shape. A strategy got sharp enough to defend."
+   },
+   {
+    "t": "p",
+    "text": "What separated good teams from great ones wasn't intelligence. It was clarity under pressure."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Turn ambiguity into structure — fast",
+     "Prioritize ruthlessly when everything feels urgent",
+     "Tell a story the numbers alone can't tell",
+     "Stand behind your recommendations when they get challenged"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Case competitions are the closest thing to real consulting without a client on the line. The stakes feel real because the thinking has to be real."
+   },
+   {
+    "t": "p",
+    "text": "And none of this lands without the right person next to you."
+   },
+   {
+    "t": "p",
+    "text": "Kunal Rout your analytical depth and calm under fire didn't just complement the work. It elevated it. Grateful to have had you in the room."
+   },
+   {
+    "t": "p",
+    "text": "This one's done. The next one's already in sight. 🚀"
+   },
+   {
+    "t": "p",
+    "text": "Momentum doesn't wait for motivation."
+   }
+  ]
+ },
+ {
+  "slug": "building-meraipu-through-the-slow-weeks",
+  "title": "Building Mera IPU through the slow weeks",
+  "topic": "MeraIPU",
+  "date": "2025-12-18T07:32:05+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7407238697651187712/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "The last few weeks building Mera IPU have been a journey of resilience and learning 📈"
+   },
+   {
+    "t": "p",
+    "text": "After launch, there were moments of doubt tracking metrics that didn't move, fixes that didn't stick, and nights wondering if this would resonate with anyone. Progress felt slow, sometimes invisible. But I kept building, iterating, and improving."
+   },
+   {
+    "t": "p",
+    "text": "Then something shifted."
+   },
+   {
+    "t": "p",
+    "text": "Watching students actively use the platform during their ENDSEM Survivor Series and Mera IPU Viva Questions — seeing real engagement and recent usage spikes — made every challenging moment worthwhile."
+   },
+   {
+    "t": "p",
+    "text": "What Mera IPU offers:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Complete & updated IPU syllabus",
+     "Curated, high-quality notes in one place",
+     "PYQs, Viva questions & Lab manuals",
+     "Latest AKASH books",
+     "A clean, student-first platform built to actually help"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "This has been a solo journey from day one — product design, development, content curation, everything. The trust students have placed in the platform is the validation that matters most."
+   },
+   {
+    "t": "p",
+    "text": "What's coming next:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Backend refactor (migrating to Go)",
+     "Performance & scalability enhancements",
+     "Sustainable monetization strategy",
+     "Expanded resources for remaining papers"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "To every student who has used Mera IPU — thank you. You turned uncertainty into purpose. And just for you all Mera IPU is going to offer FREE Endsem Survivor for Rest of your exams :)"
+   },
+   {
+    "t": "p",
+    "text": "If you're preparing for upcoming exams, I hope the platform continues to serve you well. We're just getting started."
+   },
+   {
+    "t": "p",
+    "text": "Building through challenges. Growing with intention."
+   }
+  ]
+ },
+ {
+  "slug": "deploying-meraipu-at-2-am",
+  "title": "I hit \"deploy\" on meraipu.in from my dorm room at 2 AM",
+  "topic": "MeraIPU",
+  "date": "2025-11-08T02:11:18+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7392662454981419008/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Two months ago, I hit \"deploy\" on https://meraipu.in from my dorm room at 2 AM."
+   },
+   {
+    "t": "p",
+    "text": "I wasn't sure anyone would use it."
+   },
+   {
+    "t": "p",
+    "text": "Today → 5,000+ students are finding their study materials in seconds instead of hours."
+   },
+   {
+    "t": "p",
+    "text": "The problem was simple but frustrating: college students waste countless hours hunting for syllabus, notes, and practical files scattered across random drives and group chats. Especially brutal during exam season."
+   },
+   {
+    "t": "p",
+    "text": "So I built https://meraipu.in. One person. Zero budget. A lot of late-night coding."
+   },
+   {
+    "t": "p",
+    "text": "The toughest part? This wasn't my first attempt. I'd built something similar before—and lost it. Starting from scratch was humbling. But it taught me something I'll carry forever:"
+   },
+   {
+    "t": "p",
+    "text": "Your setbacks don't define you. Your comebacks do."
+   },
+   {
+    "t": "p",
+    "text": "What's next:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Enhanced UI/UX",
+     "Video content library",
+     "Expanding to all semesters"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "This journey is teaching me that solving real problems doesn't require permission—just persistence."
+   },
+   {
+    "t": "p",
+    "text": "Grateful to everyone who's used, shared, or supported https://meraipu.in."
+   },
+   {
+    "t": "p",
+    "text": "This is just the beginning. 💙"
+   },
+   {
+    "t": "p",
+    "text": "Students and creators—if you want to collaborate or have ideas, my DMs are open."
+   },
+   {
+    "t": "p",
+    "text": "https://www.meraipu.in"
+   }
+  ]
+ },
+ {
+  "slug": "insightflow-analytics",
+  "title": "Launching InsightFlow Analytics",
+  "topic": "Projects",
+  "date": "2025-07-30T19:46:50+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7356326915533627392/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Just launched InsightFlow Analytics — a web-based data analysis tool built with Streamlit, designed for managers and analysts to explore CSV data effortlessly."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Live App: https://insightflow-analytics.streamlit.app",
+     "GitHub: https://github.com/anmol2905/InsightFlow-Analytics"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Features:"
+   },
+   {
+    "t": "ul",
+    "items": [
+     "Upload CSV & get instant insights",
+     "Clean/preprocess data",
+     "Descriptive stats & missing value report",
+     "Visualizations: bar, line, pie, scatter, histogram",
+     "Correlation matrix & multi-column comparison"
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Built with: Python, Pandas, Plotly, Streamlit, scikit-learn"
+   },
+   {
+    "t": "p",
+    "text": "Big thanks to Nandini Rai, Pushkar Aggarwal and Vanshika Chauhan for being part of this project! 🙌"
+   },
+   {
+    "t": "p",
+    "text": "Excited to hear your feedback!"
+   }
+  ]
+ },
+ {
+  "slug": "quantum-quest-iit-kanpur",
+  "title": "Quantum Quest at IIT Kanpur",
+  "topic": "Learning",
+  "date": "2025-03-27T16:38:07+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7310980939235356674/",
+  "attachment": "photos",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Thrilled to share that our college recently organized an incredible trip to Indian Institute of Technology, Kanpur for Quantum Quest under the National Quantum Mission (NQM)🚀"
+   },
+   {
+    "t": "p",
+    "text": "It was an extraordinary experience where we explored the latest advancements in quantum technologies and gained valuable insights into quantum communication. 🔬"
+   },
+   {
+    "t": "p",
+    "text": "The event provided a unique opportunity to network with IITians 🤝 and engage in insightful discussions with esteemed researchers and professors from across India. Their expertise offered fresh perspectives that deepened our understanding of the innovations shaping the future of quantum technology. 🌌"
+   },
+   {
+    "t": "p",
+    "text": "A brief journal of all the days we spent there:"
+   },
+   {
+    "t": "h",
+    "text": "Day 0"
+   },
+   {
+    "t": "p",
+    "text": "Arrived at IIT Kanpur from Delhi and had insightful interactions with IIT seniors, discussing placement trends and emerging market opportunities. Explored the vibrant campus and hostels, gaining a glimpse of the IIT culture."
+   },
+   {
+    "t": "h",
+    "text": "Day 1"
+   },
+   {
+    "t": "p",
+    "text": "Attended an insightful conference where I deepened my understanding of quantum technologies. The day concluded with an introspective exploration of the campus, reflecting on the inspiring atmosphere."
+   },
+   {
+    "t": "h",
+    "text": "Day 2"
+   },
+   {
+    "t": "p",
+    "text": "Another day of knowledge and networking—attended engaging sessions, connected with industry professionals and research scholars, and had meaningful discussions with IIT seniors on upcoming technological advancements."
+   },
+   {
+    "t": "h",
+    "text": "Day 3"
+   },
+   {
+    "t": "p",
+    "text": "Bid farewell to IIT Kanpur with a sense of gratitude. The journey back to Delhi was filled with reflections and memorable moments with peers."
+   },
+   {
+    "t": "p",
+    "text": "A heartfelt thank you to our mentors, Dr. Sachin Gupta and Dr. Bhoomi Gupta, whose constant guidance and support made this experience truly enriching. 🙏"
+   },
+   {
+    "t": "p",
+    "text": "Grateful for this remarkable experience that provided immense learning and exposure. Looking forward to applying these insights in future endeavors!"
+   }
+  ]
+ },
+ {
+  "slug": "sertos-smart-ambulance",
+  "title": "SERTOS: a step towards smarter emergency response",
+  "topic": "Projects",
+  "date": "2025-02-28T13:56:05+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7301155690377564161/",
+  "attachment": null,
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Honored to have worked on our project—Smart Ambulance and Smart Traffic Management System—aimed at making emergency response faster and more efficient. In critical moments, every second counts, and our system leverages IoT and AI to dynamically manage traffic signals, ensuring ambulances receive a clear path to their destination."
+   },
+   {
+    "t": "p",
+    "text": "This project wouldn’t have been possible without the incredible support and teamwork of Rajiv Ranjan Kumar, Aditya Sharma, Gungun Gupta, Janhvi Pareek and Amaan Khan. Grateful for their dedication and collaboration throughout this journey! 🙌"
+   },
+   {
+    "t": "p",
+    "text": "A special thank you to Shivam Kumar Mishra for giving us this opportunity. Also, sincere gratitude to Maharaja Agrasen Institute Of Technology, Delhi for providing a platform to showcase our work and encouraging innovation."
+   },
+   {
+    "t": "p",
+    "text": "Looking forward to further refining this system and exploring more ways technology can contribute to smarter and more connected cities! 🚀"
+   }
+  ]
+ },
+ {
+  "slug": "pitching-at-the-pre-incubation-event",
+  "title": "Pitching my business idea at the Pre-Incubation Event",
+  "topic": "Startups",
+  "date": "2025-02-01T12:48:02+05:30",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:activity:7291354090687578113/",
+  "attachment": "photos",
+  "medium": "",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Had an incredible experience presenting my startup idea at the Pre-Incubation Event for Startups at Maharaja Agrasen Institute of Technology, Delhi! This event brought together aspiring entrepreneurs, industry leaders, and mentors, making it a great platform for innovation and learning."
+   },
+   {
+    "t": "p",
+    "text": "A huge thank you to our esteemed judges Shashank Jha (Founder, Resilink), Anurag Agarwal (Founder & Director, Aerostars), and Rudransh Garg (CSCO and core team at Dharaksha Eco Solutions) for their insightful feedback, which will help refine and strengthen my vision."
+   },
+   {
+    "t": "p",
+    "text": "Special gratitude to Dr. Tejna Khosla (Faculty Coordinator) and Dr. Sachin Gupta (Dean R&I, MAIT) for their continuous support in fostering entrepreneurship on campus."
+   },
+   {
+    "t": "p",
+    "text": "Big shoutout to my amazing team Shivam, Himanshu, Dev, Mohit and Nandini for their dedication in making this project a grand success!"
+   },
+   {
+    "t": "p",
+    "text": "Thanks to the team leader Shivam Kumar Mishra for presenting this oppurtunity! Looking forward to more such opportunities to innovate and grow. 🚀"
+   }
+  ]
+ }
+]
