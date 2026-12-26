@@ -1,0 +1,49 @@
+/* Marketing in 10. Builds on the billboard, row and detail view in globals.css. */
+.series { padding: 100px 0 20px; }
+/* Shows the lower part of a cover: the drawing, without its headline. */
+.sr-art { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; background: #000 center bottom / auto 154% no-repeat; -webkit-mask-image: linear-gradient(transparent 19%, #000 25%); mask-image: linear-gradient(transparent 19%, #000 25%); }
+.sr-bb { background: #000; }
+.sr-bb .bb-shade { background: linear-gradient(90deg, #000 44%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0) 82%); }
+.sr-bb .bb-copy { max-width: 560px; }
+.sr-hook { margin: 18px 0 0; font-size: 19px; font-weight: 600; line-height: 1.4; }
+.sr-bb .bb-line { margin-top: 10px; }
+.sr-nav { display: flex; }
+.sr-bb .nf-btn, .sr-info .nf-btn { white-space: nowrap; }
+.series .section-title em { white-space: nowrap; }
+.sr-poster { aspect-ratio: 4 / 5; padding: 0; background: #000; }
+.sr-poster::after { background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); border-radius: inherit; z-index: 2; }
+.sr-poster img, .sr-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sr-poster.is-upcoming img { opacity: 0.45; }
+.sr-poster .sr-badge {
+  position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 28px; padding: 0 9px; border-radius: 5px; background: #fff; color: #0b0b0d; font-size: 12px; font-weight: 600;
+}
+.sr-poster.is-upcoming .sr-badge { background: #2a2a2e; color: #fff; }
+
+.sr-watch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+.sr-watch video { display: block; width: 100%; max-height: calc(100svh - 96px); aspect-ratio: 4 / 5; background: #000; }
+.sr-info { padding: 56px 36px 36px; }
+.sr-info .cm-title { margin-top: 12px; font-size: clamp(28px, 3.2vw, 40px); overflow-wrap: break-word; }
+.sr-info .cm-line { font-weight: 600; }
+.sr-pitch { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.sr-watch + .cm-more { padding-top: 32px; }
+.cm-more .sr-more { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sr-tile { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); transition: transform 0.3s var(--ease); }
+.sr-tile:hover { transform: scale(1.04); }
+
+@media (max-width: 899px) {
+  .series { padding: 72px 0 8px; }
+  .series .section-title { font-size: 32px; }
+  .sr-art { width: 100%; bottom: auto; height: 270px; }
+  .sr-bb .bb-shade { background: linear-gradient(0deg, #000 54%, rgba(0, 0, 0, 0) 66%); }
+  .sr-bb .bb-copy { min-height: 610px; }
+  .sr-bb .nf-btn, .sr-info .nf-btn { flex: 1 1 auto; }
+  .sr-nav { display: none; }
+  .sr-hook { font-size: 17px; margin-top: 14px; }
+  .sr-watch { grid-template-columns: minmax(0, 1fr); }
+  /* Room above the picture for the close button. */
+  .sr-watch { padding-top: 60px; }
+  .sr-watch video { max-height: 72svh; }
+  .sr-info { padding: 24px 20px 28px; }
+  .cm-more .sr-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

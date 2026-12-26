@@ -34,6 +34,7 @@ Everything is in **`lib/content.ts`**: headline, proof points, projects, more wo
 - **Links:** fill `profile.links` (email, LinkedIn, GitHub). Empty ones are hidden.
 - **Project links:** set `link` on each project (MeraIPU, O-Paper, Valkyrie).
 - **Writing:** posts are in `content/writing.json`, newest first; a post with a future `date` appears by itself once that time passes. Each gets a page at `/writing/<slug>` that Medium's import tool can read. Set `profile.links.medium` to show your Medium profile, and `medium` on a post to link its story.
+- **Marketing in 10:** the video row on the homepage takes its dates, videos and LinkedIn links from `content/writing.json`. After a post goes out, paste its address into that post's `linkedin` field and its button opens the post; until then it opens your LinkedIn profile. One-line pitches are in `lib/series.ts`.
 - **Voice:** change `SARVAM_TTS_SPEAKER` (bulbul:v3 voices include shubh, aditya, ritu, priya, neha, rahul, simran, kavya, amit, dev…).
 
 ## Before publishing — from the content pack's checklist
