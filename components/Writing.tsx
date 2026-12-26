@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { profile } from "@/lib/content";
 import { getPosts, mediumProfile } from "@/lib/writing";
 import { LinkPill } from "./LinkPill";
 import PostList from "./PostList";
@@ -17,6 +18,7 @@ export default function Writing() {
           <Link className="link-pill" href="/writing">
             All {posts.length} posts
           </Link>
+          <LinkPill href={profile.links.linkedin} label="Follow on LinkedIn" />
           {mediumProfile ? <LinkPill href={mediumProfile} label="Follow on Medium" /> : null}
         </div>
       </div>

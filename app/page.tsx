@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";
+import Series from "@/components/Series";
 import Writing from "@/components/Writing";
 import { About, Contact } from "@/components/Rest";
 import TourBar from "@/components/TourBar";
@@ -23,6 +24,7 @@ export default function Home() {
         <Hero />
         <Work />
         <Experience />
+        <Series />
         <Writing />
         <About />
         <Contact />
