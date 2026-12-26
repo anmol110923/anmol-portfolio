@@ -37,13 +37,14 @@ export function About() {
 }
 
 export function Contact() {
-  const { email, linkedin, github, instagram, youtube } = profile.links;
+  const { email, linkedin, github, instagram, youtube, medium } = profile.links;
   const [copied, setCopied] = useState(false);
   const socials = [
     { name: "linkedin", label: "LinkedIn", handle: "kunwar-anmol", href: linkedin },
     { name: "github", label: "GitHub", handle: "anmol110923", href: github },
     { name: "instagram", label: "Instagram", handle: "@anmol.dmg", href: instagram },
     { name: "youtube", label: "YouTube", handle: "@collegeindino", href: youtube },
+    { name: "medium", label: "Medium", handle: medium.split("/").pop() || "", href: medium },
   ].filter((x) => x.href);
 
   const copyEmail = async () => {

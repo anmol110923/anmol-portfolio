@@ -22,6 +22,7 @@ export const profile = {
     github: "https://github.com/anmol110923",
     instagram: "https://instagram.com/anmol.dmg",
     youtube: "https://youtube.com/@collegeindino",
+    medium: "",
   },
   phone: { display: "+91 83688 67358", tel: "+918368867358" },
 };

@@ -33,6 +33,7 @@ Everything is in **`lib/content.ts`**: headline, proof points, projects, more wo
 - **Resume for Anmol.ai:** paste the plain-text resume into `RESUME_TEXT` in `lib/knowledge.ts`.
 - **Links:** fill `profile.links` (email, LinkedIn, GitHub). Empty ones are hidden.
 - **Project links:** set `link` on each project (MeraIPU, O-Paper, Valkyrie).
+- **Writing:** posts are in `content/writing.json`, newest first; each gets a page at `/writing/<slug>` that Medium's import tool can read. Set `profile.links.medium` to show your Medium profile, and `medium` on a post to link its story.
 - **Voice:** change `SARVAM_TTS_SPEAKER` (bulbul:v3 voices include shubh, aditya, ritu, priya, neha, rahul, simran, kavya, amit, dev…).
 
 ## Before publishing — from the content pack's checklist
