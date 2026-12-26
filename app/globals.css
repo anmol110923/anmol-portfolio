@@ -849,6 +849,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
 .post { max-width: 680px; }
 .post h1 { margin: 0; font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 .post-meta { margin: 16px 0 36px; font-size: 15px; color: var(--ink-3); }
+.post-note { margin: -24px 0 28px; font-size: 15px; color: var(--ink-3); }
+.post-video { display: block; width: 100%; max-width: 480px; aspect-ratio: 4 / 5; margin: 0 0 36px; border-radius: 16px; background: #000; }
 .post-body { font-size: 18px; line-height: 1.65; color: var(--body-ink); overflow-wrap: break-word; }
 .post-body p, .post-body ul { margin: 0 0 20px; }
 .post-body ul { padding-left: 22px; }

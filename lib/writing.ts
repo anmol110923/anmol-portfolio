@@ -2,6 +2,7 @@ import data from "@/content/writing.json";
 import { profile } from "./content";
 
 // Posts live in content/writing.json, newest first. To add one, copy an entry.
+// A post with a future `date` stays hidden until then.
 // Set `medium` to a story's address once it's on Medium and the site links to it.
 export type Block =
   | { t: "p"; text: string }
@@ -16,15 +17,25 @@ export type Post = {
   linkedin: string;
   attachment: "slides" | "video" | "photos" | null;
   medium: string;
+  /** Path to an .mp4 and its .jpg cover in public/, without the extension. */
+  video?: string;
+  note?: string;
   blocks: Block[];
 };
 
 export const SITE = "https://anmol.meraipu.in";
-export const posts = data as Post[];
+const allPosts = data as Post[];
 export const mediumProfile = profile.links.medium;
 
+// Call this while rendering, not at module level, so scheduled posts appear.
+// Pages that use it need `revalidate`.
+export function getPosts() {
+  const now = Date.now();
+  return allPosts.filter((p) => Date.parse(p.date) <= now);
+}
+
 export function getPost(slug: string) {
-  return posts.find((p) => p.slug === slug);
+  return getPosts().find((p) => p.slug === slug);
 }
 
 // Fixed time zone, so a post dated late at night shows the same day everywhere.
