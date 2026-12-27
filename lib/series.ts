@@ -1,7 +1,7 @@
 import data from "@/content/writing.json";
 import type { Post } from "./writing";
 
-// The "Marketing in 10" videos, shown as a row on the homepage. Dates, videos
+// The "Marketing in 10" videos, shown as a row on /blogs. Dates, videos
 // and LinkedIn links come from content/writing.json; only the order and the
 // one-line pitch live here.
 const EPISODES: [slug: string, pitch: string][] = [
