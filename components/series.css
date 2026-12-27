@@ -1,5 +1,6 @@
 /* Marketing in 10. Builds on the billboard, row and detail view in globals.css. */
 .series { padding: 100px 0 20px; }
+.blogs-page .series { padding-top: 56px; }
 /* Shows the lower part of a cover: the drawing, without its headline. */
 .sr-art { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; background: #000 center bottom / auto 154% no-repeat; -webkit-mask-image: linear-gradient(transparent 19%, #000 25%); mask-image: linear-gradient(transparent 19%, #000 25%); }
 .sr-bb { background: #000; }
@@ -33,6 +34,7 @@
 
 @media (max-width: 899px) {
   .series { padding: 72px 0 8px; }
+  .blogs-page .series { padding-top: 36px; }
   .series .section-title { font-size: 32px; }
   .sr-art { width: 100%; bottom: auto; height: 270px; }
   .sr-bb .bb-shade { background: linear-gradient(0deg, #000 54%, rgba(0, 0, 0, 0) 66%); }

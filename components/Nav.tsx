@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { profile } from "@/lib/content";
 import { scrollToId } from "@/lib/scroll";
 import ThemeToggle from "./ThemeToggle";
@@ -16,7 +17,7 @@ export default function Nav() {
         </a>
         <a href="#work" onClick={go("work")}>Work</a>
         <a href="#experience" className="nav-hide-sm" onClick={go("experience")}>Experience</a>
-        <a href="#writing" className="nav-hide-sm" onClick={go("writing")}>Writing</a>
+        <Link href="/blogs">Blogs</Link>
         <a href="#about" onClick={go("about")}>About</a>
         <ThemeToggle />
         <a href="#contact" className="nav-cta" onClick={go("contact")}>
