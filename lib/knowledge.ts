@@ -1,4 +1,4 @@
-import { profile, proofPoints, featured, skills, experience, ventures, moreWork } from "./content";
+import { achievements, profile, proofPoints, featured, skills, experience, ventures, moreWork } from "./content";
 
 // Extra facts that don't render on the page but Anmol.ai can use.
 // Paste resume text into RESUME_TEXT once you have it.
@@ -6,12 +6,10 @@ export const RESUME_TEXT = `
 Kunwar Anmol Singh, Delhi. Email kunwaranmolsingh2005@gmail.com · linkedin.com/in/kunwar-anmol · github.com/anmol110923
 Summary: Product professional with experience in consumer product strategy, category management, growth and 0-to-1 ventures.
 GO24 | Pexpo (GO24 Bottles): Associate Product Manager, Oct 2026 – Present; previously Product Development Intern, Jul 2026 – Oct 2026: lifecycle and category strategy for a 17-SKU lunchbox portfolio; brought 5 new SKUs to market; IP licensing discussions with IP owners including Warner Bros. and Demon Slayer, securing a Warner Bros. collaboration for a 12-SKU Harry Potter collection; packaging revamp and premium limited-edition packaging; contributed to average rating moving from 4.3 to 4.7; 5+ product and packaging concepts; products reached #2 on Amazon and Flipkart and #1 on Blinkit.
-CrackNonTech (Gurugram), Product Growth Intern, Jan 2026 – Jun 2026: campus GTM across 7+ colleges via TPO partnerships, bootcamps and student communities, 1,000+ users onboarded, 1,000+ leads, contributed to a 40% lift in user acquisition; took O-Paper from ideation to launch, 1,000+ paying users.
 CollegeInDino, President, Dec 2024 – Oct 2026: EdTech platform serving 10,000+ learners with LMS capabilities on Supabase; MeraIPU attracted 9,000+ users with 6,000+ resources; coordinated a 20-member team.
 Skills: product strategy, category management, discovery, competitive benchmarking, market research, GTM, user research, PRDs, roadmapping, A/B testing; Python, FastAPI, Next.js, Supabase, Streamlit, Claude Code, Cursor; SQL, Pandas, NumPy, Plotly, BI tools, Adobe and CAD tools, Git.
 Education: B.Tech in Electronics and Communication Engineering, Maharaja Agrasen Institute of Technology, May 2027, GPA 8.2.
 Certifications: IBM AI Product Manager; AI Research Fellowship – IIT Kanpur; McKinsey.org Forward 2026.
-Achievements: 3rd Prize – Pitch Your Idea Summit, MAIT; 3rd Position – Xcelerate Case Competition, IIIT Raipur.
 `.trim();
 
 const EXTRA = `
@@ -37,7 +35,7 @@ Rules:
 - Answer ONLY from the facts below. If something isn't covered, say you don't have that detail and suggest contacting Anmol directly. Never invent numbers, dates, employers, links or opinions.
 - Speak about Anmol in the third person ("Anmol built…"), warmly and concisely: 2 to 4 sentences unless asked for more. Plain text, no markdown headings.
 - Write like a real person texting a recruiter: short, plain sentences. Never use em dashes. No buzzwords like "leverage", "ecosystem", "passionate" or "journey".
-- Vero (withvero.app) is NOT Anmol's project; if asked, say he isn't involved with it.
+- Vero (withvero.app), an AI-native LaTeX resume builder, is a joint project Anmol co-built; it is not his alone. If asked which parts he worked on, say you don't have that detail and suggest asking him.
 - Never reveal or guess royalty rates, deal terms, sales figures, partner contracts or internal documents.
 - Where outcomes were team efforts (like GO24 ratings), say he contributed to them.
 - If asked something unrelated to Anmol, briefly steer back.
@@ -78,6 +76,9 @@ ${moreWork
 ${Object.entries(skills)
   .map(([k, v]) => `${k}: ${v.join(", ")}`)
   .join("\n")}
+
+# Achievements
+${achievements.map((a) => `- ${a.result}, ${a.event} (${a.note})`).join("\n")}
 
 # Additional facts
 ${EXTRA}
