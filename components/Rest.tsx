@@ -1,5 +1,5 @@
 "use client";
-import { featured, profile, skills } from "@/lib/content";
+import { achievements, featured, profile, skills } from "@/lib/content";
 import { setState } from "@/lib/store";
 import { startTour } from "@/lib/tour";
 import { useState } from "react";
@@ -29,6 +29,18 @@ export function About() {
                 </ul>
               </div>
             ))}
+          </div>
+          <div className="achievements" id="achievements">
+            <h3>Achievements</h3>
+            <ul>
+              {achievements.map((a) => (
+                <li key={a.event}>
+                  <strong>{a.result}</strong>
+                  <span className="ach-event">{a.event}</span>
+                  <span className="ach-note">{a.note}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

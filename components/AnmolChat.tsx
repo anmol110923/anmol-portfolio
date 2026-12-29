@@ -14,7 +14,7 @@ const AGAIN = "What else do you want to know?";
 
 const GREETING: Msg = {
   role: "assistant",
-  content: HELLO + " Ask me about Anmol's work at GO24, CrackNonTech, MeraIPU, his projects or the roles he's looking for.",
+  content: HELLO + " Ask me about Anmol's work at GO24, MeraIPU, his projects or the roles he's looking for.",
 };
 
 export default function AnmolChat() {
