@@ -13,7 +13,7 @@ export const profile = {
   supporting:
     "I work across product, growth and engineering. I've launched consumer products at GO24, grown student platforms to 10,000+ learners and built software of my own.",
   about:
-    "I like messy problems that end in something people can pick up and use. At GO24 Bottles I work on a 17-SKU lunchbox range. I've helped take five new SKUs to market and worked on product strategy, packaging and licensing. Before that I started CollegeInDino, which began as a way to share study material and turned into a set of academic tools, MeraIPU included. I also build software in my spare time.",
+    "I like messy problems that end in something people can pick up and use. At GO24 Bottles I work on a 17-SKU lunchbox range. I've helped take five new SKUs to market and worked on product strategy, packaging and licensing. Before that I started CollegeInDino, which began as a way to share study material and turned into a set of academic tools, MeraIPU included. I've also run campus growth at CrackNonTech, and I build software in my spare time.",
   education: "B.Tech in Electronics and Communication Engineering, MAIT Delhi (2027)",
   // TODO: fill these in. Empty values are hidden on the site.
   links: {
@@ -75,6 +75,23 @@ export const experience: Experience[] = [
     project: "go24",
   },
   {
+    company: "CrackNonTech",
+    logo: "/logos/cracknontech.png",
+    logoBg: "#ffffff",
+    location: "Gurugram, Haryana, India",
+    workplace: "On-site",
+    duration: "6 mos",
+    roles: [{ title: "Product Growth Intern", type: "Full-time", start: "Jan 2026", end: "Jun 2026", duration: "6 mos" }],
+    summary: "Campus GTM and growth; launched O-Paper, a question-paper platform.",
+    highlights: [
+      "Expanded campus presence across 7+ colleges through TPO partnerships, bootcamps and student communities",
+      "Contributed to a 40% lift in user acquisition",
+      "Took O-Paper from idea to 1,000+ paying users",
+    ],
+    link: { label: "cracknontech.com", href: "https://www.cracknontech.com" },
+    project: "o-paper",
+  },
+  {
     company: "DRDO, Ministry of Defence, Govt. of India",
     logo: "/logos/drdo.png",
     logoBg: "#ffffff",
@@ -105,7 +122,7 @@ export const proofPoints = [
   { value: "17", label: "SKUs managed at GO24", verify: true },
   { value: "5", label: "new SKUs taken to market", verify: true },
   { value: "10,000+", label: "learners across CollegeInDino", verify: true },
-  { value: "9,000+", label: "MeraIPU users", verify: true },
+  { value: "1,000+", label: "paying O-Paper users", verify: true },
 ];
 
 export type Project = {
@@ -203,8 +220,35 @@ export const featured: Project[] = [
       "Deal terms, royalty rates and internal documents are confidential and not shared.",
   },
   {
-    id: "valkyrie",
+    id: "o-paper",
+    logo: "/logos/cracknontech.png",
+    logoBg: "#ffffff",
     index: "04",
+    title: "CrackNonTech / O‑Paper",
+    kicker: "Growth & GTM · Product Growth Intern",
+    oneLine:
+      "I ran campus growth across 5+ colleges and took O-Paper, a question-paper platform, to 1,000+ paying users.",
+    role: "Product Growth Intern, CrackNonTech",
+    period: "Jan 2026 – Jun 2026",
+    bullets: [
+      "Ran campus go-to-market at 5+ colleges and brought in 1,000+ leads.",
+      "Helped grow user acquisition by 40%.",
+      "Took O-Paper from first idea and feature list all the way to launch.",
+    ],
+    metrics: [
+      { value: "1,000+", label: "users onboarded" },
+      { value: "1,000+", label: "paying O-Paper users" },
+      { value: "+40%", label: "user acquisition" },
+    ],
+    links: [
+      { label: "Open O-Paper", href: "https://opaper.cracknontech.com" },
+      { label: "CrackNonTech website", href: "https://www.cracknontech.com" },
+    ],
+    tone: "paper",
+  },
+  {
+    id: "valkyrie",
+    index: "05",
     title: "Valkyrie",
     kicker: "Desktop software · Builder",
     oneLine:
@@ -349,6 +393,12 @@ export const tour: TourStep[] = [
     target: "work",
     focus: "harry-potter",
     say: "At GO24 he also worked on licensing: commercial discussions and product development for a twelve-SKU Harry Potter collection with Warner Bros, from colorways to packaging.",
+  },
+  {
+    id: "o-paper",
+    target: "work",
+    focus: "o-paper",
+    say: "On the growth side, at CrackNonTech he ran campus go-to-market across five-plus colleges, and took O-Paper, a question-paper platform, from idea to over a thousand paying users.",
   },
   {
     id: "valkyrie",
