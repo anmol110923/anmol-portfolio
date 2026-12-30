@@ -172,6 +172,7 @@ const BADGES: Badge[] = [
   { id: "go24", name: "GO24", note: "Associate Product Manager", bg: "#0c0c0e", logo: "/logos/go24.png", fit: "contain", pad: 0.15, go: () => scrollToProject("go24") },
   { id: "drdo", name: "DRDO", note: "Research Intern", bg: "#ffffff", logo: "/logos/drdo.png", fit: "contain", pad: 0.1, go: () => scrollToId("experience") },
   { id: "meraipu", name: "MeraIPU", note: "9,000+ students", bg: "#1c0505", logo: "/logos/meraipu.png", fit: "cover", go: () => scrollToProject("collegeindino") },
+  { id: "cracknontech", name: "CrackNonTech", note: "1,000+ users onboarded", bg: "#0f1016", logo: "/logos/cracknontech.png", fit: "contain", pad: 0.2, go: () => scrollToProject("o-paper") },
   { id: "collegeindino", name: "CollegeInDino", note: "10k+ learners", bg: "#7d0000", logo: "/logos/collegeindino.png", fit: "cover", go: () => scrollToProject("collegeindino") },
   { id: "nextup", name: "NextUp Robotics", note: "Data Analyst Intern", bg: "#ffffff", logo: "/logos/nextup.svg", fit: "contain", pad: 0.12, go: () => scrollToId("experience") },
   { id: "valkyrie", name: "Valkyrie", note: "Chromium browser", bg: "#4b33c9", logo: "valkyrie", fit: "contain", pad: 0.24, go: () => scrollToProject("valkyrie") },
