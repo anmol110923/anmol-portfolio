@@ -62,7 +62,7 @@ export const experience: Experience[] = [
     workplace: "On-site",
     duration: "6 mos",
     roles: [
-      { title: "Associate Product Manager", type: "Full-time", start: "Oct 2026", end: "Present", duration: "3 mos" },
+      { title: "Product Lead", type: "Full-time", start: "Oct 2026", end: "Present", duration: "3 mos" },
       { title: "Product Development Intern", type: "Internship", start: "Jul 2026", end: "Oct 2026", duration: "4 mos" },
     ],
     summary: "Product lifecycle and category strategy for a 17-SKU lunchbox portfolio.",
@@ -81,7 +81,7 @@ export const experience: Experience[] = [
     location: "Gurugram, Haryana, India",
     workplace: "On-site",
     duration: "6 mos",
-    roles: [{ title: "Product Growth Intern", type: "Full-time", start: "Jan 2026", end: "Jun 2026", duration: "6 mos" }],
+    roles: [{ title: "Product Growth", type: "Full-time", start: "Jan 2026", end: "Jun 2026", duration: "6 mos" }],
     summary: "Campus GTM and growth; launched O-Paper, a question-paper platform.",
     highlights: [
       "Expanded campus presence across 7+ colleges through TPO partnerships, bootcamps and student communities",
@@ -151,10 +151,10 @@ export const featured: Project[] = [
     logoBg: "#17181a",
     index: "01",
     title: "GO24 product strategy",
-    kicker: "Consumer products · Associate Product Manager",
+    kicker: "Consumer products · Product Lead",
     oneLine:
       "I manage lifecycle and category strategy for GO24's 17-SKU lunchbox range, and helped launch five new SKUs.",
-    role: "Associate Product Manager (previously Product Development Intern), GO24 | Pexpo",
+    role: "Product Lead (previously Product Development Intern), GO24 | Pexpo",
     period: "Jul 2026 – Present",
     bullets: [
       "Ran competitor benchmarking and consumer research, and turned the findings into 5+ product and packaging concepts.",
@@ -207,7 +207,7 @@ export const featured: Project[] = [
     kicker: "Licensed product development",
     oneLine:
       "I worked on the commercial talks and product development for a 12-SKU Harry Potter collection with Warner Bros.",
-    role: "Associate Product Manager, GO24",
+    role: "Product Lead, GO24",
     bullets: [
       "Took part in commercial and licensing talks with IP owners.",
       "Recommended SKUs and colorways, set packaging direction and prepared artwork for approval.",
@@ -225,10 +225,10 @@ export const featured: Project[] = [
     logoBg: "#ffffff",
     index: "04",
     title: "CrackNonTech / O‑Paper",
-    kicker: "Growth & GTM · Product Growth Intern",
+    kicker: "Growth & GTM · Product Growth",
     oneLine:
       "I ran campus growth across 5+ colleges and took O-Paper, a question-paper platform, to 1,000+ paying users.",
-    role: "Product Growth Intern, CrackNonTech",
+    role: "Product Growth, CrackNonTech",
     period: "Jan 2026 – Jun 2026",
     bullets: [
       "Ran campus go-to-market at 5+ colleges and brought in 1,000+ leads.",
@@ -299,7 +299,7 @@ export const ventures: Venture[] = [
     logo: "/logos/collegeindino.png",
     logoBg: "#7d0000",
     role: "Founder & President",
-    period: "Dec 2024 – Oct 2026 · 1 yr 11 mos",
+    period: "Jun 2025 – May 2026 · 1 yr",
     text: "A study-resource and learning platform I founded, built on Supabase. It led to MeraIPU, a product just for GGSIPU students, run by a 20-person team.",
     stats: [
       { value: "10,000+", label: "learners" },
@@ -380,7 +380,7 @@ export const tour: TourStep[] = [
     id: "go24",
     target: "work",
     focus: "go24",
-    say: "First, GO24. Anmol is an associate product manager there, working on a range of seventeen lunchbox SKUs. He ran competitor benchmarking and consumer research, and helped take five new SKUs to market, about one point seven five lakh units in the first production lots. The team's average rating went from four point three to four point seven.",
+    say: "First, GO24. Anmol is the product lead there, working on a range of seventeen lunchbox SKUs. He ran competitor benchmarking and consumer research, and helped take five new SKUs to market, about one point seven five lakh units in the first production lots. The team's average rating went from four point three to four point seven.",
   },
   {
     id: "collegeindino",

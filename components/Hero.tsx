@@ -93,7 +93,7 @@ export default function Hero() {
           I build products, then get people to <em>use</em> them.
         </h1>
         <p className="hero-sub">
-          APM at GO24, where I work on lunchboxes. On the side I built MeraIPU for 9,000+ students and a desktop browser called Valkyrie.
+          Product Lead at GO24, where I work on lunchboxes. On the side I built MeraIPU for 9,000+ students and a desktop browser called Valkyrie.
         </p>
         <div className="hero-actions">
           <button
